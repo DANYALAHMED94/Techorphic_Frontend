@@ -5,51 +5,50 @@ import IndustryLeaders from '@/features/landing/industryLeaders/IndustryLeaders'
 import Navbar from '@/features/landing/nav/Navbar';
 import ServicesOverview from '@/features/landing/servicesOverview/servicesOverview';
 import TrustedBy from '@/features/landing/trustedby/TrustedBy';
-import VideoSection from '@/features/landing/videoSection/VideoSection';
 import WhoWeAre from '@/features/landing/whoweare/WhoWeAre';
 import FocusedAreasCards from '@/features/landing/whoweare/FocusedAreasCards';
 import PageWrapper from './PageWrapper';
 import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
-import Script from "next/script";
+import Script from 'next/script';
 
 export const revalidate = 60;
 
 // ✅ Page Metadata (SEO)
 export const metadata = {
-  title: "Techorphic | Scalable Software Development Services",
+  title: 'Techorphic | Scalable Software Development Services',
   description:
-    "Techorphic delivers scalable, intuitive solutions — from apps processing 1M+ payments monthly to healthcare tools speeding up signups by 40%.",
+    'Techorphic delivers scalable, intuitive solutions — from apps processing 1M+ payments monthly to healthcare tools speeding up signups by 40%.',
   keywords: [
-    "Techorphic",
-    "software development",
-    "custom apps",
-    "scalable solutions",
-    "healthcare software",
-    "enterprise applications",
+    'Techorphic',
+    'software development',
+    'custom apps',
+    'scalable solutions',
+    'healthcare software',
+    'enterprise applications',
   ],
   openGraph: {
-    title: "Techorphic | Scalable Software Development",
+    title: 'Techorphic | Scalable Software Development',
     description:
-      "We build scalable, intuitive apps that power growth — from fintech to healthcare and beyond.",
-    url: "https://your-domain.com",
-    siteName: "Techorphic",
+      'We build scalable, intuitive apps that power growth — from fintech to healthcare and beyond.',
+    url: 'https://your-domain.com',
+    siteName: 'Techorphic',
     images: [
       {
-        url: "https://your-domain.com/og-image.jpg",
+        url: 'https://your-domain.com/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: "Techorphic Software Solutions",
+        alt: 'Techorphic Software Solutions',
       },
     ],
-    locale: "en_US",
-    type: "website",
+    locale: 'en_US',
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Techorphic | Scalable Software Development",
+    card: 'summary_large_image',
+    title: 'Techorphic | Scalable Software Development',
     description:
-      "Apps processing over 1M payments monthly and tools boosting healthcare signups by 40%.",
-    images: ["https://your-domain.com/og-image.jpg"],
+      'Apps processing over 1M payments monthly and tools boosting healthcare signups by 40%.',
+    images: ['https://your-domain.com/og-image.jpg'],
   },
 };
 
@@ -85,15 +84,12 @@ export default async function Home() {
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Techorphic",
-            url: "https://your-domain.com",
-            logo: "https://your-domain.com/logo.png",
-            sameAs: [
-              "https://linkedin.com/company/techorphic",
-              "https://twitter.com/techorphic",
-            ],
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Techorphic',
+            url: 'https://your-domain.com',
+            logo: 'https://your-domain.com/logo.png',
+            sameAs: ['https://linkedin.com/company/techorphic', 'https://twitter.com/techorphic'],
           }),
         }}
       />
@@ -132,12 +128,6 @@ export default async function Home() {
             features={industryLeadersData.features || []}
             choice_video={industryLeadersData.choice_video}
           />
-          <VideoSection
-            top_headline={industryLeadersData.top_headline}
-            bottom_headline={industryLeadersData.bottom_headline}
-            footer_description={industryLeadersData.footer_description}
-            choice_video={industryLeadersData.choice_video}
-          />
         </>
       ) : (
         <div className="min-h-screen flex items-center justify-center">
@@ -155,10 +145,7 @@ export default async function Home() {
 
       {/* SERVICES */}
       {coreSolutionData && (
-        <ServicesOverview
-          data={coreSolutionData}
-          caseStudies={caseStudiesData}
-        />
+        <ServicesOverview data={coreSolutionData} caseStudies={caseStudiesData} />
       )}
     </PageWrapper>
   );

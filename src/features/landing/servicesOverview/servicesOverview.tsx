@@ -1,8 +1,14 @@
 'use client';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useCallback, useMemo } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import ProjectModal, { StandaloneArt } from '@/features/landing/projects/ProjectModal';
+import {
+  buildProjects,
+  gridSpan,
+  type StrapiCaseStudyImage,
+} from '@/features/landing/projects/types';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
@@ -11,17 +17,10 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-interface CaseStudyImage {
-  id: number;
-  case_studies_img: { url: string };
-  case_studies_img_description: Array<{ children: Array<{ text: string }> }>;
-  case_studies_pdf?: { url: string };
-}
-
 interface CaseStudiesData {
   title: string;
   description: string;
-  case_studie_Image: CaseStudyImage[];
+  case_studie_Image: StrapiCaseStudyImage[];
   case_studies_footer_description: string;
   explore_button: string;
   explore_button_link: string;
@@ -46,121 +45,17 @@ interface ServicesOverviewProps {
   caseStudies?: CaseStudiesData | null;
 }
 
-// Case Study Modal Component
-const CaseStudyModal = ({
-  isOpen,
-  onClose,
-  caseStudy,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-  caseStudy: {
-    id: number;
-    title: string;
-    imageUrl: string;
-    pdfUrl: string | null;
-    description?: string;
-  } | null;
-}) => {
-  if (!caseStudy) return null;
-
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-70"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.9, opacity: 0 }}
-            className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative">
-              <button
-                onClick={onClose}
-                className="absolute top-4 right-4 z-10 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 cursor-pointer"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6 text-gray-700"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-
-              <div
-                className="h-64 bg-cover bg-center"
-                style={{ backgroundImage: `url('${caseStudy.imageUrl}')` }}
-              />
-
-              <div className="p-6">
-                <h2 className="text-3xl font-bold mb-4 text-gray-800">{caseStudy.title}</h2>
-
-                <p className="text-gray-600 mb-6">
-                  {caseStudy.description || 'No description available.'}
-                </p>
-
-                {caseStudy.pdfUrl && (
-                  <div className="mt-6">
-                    <a
-                      href={caseStudy.pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
-                    >
-                      <svg
-                        className="w-5 h-5 mr-2"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                        />
-                      </svg>
-                      Download Full Case Study PDF
-                    </a>
-                  </div>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
 export default function ServicesOverview({
   data,
   caseStudies: caseStudiesProp,
 }: ServicesOverviewProps) {
-  // Add state for the modal
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<{
-    id: number;
-    title: string;
-    imageUrl: string;
-    pdfUrl: string | null;
-    description?: string;
-  } | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // Project popup: index into `projects`, or null when closed
+  const [openProject, setOpenProject] = useState<number | null>(null);
+  const closeProject = useCallback(() => setOpenProject(null), []);
+  const projects = useMemo(
+    () => buildProjects(caseStudiesProp?.case_studie_Image),
+    [caseStudiesProp],
+  );
 
   // Refs for GSAP
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -225,25 +120,6 @@ export default function ServicesOverview({
       title: category.category_title,
       items: category.servicename?.map((service) => service.name.replace(/\n+/g, '').trim()) || [],
     })) || [];
-
-  // Case studies mapping
-  const caseStudies =
-    caseStudiesProp?.case_studie_Image?.map((image, index) => {
-      let size = 'small';
-      if (index === 0) size = 'large';
-      else if (index % 4 === 1 || index % 4 === 2) size = 'small';
-      else if (index % 4 === 3) size = 'custom-60';
-      else if (index % 4 === 0 && index > 0) size = 'custom-40';
-
-      return {
-        id: image.id,
-        title: image.case_studies_img_description?.[0]?.children?.[0]?.text || 'Case Study',
-        size,
-        imageUrl: image.case_studies_img?.url || '/placeholder.svg?height=400&width=700',
-        pdfUrl: image.case_studies_pdf?.url || null,
-        description: image.case_studies_img_description?.[0]?.children?.[1]?.text || '',
-      };
-    }) || [];
 
   // Animation variants
   const containerVariants = {
@@ -343,12 +219,6 @@ export default function ServicesOverview({
         duration: 0.1,
       },
     },
-  };
-
-  // Function to handle case study click
-  const handleCaseStudyClick = (study: any) => {
-    setSelectedCaseStudy(study);
-    setIsModalOpen(true);
   };
 
   return (
@@ -473,36 +343,51 @@ export default function ServicesOverview({
             variants={containerVariants}
             className="grid grid-cols-1 md:grid-cols-10 gap-6 mb-16 max-w-7xl mx-auto"
           >
-            {caseStudies.map((study, index) => (
-              <motion.div
-                key={index}
+            {projects.map((project, index) => (
+              <motion.button
+                key={project.id}
+                type="button"
                 variants={caseStudyVariants}
-                className={`
-        rounded-xl overflow-hidden relative
-        ${study.size === 'large' ? 'md:col-span-10 h-[300px] md:h-[400px]' : ''}
-        ${study.size === 'small' ? 'md:col-span-5 h-[200px] md:h-[300px]' : ''}
-        ${study.size === 'custom-60' ? 'md:col-span-6 h-[200px] md:h-[300px]' : ''}
-        ${study.size === 'custom-40' ? 'md:col-span-4 h-[200px] md:h-[300px]' : ''}
-      `}
-                style={{
-                  backgroundImage: `url('${study.imageUrl}')`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                }}
+                onClick={() => setOpenProject(index)}
+                aria-label={`View project: ${project.title}`}
+                className={`group relative cursor-pointer overflow-hidden rounded-xl text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-[#00FFBC] ${gridSpan(index, projects.length)}`}
               >
-                {/* Optional overlay for better contrast (no interaction) */}
-                <div className="absolute inset-0 bg-black/10" />
-              </motion.div>
+                {project.standalone ? (
+                  <StandaloneArt
+                    project={project}
+                    className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <div
+                    className="absolute inset-0 bg-gray-200 bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-105"
+                    style={{ backgroundImage: `url('${project.imageUrl}')` }}
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 opacity-100 transition-all duration-300 md:translate-y-2 md:p-6 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">
+                  <div className="hidden md:block">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#00FFBC]">
+                      {project.category}
+                    </p>
+                    <p className="text-xl font-bold text-white">{project.title}</p>
+                  </div>
+                  <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow-lg">
+                    View project
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </motion.button>
             ))}
           </motion.div>
         </div>
       </div>
 
-      {/* Case Study Modal */}
-      <CaseStudyModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        caseStudy={selectedCaseStudy}
+      {/* Project details popup */}
+      <ProjectModal
+        projects={projects}
+        index={openProject}
+        onClose={closeProject}
+        onNavigate={setOpenProject}
       />
     </div>
   );

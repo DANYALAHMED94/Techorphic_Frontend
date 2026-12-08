@@ -87,51 +87,19 @@ export const fetchHomepage = cache(async () => {
   }
 });
 
+// Contact / audit form. Posts to this site's own /api/contact route, which
+// emails the enquiry to the team and saves it as a lead in Strapi.
 export const submitAuditRequest = async (formData) => {
-  try {
-    const mapBudgetToStrapiFormat = (budget: string) => {
-      const budgetMap: Record<string, string> = {
-        '$5K-$10K': 'Under_5k',
-        '$10K-$25K': 'From_5k_to_20k',
-        '$25K-$50K': 'From_20k_to_50k',
-        '$50K-$100K': 'From_50k_to_100k',
-        '$100K+': 'Above_100k',
-      };
-      return budgetMap[budget] || budget;
-    };
-
-    const mapServiceToStrapiFormat = (service: string) => {
-      const serviceMap: Record<string, string> = {
-        Website: 'Web Development',
-        'Mobile App': 'Mobile App Development',
-        'Web App': 'Web Development',
-        SEO: 'Digital Marketing',
-        'UI/UX': 'UI/UX Design',
-        Cloud: 'Cloud Solutions',
-        Other: 'Other',
-      };
-      return serviceMap[service] || service;
-    };
-
-    const requestData = {
-      data: {
-        name: formData.name,
-        email: formData.email,
-        companyName: formData.company,
-        technologies: formData.technologies,
-        referralSource: formData.howHear,
-        services: formData.selectedServices || [],
-        budget: formData.selectedBudget || [],
-        message: formData.message,
-      },
-    };
-
-    const response = await api.post('/free-audit-request-submissions', requestData);
-    return response.data;
-  } catch (error) {
-    console.error('❌ Error submitting form:', error.response?.data || error);
-    throw error;
+  const response = await fetch('/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(formData),
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(result.error || 'There was an error submitting your form. Please try again.');
   }
+  return result;
 };
 
 export const fetchBlogs = async () => {

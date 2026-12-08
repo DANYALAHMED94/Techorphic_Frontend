@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
-
 import type React from 'react';
 import { useState } from 'react';
 import { motion, useInView } from 'framer-motion';
@@ -256,7 +255,11 @@ export default function FreeAuditForm() {
     setIsSubmitting(true);
 
     // Prepare form data
+    const honeypot = (e.currentTarget as HTMLFormElement).elements.namedItem(
+      'website',
+    ) as HTMLInputElement | null;
     const formData = {
+      website: honeypot?.value ?? '',
       name,
       email,
       company,
@@ -291,14 +294,19 @@ export default function FreeAuditForm() {
       });
     } catch (error) {
       console.error('Submission error:', error);
-      toast.error('There was an error submitting your form. Please try again.', {
-        position: 'top-right',
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-      });
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : 'There was an error submitting your form. Please try again.',
+        {
+          position: 'top-right',
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+        },
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -376,6 +384,16 @@ export default function FreeAuditForm() {
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
         transition={{ duration: 0.8, delay: 1 }}
       >
+        {/* Spam trap: hidden from people, filled in by bots */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[9999px] h-0 w-0 opacity-0"
+        />
+
         {/* Input Fields with enhanced staggered animation */}
         <motion.div
           className="space-y-8"
