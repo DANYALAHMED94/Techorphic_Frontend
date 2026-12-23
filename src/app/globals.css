@@ -4,9 +4,12 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: 'Overcame Demo';
-  src: url('/fonts/fonnts.com-OvercameDemoRegular.ttf') format('truetype');
-  font-weight: normal;
+  /* Orbitron, SIL Open Font License (public/fonts/orbitron-OFL.txt). It is a wide face,
+     so size-adjust keeps headings to the width the layouts were built for. */
+  font-family: 'Orbitron Display';
+  src: url('/fonts/orbitron-latin.woff2') format('woff2');
+  font-weight: 400 900;
+  size-adjust: 80%;
   font-style: normal;
   font-display: swap;
 }
@@ -119,8 +122,9 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
-.font-overcame {
-  font-family: 'Overcame Demo', sans-serif;
+.font-display {
+  font-family: 'Orbitron Display', sans-serif;
+  font-weight: 700;
 }
 
 @layer base {

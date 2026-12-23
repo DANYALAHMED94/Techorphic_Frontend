@@ -46,7 +46,7 @@ export default async function BlogList() {
 
       <div className="container mx-auto px-6 py-16">
         <div className="mb-16">
-          <h1 className="text-4xl md:text-5xl font-[400] mt-10 font-overcame text-black mb-4 leading-tight">
+          <h1 className="text-4xl md:text-5xl font-[400] mt-10 font-display text-black mb-4 leading-tight">
             YOUR SOURCE TO THE LATEST
             <br />
             TRENDS OF DIGITAL ERA

@@ -4,11 +4,9 @@ import HeroSection from '@/features/landing/hero/HeroSection';
 import IndustryLeaders from '@/features/landing/industryLeaders/IndustryLeaders';
 import Navbar from '@/features/landing/nav/Navbar';
 import ServicesOverview from '@/features/landing/servicesOverview/servicesOverview';
-import TrustedBy from '@/features/landing/trustedby/TrustedBy';
 import WhoWeAre from '@/features/landing/whoweare/WhoWeAre';
 import FocusedAreasCards from '@/features/landing/whoweare/FocusedAreasCards';
 import PageWrapper from './PageWrapper';
-import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
 import Script from 'next/script';
 import { SITE_URL, SOCIAL_LINKS } from '@/lib/site';
 
@@ -18,7 +16,7 @@ export const revalidate = 60;
 export const metadata = {
   title: 'Techorphic | Scalable Software Development Services',
   description:
-    'Techorphic delivers scalable, intuitive solutions — from apps processing 1M+ payments monthly to healthcare tools speeding up signups by 40%.',
+    'Techorphic designs and builds custom websites, web apps and mobile apps for startups and growing businesses.',
   alternates: { canonical: '/' },
   keywords: [
     'Techorphic',
@@ -30,8 +28,7 @@ export const metadata = {
   ],
   openGraph: {
     title: 'Techorphic | Scalable Software Development',
-    description:
-      'We build scalable, intuitive apps that power growth — from fintech to healthcare and beyond.',
+    description: 'Custom websites, web apps and mobile apps for startups and growing businesses.',
     url: SITE_URL,
     siteName: 'Techorphic',
     images: [
@@ -48,8 +45,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Techorphic | Scalable Software Development',
-    description:
-      'Apps processing over 1M payments monthly and tools boosting healthcare signups by 40%.',
+    description: 'Custom websites, web apps and mobile apps for startups and growing businesses.',
     images: [`${SITE_URL}/og-image.jpg`],
   },
 };
@@ -68,7 +64,9 @@ export default async function Home() {
     ? {
         title: whoWeAreRaw.title,
         first_paragraph: whoWeAreRaw.paragraph_1?.[0]?.children?.[0]?.text || '',
-        middle_paragraph: whoWeAreRaw.paragraph_2?.[0]?.children?.[0]?.text || '',
+        // paragraph_2 states a team size that conflicts with other figures, so it stays hidden
+        // until the number is confirmed.
+        middle_paragraph: '',
         second_paragraph: whoWeAreRaw.paragraph_3?.[0]?.children?.[0]?.text || '',
         final_paragraph: whoWeAreRaw.paragraph_4?.[0]?.children?.[0]?.text || '',
       }
@@ -113,13 +111,6 @@ export default async function Home() {
         />
       </div>
 
-      {/* TRUSTED BY */}
-      <TrustedBy
-        brandItems={homepageData.Brand_Items}
-        stats={homepageData.stats}
-        brandLogos={homepageData.Brand_logos}
-      />
-
       {/* INDUSTRY LEADERS SECTION */}
       {industryLeadersData ? (
         <>
@@ -127,7 +118,9 @@ export default async function Home() {
             top_headline={industryLeadersData.top_headline}
             bottom_headline={industryLeadersData.bottom_headline}
             footer_description={industryLeadersData.footer_description}
-            features={industryLeadersData.features || []}
+            features={(industryLeadersData.features || []).filter(
+              (f: { title_line1?: string }) => !f.title_line1?.includes('100%'),
+            )}
             choice_video={industryLeadersData.choice_video}
           />
         </>

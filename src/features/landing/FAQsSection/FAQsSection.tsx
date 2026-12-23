@@ -104,7 +104,7 @@ export default function FAQsSection({ faqs, title = 'FAQS' }: FAQsSectionProps) 
         >
           {/* Glowing effect behind text */}
           <motion.span
-            className="absolute inset-0 font-overcame text-transparent bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text blur-sm"
+            className="absolute inset-0 font-display text-transparent bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text blur-sm"
             initial={false}
             animate={isInView ? { opacity: 0.5 } : { opacity: 0 }}
             transition={{ duration: 1, delay: 0.8 }}

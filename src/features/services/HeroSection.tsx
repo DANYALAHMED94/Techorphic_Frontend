@@ -51,26 +51,22 @@ const HeroSection: React.FC<HeroSectionProps> = ({ caseStudies, servicesPage }) 
           {/* Left Column - Main Heading */}
           <div className="w-full md:w-[50%]">
             <h1
-              className="font-normal leading-[48px] md:leading-[60px] mt-10 md:text-[50px] text-[40px] tracking-[-0.017em] text-[#020209]"
+              className="font-bold leading-[48px] md:leading-[60px] mt-10 md:text-[50px] text-[40px] tracking-[-0.017em] text-[#020209]"
               style={{
-                fontFamily: 'Overcame Demo, system-ui, -apple-system, sans-serif',
+                fontFamily: 'Orbitron Display, system-ui, -apple-system, sans-serif',
                 verticalAlign: 'middle',
               }}
             >
               {servicesPage?.page_title || 'Web Development'}
              {' '}
               <span className="text-[#00FFBC]">
-                {servicesPage?.city_name || 'Los Angeles'}
+                {servicesPage?.city_name}
               </span>
             </h1>
           </div>
 
           <p className="font-[300] md:text-[33px] text-[30px] leading-[110%] tracking-[-1.7%] mt-16 max-w-5xl">
-            {extractText(servicesPage?.intro_paragraph) ||
-              `Here in California, innovation moves fast, and so do we. As a leading web development
-              company in Los Angeles, Techorphic partners with startups and growing businesses to
-              build websites and platforms that are smart, scalable, and customized for real-world
-              success.`}
+            {extractText(servicesPage?.intro_paragraph)}
           </p>
 
           <p className="font-[300] md:text-[33px] text-[30px] leading-[110%] tracking-[-1.7%] mt-16 max-w-5xl">

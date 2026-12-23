@@ -119,7 +119,7 @@ export default function FocusedAreasCards({ data }: FocusedAreasCardsProps) {
       {/* Animated background gradient - rotated from left-to-right instead of left-to-right */}
       <div className="absolute inset-0 bg-black/60" />
 
-      <p className="uppercase font-bold text-3xl z-40 font-overcame lg:text-5xl text-center mb-16 text-white">
+      <p className="uppercase font-bold text-3xl z-40 font-display lg:text-5xl text-center mb-16 text-white">
         Our Focused Areas
       </p>
 

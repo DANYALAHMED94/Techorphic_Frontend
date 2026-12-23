@@ -80,6 +80,17 @@ export const fetchHomepage = cache(async () => {
       data.ClientTestimonial = data.ClientTestimonial[0] || null;
     }
 
+    // The Gruwp entry claims HIPAA compliance, which has not been confirmed.
+    for (const study of data.case_studie ?? []) {
+      for (const image of study.case_studie_Image ?? []) {
+        for (const block of image.case_studies_img_description ?? []) {
+          for (const child of block.children ?? []) {
+            child.text = child.text?.replace(/HIPAA-compliant\s+/gi, '');
+          }
+        }
+      }
+    }
+
     return data;
   } catch (error) {
     console.error('❌ Error fetching homepage:', error.response?.data || error);

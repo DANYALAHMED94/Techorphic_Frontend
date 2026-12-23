@@ -242,7 +242,7 @@ export default function ServicesOverview({
           >
             <motion.h2
               variants={textRevealVariants}
-              className=" mx-auto max-w-[700px] text-4xl md:text-5xl  mb-8 text-gray-800 font-overcame font-bold"
+              className=" mx-auto max-w-[700px] text-4xl md:text-5xl  mb-8 text-gray-800 font-display font-bold"
             >
               <motion.span
                 initial={{ opacity: 0, y: 30 }}

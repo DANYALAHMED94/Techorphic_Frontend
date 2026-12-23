@@ -133,7 +133,7 @@ export default function TrustedBy({ brandItems = [], stats = [], brandLogos = []
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
         <div className="text-center mb-8">
           <h2
-            className="font-bold text-white mb-1 leading-20 font-overcame"
+            className="font-bold text-white mb-1 leading-20 font-display"
             style={{ fontSize: "clamp(28px, 6vw, 62px)" }}
           >
             {mainBrandItem.title} <br /> {mainBrandItem.subtitle}

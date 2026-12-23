@@ -73,7 +73,7 @@ export default async function Page({ params }: PageProps) {
 
       <div className="max-w-7xl mx-auto px-6 py-2 sm:py-8">
         <div>
-          <h1 className="text-4xl md:text-5xl font-[400] mt-10 font-overcame text-black mb-4 leading-tight">
+          <h1 className="text-4xl md:text-5xl font-[400] mt-10 font-display text-black mb-4 leading-tight">
             {selectedBlog.title}
           </h1>
         </div>

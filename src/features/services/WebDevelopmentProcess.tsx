@@ -72,7 +72,7 @@ const WebDevelopmentProcess: React.FC<WebDevelopmentProcessProps> = ({ data }) =
           transition={{ duration: 0.8 }}
           className="text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-bold font-overcame text-black mb-4 tracking-tight whitespace-pre-line">
+          <h2 className="text-4xl md:text-5xl font-bold font-display text-black mb-4 tracking-tight whitespace-pre-line">
             {data?.title || 'OUR WEB DEVELOPMENT PROCESS'}
           </h2>
           <p className="text-lg md:text-xl text-gray-800 max-w-4xl mx-auto px-4 whitespace-pre-line">

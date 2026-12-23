@@ -82,7 +82,7 @@ export default function WhoWeAre({ data }: WhoWeAreProps) {
       <div className="relative z-10 w-full backdrop-blur-2xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 bg-black/60">
         <div className="max-w-7xl mx-auto">
           <motion.h2
-            className="font-bold mb-4 sm:mb-6 text-center py-6 sm:py-8 font-overcame lg:py-10"
+            className="font-bold mb-4 sm:mb-6 text-center py-6 sm:py-8 font-display lg:py-10"
             style={{ fontSize: 'clamp(30px, 6vw, 70px)' }}
             initial={{ opacity: 0, y: -50, scale: 0.9 }}
             animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -50, scale: 0.9 }}
@@ -135,17 +135,19 @@ export default function WhoWeAre({ data }: WhoWeAreProps) {
             </div>
 
             {/* Middle paragraph */}
-            <motion.p
-              className="leading-[130%] tracking-[-0.017em] py-6 sm:py-8 lg:py-10 max-w-full sm:max-w-[90%] lg:max-w-[80%] text-center"
-              style={{ fontSize: 'clamp(15px, 3vw, 30px)' }}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, amount: 0.3 }}
-              variants={fadeInUp}
-              transition={{ delay: 0.3 }}
-            >
-              {data?.middle_paragraph}
-            </motion.p>
+            {data?.middle_paragraph && (
+              <motion.p
+                className="leading-[130%] tracking-[-0.017em] py-6 sm:py-8 lg:py-10 max-w-full sm:max-w-[90%] lg:max-w-[80%] text-center"
+                style={{ fontSize: 'clamp(15px, 3vw, 30px)' }}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: false, amount: 0.3 }}
+                variants={fadeInUp}
+                transition={{ delay: 0.3 }}
+              >
+                {data?.middle_paragraph}
+              </motion.p>
+            )}
 
             {/* Second content block */}
             <div className="grid grid-cols-1 lg:grid-cols-[45%_55%] items-center justify-between gap-6 lg:gap-8 w-full">
