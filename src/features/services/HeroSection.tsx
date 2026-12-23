@@ -1,4 +1,5 @@
 'use client';
+import { gridSpan } from '@/features/landing/projects/types';
 import { motion } from 'framer-motion';
 import React from 'react';
 import { Variants } from 'framer-motion';
@@ -92,17 +93,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ caseStudies, servicesPage }) 
             className="grid grid-cols-1 md:grid-cols-10 gap-6 max-w-7xl mx-auto"
           >
             {caseStudies.map((study, index) => {
-              // preserve size mapping to keep same design
-              const sizeClass =
-                index === 0
-                  ? 'md:col-span-10 h-[300px] md:h-[400px]'
-                  : index === 1
-                  ? 'md:col-span-5 h-[200px] md:h-[300px]'
-                  : index === 2
-                  ? 'md:col-span-5 h-[200px] md:h-[300px]'
-                  : index === 3
-                  ? 'md:col-span-6 h-[200px] md:h-[300px]'
-                  : 'md:col-span-4 h-[200px] md:h-[300px]';
+              const sizeClass = gridSpan(index, caseStudies.length);
 
               return (
                 <motion.div
@@ -110,7 +101,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({ caseStudies, servicesPage }) 
                   variants={caseStudyVariants}
                   className={`
                     rounded-xl p-6 flex flex-col justify-end relative overflow-hidden
-                    cursor-pointer
                     ${sizeClass}
                   `}
                   style={{

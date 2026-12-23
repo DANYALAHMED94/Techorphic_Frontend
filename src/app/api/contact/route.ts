@@ -56,7 +56,7 @@ interface Lead {
   name: string;
   email: string;
   company: string;
-  technologies: string;
+  timeline: string;
   howHear: string;
   message: string;
   services: string[];
@@ -70,7 +70,7 @@ function buildEmail(lead: Lead) {
     ['Company', lead.company],
     ['Services', lead.services.join(', ')],
     ['Budget', lead.budget.join(', ')],
-    ['Technologies', lead.technologies],
+    ['Wants to start', lead.timeline],
     ['Heard about us', lead.howHear],
   ];
   const filled = rows.filter(([, value]) => value);
@@ -148,11 +148,13 @@ async function saveLead(lead: Lead): Promise<boolean> {
         name: lead.name,
         email: lead.email,
         companyName: lead.company,
-        technologies: lead.technologies,
         referralSource: lead.howHear,
         services: lead.services,
         budget: lead.budget,
-        message: lead.message,
+        // Strapi has no timeline field, so it is kept with the message.
+        message: lead.timeline
+          ? `${lead.message}\n\nWants to start: ${lead.timeline}`
+          : lead.message,
       },
     }),
     signal: AbortSignal.timeout(10000),
@@ -184,7 +186,7 @@ export async function POST(request: Request) {
     name: str(body.name, MAX.short),
     email: str(body.email, MAX.short),
     company: str(body.company, MAX.short),
-    technologies: str(body.technologies, MAX.short),
+    timeline: str(body.timeline, MAX.short),
     howHear: str(body.howHear, MAX.short),
     message: str(body.message, MAX.message),
     services: list(body.selectedServices),

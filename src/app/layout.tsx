@@ -4,6 +4,7 @@ import './globals.css';
 import FAQsSection from '@/features/landing/FAQsSection/FAQsSection';
 import Footer from '@/features/landing/footer/footer';
 import { fetchHomepage } from '@/lib/api';
+import MotionProvider from '@/components/custom/MotionProvider';
 import { BASE_URL } from '@/lib/seo';
 
 const geistSans = Geist({
@@ -40,9 +41,13 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
-        <FAQsSection faqs={faqData} title={faqTitle} />
-        <Footer footer={footerData} />
+        <MotionProvider>
+          <main>
+            {children}
+            <FAQsSection faqs={faqData} title={faqTitle} />
+          </main>
+          <Footer footer={footerData} />
+        </MotionProvider>
       </body>
     </html>
   );

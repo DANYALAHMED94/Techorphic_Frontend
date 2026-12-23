@@ -1,4 +1,7 @@
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: '/free-audit', destination: '/contact', permanent: true }];
+  },
   images: {
     remotePatterns: [
       {

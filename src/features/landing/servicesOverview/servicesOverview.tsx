@@ -326,7 +326,8 @@ export default function ServicesOverview({
               <p className="text-2xl md:text-3xl text-gray-700">{cta_title}</p>
               <p className="text-2xl md:text-3xl text-gray-700">{cta_description}</p>
             </motion.div>
-            <motion.button
+            <motion.a
+              href="/contact"
               variants={buttonVariants}
               initial="initial"
               whileHover="hover"
@@ -335,7 +336,7 @@ export default function ServicesOverview({
             >
               <motion.div className="absolute inset-0" transition={{ duration: 0.15 }} />
               <span className="relative z-10">{cta_button}</span>
-            </motion.button>
+            </motion.a>
           </motion.div>
 
           {/* Case Studies Section */}

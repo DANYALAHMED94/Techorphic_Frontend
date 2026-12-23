@@ -68,6 +68,7 @@ const Navbar = () => {
             href="https://calendly.com/techorphic-sales/30min"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Let's discuss: book a call"
             className="inline-flex items-center justify-center h-[49px]"
           >
             <LETSDISCUSS />
@@ -80,6 +81,7 @@ const Navbar = () => {
             onClick={toggleMobileMenu}
             className="text-[#323232] hover:text-gray-900 focus:outline-none focus:text-gray-900 p-2"
             aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? (
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,7 +111,7 @@ const Navbar = () => {
         className={`lg:hidden relative z-50 transition-all duration-300 ease-in-out ${
           isMobileMenuOpen
             ? 'max-h-[1000px] opacity-100 mt-4 pb-6'
-            : 'max-h-0 opacity-0 overflow-hidden'
+            : 'max-h-0 opacity-0 overflow-hidden invisible'
         }`}
       >
         <div className="border-t border-gray-200 pt-4">
@@ -146,6 +148,7 @@ const Navbar = () => {
             <Link
               href="/contact"
               onClick={closeMobileMenu}
+              aria-label="Let's discuss"
               className="inline-flex items-center justify-center h-[49px] mt-2 mx-auto flex-shrink-0"
             >
               <LETSDISCUSS />
