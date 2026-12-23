@@ -2,33 +2,24 @@ import Link from 'next/link';
 import { ArrowUpRight, Check, Minus } from 'lucide-react';
 import Navbar from '@/features/landing/nav/Navbar';
 import { PROJECT_DETAILS } from '@/constants/projects';
-import {
-  FLUTTER_BUILDS,
-  FLUTTER_DOES_NOT_FIT,
-  FLUTTER_FITS,
-  FLUTTER_QUESTIONS,
-  FLUTTER_STEPS,
-} from '@/content/flutter';
-import { pageMetadata } from '@/lib/seo';
-
-export const metadata = pageMetadata({
-  title: 'Flutter App Development',
-  description:
-    'iOS and Android apps from one Flutter codebase, with the backend and admin panel behind them. See Flutter apps Techorphic has built and get an estimate.',
-  path: '/flutter-app-development',
-});
-
-// The Owensboro App first: it is on both app stores and has a client review below.
-const PROJECTS = ['owensboro', 'indie'].flatMap((key) =>
-  PROJECT_DETAILS.filter((project) => project.key === key),
-);
-const SCREENS = PROJECTS[0]?.screenshots ?? [];
+import { servicePage } from '@/content/service-pages';
+import type { ServicePage } from '@/content/service-pages/types';
 
 const heading = 'font-display text-3xl leading-tight md:text-5xl';
 const primaryButton =
   'inline-block rounded-[16px] bg-[#00FFBC] px-8 py-3 text-lg text-black transition hover:bg-[#00E2A6]';
 
-export default function FlutterPage() {
+export default function ServiceLanding({ page }: { page: ServicePage }) {
+  const projects = page.work.projects.flatMap(({ key, summary, highlights }) =>
+    PROJECT_DETAILS.filter((project) => project.key === key).map((project) => ({
+      ...project,
+      summary: summary ?? project.summary[0],
+      highlights: highlights ?? project.highlights,
+    })),
+  );
+  const screens = PROJECT_DETAILS.find((project) => project.key === page.work.screenshots);
+  const related = page.related.flatMap((slug) => servicePage(slug) ?? []);
+
   return (
     <>
       <div
@@ -41,36 +32,33 @@ export default function FlutterPage() {
         <section className="px-6 pt-16 pb-20 md:pt-24 md:pb-28">
           <div className="mx-auto max-w-7xl">
             <h1 className="font-display max-w-4xl text-4xl leading-tight md:text-6xl">
-              Flutter App Development
+              {page.name}
             </h1>
-            <p className="mt-8 max-w-3xl text-xl leading-relaxed md:text-2xl">
-              We design and build iOS and Android apps from one Flutter codebase, along with the
-              backend and admin panel that keep them running.
-            </p>
+            <p className="mt-8 max-w-3xl text-xl leading-relaxed md:text-2xl">{page.intro}</p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
               <Link href="/contact" className={primaryButton}>
                 Get a Free Estimation
               </Link>
-              <a href="#apps" className="text-lg font-medium underline underline-offset-4">
-                See apps we have built
+              <a href="#work" className="text-lg font-medium underline underline-offset-4">
+                {page.work.linkLabel}
               </a>
             </div>
           </div>
         </section>
       </div>
 
-      <section id="apps" className="scroll-mt-4 bg-black px-6 py-20 text-white md:py-28">
+      <section id="work" className="scroll-mt-4 bg-black px-6 py-20 text-white md:py-28">
         <div className="mx-auto max-w-7xl">
-          <h2 className={heading}>Flutter apps we have built</h2>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {PROJECTS.map((project) => (
+          <h2 className={heading}>{page.work.heading}</h2>
+          <div className={`mt-12 grid gap-6 ${projects.length > 1 ? 'lg:grid-cols-2' : ''}`}>
+            {projects.map((project) => (
               <article
                 key={project.key}
                 className="flex flex-col rounded-2xl border border-white/20 p-6 md:p-8"
               >
                 <p className="text-[#00FFBC]">{project.platforms.join(', ')}</p>
                 <h3 className="mt-2 text-2xl font-bold md:text-3xl">{project.title}</h3>
-                <p className="mt-4 text-lg leading-relaxed text-white/80">{project.summary[0]}</p>
+                <p className="mt-4 text-lg leading-relaxed text-white/80">{project.summary}</p>
                 <ul className="mt-6 space-y-3">
                   {project.highlights.map((item) => (
                     <li key={item} className="flex gap-3">
@@ -99,32 +87,44 @@ export default function FlutterPage() {
             ))}
           </div>
 
-          <h3 className="mt-16 text-xl font-bold">Screens from The Owensboro App</h3>
-          <div
-            role="group"
-            aria-label="Screens from The Owensboro App"
-            tabIndex={0}
-            className="mt-6 flex gap-4 overflow-x-auto pb-3"
-          >
-            {SCREENS.map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={src}
-                src={src}
-                alt={`The Owensboro App, screen ${i + 1}`}
-                loading="lazy"
-                className="h-[380px] w-auto shrink-0 rounded-2xl md:h-[520px]"
-              />
-            ))}
-          </div>
+          {page.work.note && (
+            <p className="mt-10 max-w-4xl text-lg leading-relaxed text-white/80">
+              {page.work.note}
+            </p>
+          )}
+
+          {screens?.screenshots && (
+            <>
+              <h3 className="mt-16 text-xl font-bold">Screens from {screens.title}</h3>
+              <div
+                role="group"
+                aria-label={`Screens from ${screens.title}`}
+                tabIndex={0}
+                className="mt-6 flex gap-4 overflow-x-auto pb-3"
+              >
+                {screens.screenshots.map((src, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={src}
+                    src={src}
+                    alt={`${screens.title}, screen ${i + 1}`}
+                    loading="lazy"
+                    className="h-[380px] w-auto shrink-0 rounded-2xl md:h-[520px]"
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </section>
 
       <section className="bg-white px-6 py-20 text-black md:py-28">
         <div className="mx-auto max-w-7xl">
-          <h2 className={heading}>What we build with Flutter</h2>
-          <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {FLUTTER_BUILDS.map(({ title, text }) => (
+          <h2 className={heading}>{page.builds.heading}</h2>
+          <div
+            className={`mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 ${page.builds.items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
+          >
+            {page.builds.items.map(({ title, text }) => (
               <div key={title} className="border-t-2 border-[#00E2A6] pt-5">
                 <h3 className="text-xl font-bold">{title}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-[#404040]">{text}</p>
@@ -136,12 +136,12 @@ export default function FlutterPage() {
 
       <section className="bg-[#EFFFFA] px-6 py-20 text-black md:py-28">
         <div className="mx-auto max-w-7xl">
-          <h2 className={heading}>Is Flutter right for your app?</h2>
+          <h2 className={heading}>{page.fit.heading}</h2>
           <div className="mt-12 grid gap-12 md:grid-cols-2">
             <div>
-              <h3 className="text-xl font-bold">It is a good fit when</h3>
+              <h3 className="text-xl font-bold">{page.fit.goodHeading}</h3>
               <ul className="mt-5 space-y-4 text-lg leading-relaxed">
-                {FLUTTER_FITS.map((item) => (
+                {page.fit.good.map((item) => (
                   <li key={item} className="flex gap-3">
                     <Check aria-hidden className="mt-1.5 h-5 w-5 shrink-0 text-[#007A5A]" />
                     {item}
@@ -150,9 +150,9 @@ export default function FlutterPage() {
               </ul>
             </div>
             <div>
-              <h3 className="text-xl font-bold">Something else may suit you better when</h3>
+              <h3 className="text-xl font-bold">{page.fit.otherHeading}</h3>
               <ul className="mt-5 space-y-4 text-lg leading-relaxed">
-                {FLUTTER_DOES_NOT_FIT.map((item) => (
+                {page.fit.other.map((item) => (
                   <li key={item} className="flex gap-3">
                     <Minus aria-hidden className="mt-1.5 h-5 w-5 shrink-0 text-[#404040]" />
                     {item}
@@ -164,11 +164,30 @@ export default function FlutterPage() {
         </div>
       </section>
 
+      {page.guide && (
+        <section className="bg-white px-6 pt-20 text-black md:pt-28">
+          <div className="mx-auto max-w-7xl">
+            <h2 className={heading}>{page.guide.heading}</h2>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#404040]">
+              {page.guide.intro}
+            </p>
+            <dl className="mt-10 divide-y divide-black/15 border-y border-black/15">
+              {page.guide.items.map(({ title, text }) => (
+                <div key={title} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr] md:gap-10">
+                  <dt className="text-xl font-bold">{title}</dt>
+                  <dd className="text-lg leading-relaxed text-[#404040]">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
       <section className="bg-white px-6 py-20 text-black md:py-28">
         <div className="mx-auto max-w-7xl">
           <h2 className={heading}>How a project runs</h2>
           <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {FLUTTER_STEPS.map(({ title, text }, i) => (
+            {page.steps.map(({ title, text }, i) => (
               <li key={title}>
                 <h3 className="text-xl font-bold">
                   {i + 1}. {title}
@@ -178,9 +197,9 @@ export default function FlutterPage() {
             ))}
           </ol>
 
-          <h2 className={`${heading} mt-24`}>Questions about Flutter apps</h2>
+          <h2 className={`${heading} mt-24`}>{page.questions.heading}</h2>
           <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {FLUTTER_QUESTIONS.map(({ title, text }) => (
+            {page.questions.items.map(({ title, text }) => (
               <div key={title}>
                 <h3 className="text-xl font-bold">{title}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-[#404040]">{text}</p>
@@ -190,12 +209,26 @@ export default function FlutterPage() {
         </div>
       </section>
 
+      {related.length > 0 && (
+        <section className="bg-[#EFFFFA] px-6 py-14 text-black">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-8 gap-y-4">
+            <h2 className="text-xl font-bold">Related services</h2>
+            {related.map(({ slug, name }) => (
+              <Link
+                key={slug}
+                href={`/${slug}`}
+                className="text-lg font-medium underline underline-offset-4"
+              >
+                {name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="bg-black px-6 py-20 text-center text-white">
-        <h2 className={heading}>Have an app in mind?</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
-          Tell us what it should do and when you want to launch. We will reply with questions and an
-          estimate.
-        </p>
+        <h2 className={heading}>{page.closing.heading}</h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">{page.closing.text}</p>
         <Link href="/contact" className={`${primaryButton} mt-8`}>
           Get a Free Estimation
         </Link>
