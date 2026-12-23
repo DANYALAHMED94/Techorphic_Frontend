@@ -2,7 +2,9 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useEffect, useState, useCallback, useMemo } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { SERVICE_PAGES } from '@/constants/servicePages';
 import ProjectModal, { StandaloneArt } from '@/features/landing/projects/ProjectModal';
 import {
   buildProjects,
@@ -323,7 +325,20 @@ export default function ServicesOverview({
                       }}
                     >
                       <div className="flex items-center space-x-3">
-                        <p className="text-[#00FFBC] text-lg font-medium">{item}</p>
+                        {SERVICE_PAGES[item] ? (
+                          <Link
+                            href={SERVICE_PAGES[item]}
+                            className="group/link inline-flex items-center gap-2 rounded-sm text-lg font-medium text-[#00FFBC] underline decoration-2 underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FFBC]"
+                          >
+                            {item}
+                            <ArrowRight
+                              aria-hidden
+                              className="h-5 w-5 shrink-0 transition-transform group-hover/link:translate-x-1"
+                            />
+                          </Link>
+                        ) : (
+                          <p className="text-[#00FFBC] text-lg font-medium">{item}</p>
+                        )}
                       </div>
                     </motion.div>
                   ))}
