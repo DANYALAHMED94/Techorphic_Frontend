@@ -18,6 +18,16 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+const GTM_ID = 'GTM-MGWMKVP5';
+
+// Google's snippet for this container. It belongs here only: every page uses this layout, and
+// Google allows one tag per page.
+const GOOGLE_TAG = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: { default: 'Techorphic | Software Development', template: '%s | Techorphic' },
@@ -41,6 +51,10 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: GOOGLE_TAG }} />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <MotionProvider>
           <main>
