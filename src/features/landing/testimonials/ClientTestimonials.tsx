@@ -1,22 +1,24 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { motion, useInView, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { REVIEWS } from '@/constants/reviews';
 
 export default function ClientTestimonials() {
   const hasSeveral = REVIEWS.length > 1;
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
   const review = REVIEWS[currentSlide];
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, amount: 0.1 });
 
   useEffect(() => {
-    if (!hasSeveral) return;
+    if (!hasSeveral || isPaused || reduceMotion) return;
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % REVIEWS.length);
     }, 9000);
     return () => clearInterval(interval);
-  }, [hasSeveral]);
+  }, [hasSeveral, isPaused, reduceMotion, currentSlide]);
 
   // Animation variants
   const containerVariants = {
@@ -97,6 +99,10 @@ export default function ClientTestimonials() {
       ref={ref}
       className="relative md:min-h-screen bg-black text-white flex flex-col items-center justify-center py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
       style={{ backgroundImage: "url('/features-bg.svg')" }}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? 'visible' : 'hidden'}
@@ -248,17 +254,24 @@ export default function ClientTestimonials() {
               {REVIEWS.map((_, index) => (
                 <motion.button
                   key={index}
-                  className={`w-2 h-2 sm:w-2 sm:h-2 lg:w-2 lg:h-2 transition-all duration-300 ${
-                    index === currentSlide ? 'bg-[#00A77B] scale-110' : 'bg-white hover:bg-gray-300'
-                  }`}
+                  className="group flex h-6 w-6 items-center justify-center"
                   onClick={() => setCurrentSlide(index)}
-                  aria-label={`Go to slide ${index + 1}`}
+                  aria-label={`Show the review from ${REVIEWS[index].name}`}
+                  aria-current={index === currentSlide}
                   whileHover={{ scale: 1.2 }}
                   whileTap={{ scale: 0.9 }}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.1 + 0.8 }}
-                />
+                >
+                  <span
+                    className={`h-2 w-2 transition-all duration-300 ${
+                      index === currentSlide
+                        ? 'bg-[#00A77B] scale-110'
+                        : 'bg-white group-hover:bg-gray-300'
+                    }`}
+                  />
+                </motion.button>
               ))}
             </motion.div>
 
