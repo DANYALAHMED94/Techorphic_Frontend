@@ -120,7 +120,7 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
         >
           <motion.h2
             variants={textRevealVariants}
-            className="text-3xl md:text-4xl lg:text-5xl font-[400] font-overcame mb-4"
+            className="text-3xl md:text-4xl lg:text-5xl font-[400] font-display mb-4"
           >
             <motion.span
               initial={{ opacity: 0, y: 50 }}

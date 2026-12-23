@@ -83,12 +83,11 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
         <div className="container mx-auto px-4 py-16 relative z-10">
           {/* Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-overcame tracking-tight whitespace-pre-line">
+            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-display tracking-tight whitespace-pre-line">
               {data?.title || 'SOLUTIONS WE HAVE PROVIDED'}
             </h2>
             <p className="text-xl md:text-2xl text-white max-w-2xl mx-auto leading-relaxed">
-              {data?.description ||
-                'We Have Served Diverse Clientele with Web Development in Los Angeles'}
+              {data?.description}
             </p>
           </div>
 
@@ -125,30 +124,6 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
                           <p className="text-gray-700 text-xl font-[400] leading-relaxed">
                             {solution.description}
                           </p>
-                        </div>
-
-                        {/* Stats Cards */}
-                        <div className="space-y-3">
-                          <div className="bg-[#00FFBC] rounded-2xl px-4 py-2 text-gray-900 shadow-lg">
-                            <div className="flex items-center space-x-4 justify-between">
-                              <span className="text-4xl font-bold pb-6">
-                                {solution.years_stats}
-                              </span>
-                              <span className="text-xl leading-tight text-right">
-                                {solution.years_description}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="bg-[#00FFBC] rounded-2xl px-4 py-2 text-gray-900 shadow-lg">
-                            <div className="flex items-center space-x-4 justify-between">
-                              <span className="text-4xl font-bold pb-6">
-                                {solution.clients_stats}
-                              </span>
-                              <span className="text-xl leading-tight text-right">
-                                {solution.clients_description}
-                              </span>
-                            </div>
-                          </div>
                         </div>
                       </div>
 

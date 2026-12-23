@@ -319,7 +319,7 @@ export default function FreeAuditForm() {
         transition={{ duration: 0.8, delay: 0.2 }}
       >
         <motion.h2
-          className="text-4xl md:text-5xl  font-overcame font-extrabold mb-4 uppercase tracking-widest text-black"
+          className="text-4xl md:text-5xl  font-display font-extrabold mb-4 uppercase tracking-widest text-black"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
           transition={{ duration: 0.6, delay: 0.4 }}

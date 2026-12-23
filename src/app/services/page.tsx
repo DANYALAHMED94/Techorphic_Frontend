@@ -8,6 +8,7 @@ import WhyTechorphic from '@/features/services/WhyUs';
 import React from 'react';
 import { fetchHomepage, fetchServicesPage } from '@/lib/api';
 import { pageMetadata } from '@/lib/seo';
+import { withServicesCopy } from '@/content/services';
 
 export const metadata = pageMetadata({
   title: 'Web, Mobile & Cloud Development Services',
@@ -18,7 +19,7 @@ export const metadata = pageMetadata({
 
 export default async function page() {
   const homepageData = await fetchHomepage();
-  const servicesPageData = await fetchServicesPage();
+  const servicesPageData = withServicesCopy(await fetchServicesPage());
 
   const caseStudiesData = homepageData?.case_studie?.[0] ?? {};
   const webDevProcessData = servicesPageData?.web_development_process || null;

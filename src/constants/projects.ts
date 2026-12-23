@@ -44,13 +44,12 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     platforms: ['Web'],
     tagline: 'Less paperwork, more time with clients.',
     summary: [
-      'Gruwp is a HIPAA-compliant therapy platform built for clinicians. It automates SOAP notes, tracks client goals and keeps communication in one place, cutting the admin work that sits around every session.',
+      'Gruwp is a therapy platform built for clinicians. It automates SOAP notes, tracks client goals and keeps communication in one place, cutting the admin work that sits around every session.',
     ],
     highlights: [
       'Automated SOAP note generation',
       'Client goal tracking across sessions',
       'Secure clinician and client communication',
-      'Built around HIPAA compliance requirements',
     ],
     tech: [],
     links: [],

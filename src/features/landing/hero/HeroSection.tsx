@@ -70,9 +70,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="w-full md:w-[50%]">
             <h1
               id="hero-heading"
-              className="font-normal text-5xl md:leading-[80px] md:text-[68px] md:tracking-[-0.017em] text-[#020209] md:max-w-[460px]"
+              className="font-bold text-5xl md:leading-[80px] md:text-[68px] md:tracking-[-0.017em] text-[#020209] md:max-w-[460px]"
               style={{
-                fontFamily: 'Overcame Demo, system-ui, -apple-system, sans-serif',
+                fontFamily: 'Orbitron Display, system-ui, -apple-system, sans-serif',
                 textShadow: '4px 4px 4px rgba(0, 0, 0, 0.25)',
                 verticalAlign: 'middle',
               }}
@@ -165,9 +165,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Static description */}
           <p className="font-[300] md:text-[36px] text-[30px] leading-[110%] tracking-[-1.7%] max-w-5xl">
-            Techorphic is a custom software development company that delivers scalable, intuitive
-            solutions — including apps processing over 1M+ monthly payments and healthcare platforms
-            that cut sign-up time by 40%. We&#39;re your success partner.
+            Techorphic is a custom software development company. We design, build and support
+            websites, web apps and mobile apps for startups and growing businesses.
           </p>
 
           {/* CTA Buttons */}

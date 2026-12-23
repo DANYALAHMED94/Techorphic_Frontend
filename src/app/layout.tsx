@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
 import FAQsSection from '@/features/landing/FAQsSection/FAQsSection';
 import Footer from '@/features/landing/footer/footer';
 import { fetchHomepage } from '@/lib/api';
@@ -37,13 +36,11 @@ export default async function RootLayout({
   const faqSection = data?.FAQSection?.[0] ?? null;
   const faqData = faqSection?.faqitem ?? [];
   const faqTitle = faqSection?.title ?? 'FAQS';
-  const testimonials = data?.ClientTestimonial?.testimonialItem ?? [];
 
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
-        <ClientTestimonials testimonials={testimonials} />
         <FAQsSection faqs={faqData} title={faqTitle} />
         <Footer footer={footerData} />
       </body>

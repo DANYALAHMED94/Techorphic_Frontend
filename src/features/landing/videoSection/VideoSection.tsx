@@ -91,7 +91,7 @@ export default function VideoSection({
     >
       <motion.div className="text-center mb-8 max-w-4xl" variants={itemVariants}>
         <motion.h2
-          className="text-4xl md:text-5xl font-overcame lg:text-6xl font-bold text-black mb-6 leading-tight max-w-[630px]"
+          className="text-4xl md:text-5xl font-display lg:text-6xl font-bold text-black mb-6 leading-tight max-w-[630px]"
           variants={itemVariants}
         >
           <motion.span
