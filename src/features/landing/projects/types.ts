@@ -1,3 +1,4 @@
+import { compressedImage } from '@/lib/images';
 import { PROJECT_DETAILS, type ProjectDetail } from '@/constants/projects';
 
 export interface Project extends Omit<ProjectDetail, 'match' | 'key'> {
@@ -46,7 +47,8 @@ export function buildProjects(images: StrapiCaseStudyImage[] = []): Project[] {
   const used = new Set<string>();
 
   const fromStrapi = images.map((image): Project => {
-    const imageUrl = image.case_studies_img?.url;
+    const sourceUrl = image.case_studies_img?.url;
+    const imageUrl = sourceUrl && compressedImage(sourceUrl);
     const strapiText = (image.case_studies_img_description ?? [])
       .flatMap((block) => block.children ?? [])
       .map((child) => child.text ?? '')

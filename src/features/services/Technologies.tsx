@@ -30,7 +30,7 @@ export default function Technologies({ data }: TechnologiesProps) {
 
   return (
     <div
-      className="min-h-[100vh] w-full bg-cover bg-center relative"
+      className="md:min-h-[100vh] pb-12 md:pb-0 w-full bg-cover bg-center relative"
       style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
     >
       <div className="max-w-7xl mx-auto">
@@ -47,7 +47,7 @@ export default function Technologies({ data }: TechnologiesProps) {
 
         {/* First row of tech icons (aligned right, same as static) */}
         {data.tech_icons && data.tech_icons.length > 0 && (
-          <div className="my-10">
+          <div className="my-10 px-4 md:px-0">
             <div className="flex items-center justify-end">
               <div className="grid grid-cols-7 gap-1">
                 {data.tech_icons.map((item) => (
@@ -71,7 +71,7 @@ export default function Technologies({ data }: TechnologiesProps) {
 
             {/* Second row (bottom icons, centered, same spacing as static) */}
             {data.bottom_icon && data.bottom_icon.length > 0 && (
-              <div className="grid grid-cols-7 mt-12 gap-18 w-fit">
+              <div className="grid grid-cols-7 mt-8 md:mt-12 gap-4 md:gap-18 md:w-fit">
                 {data.bottom_icon.map((item) => (
                   <div
                     key={item.id}
@@ -95,7 +95,7 @@ export default function Technologies({ data }: TechnologiesProps) {
 
         {/* Bottom description */}
         {data.bottom_description && (
-          <p className="text-lg md:text-xl lg:text-2xl text-[#041913] max-w-xl leading-relaxed">
+          <p className="px-6 md:px-0 text-lg md:text-xl lg:text-2xl text-[#041913] max-w-xl leading-relaxed">
             {data.bottom_description}
           </p>
         )}
