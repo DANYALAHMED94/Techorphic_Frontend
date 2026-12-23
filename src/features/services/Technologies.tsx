@@ -36,9 +36,9 @@ export default function Technologies({ data }: TechnologiesProps) {
       <div className="max-w-7xl mx-auto">
         {/* Title + Description */}
         <div className="container mx-auto px-6 pt-20 pb-6 text-center relative z-10">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-[400] font-overcame mb-4 leading-tight whitespace-pre-line">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-[400] font-overcame mb-4 leading-tight whitespace-pre-line">
             {data.title}
-          </h1>
+          </h2>
 
           <p className="text-lg md:text-xl lg:text-2xl text-[#041913] max-w-xl mx-auto leading-relaxed">
             {data.description}

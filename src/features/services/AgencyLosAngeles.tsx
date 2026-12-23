@@ -118,7 +118,7 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
           variants={containerVariants}
           className="container mx-auto px-6 pb-6 text-center relative z-10"
         >
-          <motion.h1
+          <motion.h2
             variants={textRevealVariants}
             className="text-3xl md:text-4xl lg:text-5xl font-[400] font-overcame mb-4"
           >
@@ -130,7 +130,7 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
             >
               {section?.title || 'Premier Agency Section'}
             </motion.span>
-          </motion.h1>
+          </motion.h2>
 
           <motion.div
             variants={textRevealVariants}

@@ -125,9 +125,9 @@ export default function WhyTechorphic({ data }: { data: WhyUsData }) {
       <div className="max-w-6xl w-full text-center relative z-10 mt-10">
         {/* Title */}
         <div ref={titleRef} className="mb-6">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight tracking-tight">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight tracking-tight">
             {data?.title}
-          </h1>
+          </h2>
         </div>
 
         {/* Subtitle */}

@@ -67,10 +67,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Main Content Grid */}
         <div className="flex flex-col w-full justify-between">
           {/* Left Column - Main Heading */}
-          <div className="w-[50%]">
+          <div className="w-full md:w-[50%]">
             <h1
               id="hero-heading"
-              className="font-normal leading-[80px] md:text-[68px] text-[40px] hidden md:block tracking-[-0.017em] text-[#020209] max-w-[460px]"
+              className="font-normal text-5xl md:leading-[80px] md:text-[68px] md:tracking-[-0.017em] text-[#020209] md:max-w-[460px]"
               style={{
                 fontFamily: 'Overcame Demo, system-ui, -apple-system, sans-serif',
                 textShadow: '4px 4px 4px rgba(0, 0, 0, 0.25)',
@@ -80,18 +80,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               {title}
             </h1>
           </div>
-
-          {/* Mobile title */}
-          <h1
-            className="block md:hidden text-5xl"
-            style={{
-              fontFamily: 'Overcame Demo, system-ui, -apple-system, sans-serif',
-              textShadow: '4px 4px 4px rgba(0, 0, 0, 0.25)',
-              verticalAlign: 'middle',
-            }}
-          >
-            {title.replace(/\n/g, ' ')}
-          </h1>
 
           {/* Right Column - Description */}
           <div className="flex items-end md:justify-end transform md:-translate-y-13 mt-6 sm:mt-0">
