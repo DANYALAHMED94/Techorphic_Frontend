@@ -27,4 +27,9 @@ export const REVIEWS: Review[] = [
     name: 'Abdul Wahab',
     role: 'Founder, Hoyaal',
   },
+  {
+    text: 'I had an idea for an application that I wanted to create so I reached out to Asim, he did a great job and stayed in communication with me the entire process. His help was greatly appreciated and I couldn’t have completed this project without him. I am going to continue using him for future projects and I will refer him to anyone in need of his work. Highly recommended for anyone looking for good work and good communication.',
+    name: 'Javier',
+    role: 'Owner, The Owensboro App',
+  },
 ];

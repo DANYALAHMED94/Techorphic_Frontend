@@ -190,7 +190,7 @@ export default function ClientTestimonials() {
                         ) : (
                           <span
                             aria-hidden="true"
-                            className="font-display text-2xl lg:text-4xl font-bold text-[#33E2B4]"
+                            className="text-2xl lg:text-4xl font-semibold text-[#33E2B4]"
                           >
                             {review.name.charAt(0)}
                           </span>
