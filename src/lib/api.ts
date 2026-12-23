@@ -10,6 +10,21 @@ const api = axios.create({
   },
 });
 
+// Strapi sometimes answers with a passing 500 under load, and one of those is enough to fail
+// a whole build. Server errors and dropped connections are tried again after 1, 2 and 4 seconds.
+const RETRY_DELAYS_MS = [1000, 2000, 4000];
+
+api.interceptors.response.use(undefined, async (error) => {
+  const config = error.config;
+  const attempt = config?.retryAttempt ?? 0;
+  const temporary = !error.response || error.response.status >= 500;
+  if (!config || !temporary || attempt >= RETRY_DELAYS_MS.length) throw error;
+
+  console.warn(`Retrying Strapi ${config.url} after: ${error.message}`);
+  await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+  return api.request({ ...config, retryAttempt: attempt + 1 });
+});
+
 // Wrapped in React cache() so multiple server-side callers in one render
 // (e.g. layout + page) share a single HTTP request instead of refetching.
 export const fetchHomepage = cache(async () => {
