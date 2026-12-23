@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import FAQsSection from '@/features/landing/FAQsSection/FAQsSection';
 import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
@@ -64,6 +65,7 @@ export default async function RootLayout({
           </main>
           <Footer footer={footerData} />
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
