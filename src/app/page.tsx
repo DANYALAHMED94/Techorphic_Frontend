@@ -10,6 +10,7 @@ import FocusedAreasCards from '@/features/landing/whoweare/FocusedAreasCards';
 import PageWrapper from './PageWrapper';
 import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
 import Script from 'next/script';
+import { SITE_URL, SOCIAL_LINKS } from '@/lib/site';
 
 export const revalidate = 60;
 
@@ -30,11 +31,11 @@ export const metadata = {
     title: 'Techorphic | Scalable Software Development',
     description:
       'We build scalable, intuitive apps that power growth — from fintech to healthcare and beyond.',
-    url: 'https://your-domain.com',
+    url: SITE_URL,
     siteName: 'Techorphic',
     images: [
       {
-        url: 'https://your-domain.com/og-image.jpg',
+        url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: 'Techorphic Software Solutions',
@@ -48,7 +49,7 @@ export const metadata = {
     title: 'Techorphic | Scalable Software Development',
     description:
       'Apps processing over 1M payments monthly and tools boosting healthcare signups by 40%.',
-    images: ['https://your-domain.com/og-image.jpg'],
+    images: [`${SITE_URL}/og-image.jpg`],
   },
 };
 
@@ -87,9 +88,9 @@ export default async function Home() {
             '@context': 'https://schema.org',
             '@type': 'Organization',
             name: 'Techorphic',
-            url: 'https://your-domain.com',
-            logo: 'https://your-domain.com/logo.png',
-            sameAs: ['https://linkedin.com/company/techorphic', 'https://twitter.com/techorphic'],
+            url: SITE_URL,
+            logo: `${SITE_URL}/logo.svg`,
+            sameAs: SOCIAL_LINKS.map((link) => link.href),
           }),
         }}
       />
