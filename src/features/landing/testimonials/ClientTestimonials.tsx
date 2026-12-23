@@ -1,24 +1,30 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import { motion, useInView, useReducedMotion, AnimatePresence } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { REVIEWS } from '@/constants/reviews';
+
+// Long enough to read the review at an easy pace, and never under 9 seconds.
+const readingTimeMs = (text: string) => Math.max(9000, text.split(/\s+/).length * 350);
+const isLong = (text: string) => text.length > 300;
 
 export default function ClientTestimonials() {
   const hasSeveral = REVIEWS.length > 1;
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const reduceMotion = useReducedMotion();
-  const review = REVIEWS[currentSlide];
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, amount: 0.1 });
 
   useEffect(() => {
-    if (!hasSeveral || isPaused || reduceMotion) return;
-    const interval = setInterval(() => {
+    if (!hasSeveral || !isInView || isPaused || reduceMotion) return;
+    // On phones the section is as tall as the review in it, so moving on by itself would
+    // shift the page under the reader. Visitors use the arrows there.
+    if (!window.matchMedia('(min-width: 640px)').matches) return;
+    const timer = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % REVIEWS.length);
-    }, 9000);
-    return () => clearInterval(interval);
-  }, [hasSeveral, isPaused, reduceMotion, currentSlide]);
+    }, readingTimeMs(REVIEWS[currentSlide].text));
+    return () => clearTimeout(timer);
+  }, [hasSeveral, isInView, isPaused, reduceMotion, currentSlide]);
 
   // Animation variants
   const containerVariants = {
@@ -53,31 +59,6 @@ export default function ClientTestimonials() {
         duration: 0.8,
         ease: 'easeOut',
         delay: 0.4,
-      },
-    },
-  };
-
-  const testimonialVariants = {
-    enter: {
-      x: 300,
-      opacity: 0,
-    },
-    center: {
-      zIndex: 1,
-      x: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut',
-      },
-    },
-    exit: {
-      zIndex: 0,
-      x: -300,
-      opacity: 0,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut',
       },
     },
   };
@@ -167,59 +148,68 @@ export default function ClientTestimonials() {
             animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <div className="relative h-[340px] sm:h-[300px] lg:h-[350px]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentSlide}
-                  className="absolute inset-0 flex flex-col items-center justify-center px-2 sm:px-4 lg:px-8"
-                  variants={testimonialVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                >
-                  {/* Testimonial Text */}
+            {/* All reviews share one grid cell, so from tablets up the section keeps the height
+                of the longest one and never jumps. */}
+            <div className="grid sm:min-h-[300px] lg:min-h-[350px]">
+              {REVIEWS.map((review, index) => {
+                const isCurrent = index === currentSlide;
+                return (
                   <motion.div
-                    className="mb-6 sm:mb-8 lg:mb-12"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
+                    key={review.name}
+                    className={`col-start-1 row-start-1 flex flex-col items-center justify-center px-2 sm:px-4 lg:px-8 ${
+                      isCurrent ? '' : 'invisible max-sm:hidden'
+                    }`}
+                    initial={false}
+                    animate={isCurrent ? { opacity: 1, x: 0 } : { opacity: 0, x: 80 }}
+                    transition={{ duration: isCurrent ? 0.5 : 0, ease: 'easeOut' }}
                   >
-                    <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl leading-relaxed max-w-xs sm:max-w-md md:max-w-lg lg:max-w-2xl xl:max-w-4xl mx-auto px-2">
+                    {/* Testimonial Text */}
+                    <p
+                      className={`mb-6 sm:mb-8 lg:mb-12 mx-auto px-2 leading-relaxed whitespace-pre-line text-sm sm:text-base ${
+                        isLong(review.text)
+                          ? 'max-w-md sm:max-w-2xl lg:text-lg xl:max-w-4xl'
+                          : 'max-w-xs sm:max-w-md md:max-w-lg md:text-lg lg:max-w-2xl lg:text-xl xl:max-w-4xl xl:text-2xl'
+                      }`}
+                    >
                       &ldquo;{review.text}&rdquo;
                     </p>
-                  </motion.div>
 
-                  {/* Client Information */}
-                  <motion.div
-                    className="flex flex-col sm:flex-row items-center justify-center space-y-3 sm:space-y-0 sm:space-x-4 lg:space-x-6"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
-                  >
-                    <motion.div
-                      className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full overflow-hidden border-2 border-[#33E2B4] flex items-center justify-center bg-gray-800"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <img
-                        src={review.photo}
-                        alt={review.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </motion.div>
+                    {/* Client Information */}
+                    <div className="flex flex-col sm:flex-row items-center justify-center space-y-3 sm:space-y-0 sm:space-x-4 lg:space-x-6">
+                      <motion.div
+                        className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full overflow-hidden border-2 border-[#33E2B4] flex items-center justify-center bg-[#04382b]"
+                        whileHover={{ scale: 1.05 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        {review.photo ? (
+                          <img
+                            src={review.photo}
+                            alt={review.name}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className="font-display text-2xl lg:text-4xl font-bold text-[#33E2B4]"
+                          >
+                            {review.name.charAt(0)}
+                          </span>
+                        )}
+                      </motion.div>
 
-                    {/* Client Details */}
-                    <div className="text-center sm:text-left">
-                      <p className="text-sm sm:text-base lg:text-lg font-semibold text-white">
-                        {review.name}
-                      </p>
-                      <p className="text-xs sm:text-sm lg:text-base text-gray-400 mt-1">
-                        {review.role}
-                      </p>
+                      {/* Client Details */}
+                      <div className="text-center sm:text-left">
+                        <p className="text-sm sm:text-base lg:text-lg font-semibold text-white">
+                          {review.name}
+                        </p>
+                        <p className="text-xs sm:text-sm lg:text-base text-gray-400 mt-1">
+                          {review.role}
+                        </p>
+                      </div>
                     </div>
                   </motion.div>
-                </motion.div>
-              </AnimatePresence>
+                );
+              })}
             </div>
           </motion.div>
 
