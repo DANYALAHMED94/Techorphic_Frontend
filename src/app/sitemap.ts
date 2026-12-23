@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${BASE_URL}/` },
     { url: `${BASE_URL}/services` },
+    { url: `${BASE_URL}/flutter-app-development` },
     { url: `${BASE_URL}/blogs` },
     { url: `${BASE_URL}/contact` },
     { url: `${BASE_URL}/privacy` },
