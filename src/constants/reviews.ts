@@ -5,7 +5,8 @@ export interface Review {
   text: string;
   name: string;
   role: string;
-  photo: string;
+  // Leave out when the client has not sent one. Their initial is shown instead.
+  photo?: string;
 }
 
 export const REVIEWS: Review[] = [
@@ -20,5 +21,15 @@ export const REVIEWS: Review[] = [
     name: 'Francesco',
     role: 'Founder, Veterinario Vicino a Me',
     photo: '/reviews/francesco.webp',
+  },
+  {
+    text: "Techorphic built our complete hotel booking platform: the guest mobile app for Android and iOS, the Hotel Admin web dashboard, and the Super Admin dashboard with Owner and Operations access levels. It was a big project with many moving parts, including Mobile Money and online payments, Pay at Hotel, a wallet and reward points, real-time availability with manual bookings, and live chat with in-app voice calls. The team handled all of it well.\n\nThey understood our requirements quickly, communicated clearly throughout, and delivered a stable, production-ready system. They were professional, responsive, and always willing to help when we needed changes. I'd recommend Techorphic to anyone looking to build a full-scale platform and would happily work with them again",
+    name: 'Abdul Wahab',
+    role: 'Founder, Hoyaal',
+  },
+  {
+    text: 'I had an idea for an application that I wanted to create so I reached out to Asim, he did a great job and stayed in communication with me the entire process. His help was greatly appreciated and I couldn’t have completed this project without him. I am going to continue using him for future projects and I will refer him to anyone in need of his work. Highly recommended for anyone looking for good work and good communication.',
+    name: 'Javier',
+    role: 'Owner, The Owensboro App',
   },
 ];
