@@ -1,10 +1,12 @@
 'use client';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import { BlocksRenderer } from '@strapi/blocks-react-renderer';
+import { BlocksRenderer, type BlocksContent } from '@strapi/blocks-react-renderer';
 
 // Register GSAP plugin
 if (typeof window !== 'undefined') {
@@ -14,13 +16,14 @@ if (typeof window !== 'undefined') {
 interface ServiceItem {
   id: number;
   title: string;
-  description: any; // Strapi Rich Text
+  description: BlocksContent;
+  links?: { href: string; name: string }[];
 }
 
 interface PremierAgencySection {
   id: number;
   title: string;
-  description: any; // Strapi Rich Text
+  description: BlocksContent;
   cta_button: string;
   cta_link: string;
   ServiceItem: ServiceItem[];
@@ -146,7 +149,7 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
         {/* Services Cards */}
         <div
           ref={scrollContainerRef}
-          className="flex flex-col gap-4 px-4 md:flex-row md:gap-0 md:px-0 md:h-fit md:w-[var(--track)] md:items-center md:absolute md:bottom-1"
+          className="flex flex-col gap-4 px-4 md:flex-row md:gap-0 md:px-0 md:h-fit md:w-[var(--track)] md:items-stretch md:absolute md:bottom-1"
           style={{ '--track': `${services.length * 360}px` } as React.CSSProperties}
         >
           {services.map((service, index) => (
@@ -177,6 +180,25 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
                   >
                     {service.description ? <BlocksRenderer content={service.description} /> : ''}
                   </motion.div>
+
+                  {service.links && service.links.length > 0 && (
+                    <ul className="mt-5 space-y-1">
+                      {service.links.map(({ href, name }) => (
+                        <li key={href}>
+                          <Link
+                            href={href}
+                            className="group/link inline-flex items-center gap-2 rounded-sm text-base font-medium text-[#00FFBC] underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FFBC]"
+                          >
+                            {name}
+                            <ArrowRight
+                              aria-hidden
+                              className="h-4 w-4 shrink-0 transition-transform group-hover/link:translate-x-1"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </div>
             </motion.div>
