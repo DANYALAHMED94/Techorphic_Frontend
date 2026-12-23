@@ -49,9 +49,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({ caseStudies, servicesPage }) 
         {/* Main Content Grid */}
         <div className="flex flex-col w-full justify-between">
           {/* Left Column - Main Heading */}
-          <div className="w-[50%]">
+          <div className="w-full md:w-[50%]">
             <h1
-              className="font-normal leading-[60px] mt-10 md:text-[50px] text-[40px] hidden md:block tracking-[-0.017em] text-[#020209]"
+              className="font-normal leading-[48px] md:leading-[60px] mt-10 md:text-[50px] text-[40px] tracking-[-0.017em] text-[#020209]"
               style={{
                 fontFamily: 'Overcame Demo, system-ui, -apple-system, sans-serif',
                 verticalAlign: 'middle',

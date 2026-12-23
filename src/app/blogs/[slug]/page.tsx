@@ -1,27 +1,45 @@
 import React from 'react';
 import Navbar from '@/features/landing/nav/Navbar';
 import Image from 'next/image';
-import { fetchBlogs } from '@/lib/api';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { fetchBlogBySlug, fetchBlogs } from '@/lib/api';
+import { pageMetadata } from '@/lib/seo';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Posts are built ahead of time and refreshed every 60 seconds. New posts are built on
+// their first visit.
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const response = (await fetchBlogs()) as { data?: { slug?: string }[] };
+  const blogs = response?.data ?? [];
+  return blogs.filter((blog) => blog.slug).map((blog) => ({ slug: blog.slug as string }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = await fetchBlogBySlug(slug);
+  if (!blog) notFound();
+
+  const imageUrl: string | undefined = blog.thumbnail?.url;
+  return pageMetadata({
+    title: blog.title,
+    description: blog.excerpt || `${blog.title}, from the Techorphic blog.`,
+    path: `/blogs/${slug}`,
+    image: imageUrl?.startsWith('http') ? imageUrl : undefined,
+    publishedTime: blog.date || blog.publishedAt,
+  });
+}
+
 export default async function Page({ params }: PageProps) {
   const { slug } = await params;
-  // ✅ Fetch blogs from Strapi
-  const blogsRes = await fetchBlogs();
-  const blogs = blogsRes?.data || [];
-  const selectedBlog = blogs.find((blog: { slug?: string }) => blog.slug === slug);
-
-  if (!selectedBlog) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <h1 className="text-2xl font-semibold">Blog not found</h1>
-      </div>
-    );
-  }
+  const selectedBlog = await fetchBlogBySlug(slug);
+  if (!selectedBlog) notFound();
 
   // ✅ Thumbnail handling
   let thumbnailUrl = null;

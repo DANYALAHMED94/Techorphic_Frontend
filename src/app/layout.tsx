@@ -5,6 +5,7 @@ import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonia
 import FAQsSection from '@/features/landing/FAQsSection/FAQsSection';
 import Footer from '@/features/landing/footer/footer';
 import { fetchHomepage } from '@/lib/api';
+import { BASE_URL } from '@/lib/seo';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -17,7 +18,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Techorphic',
+  metadataBase: new URL(BASE_URL),
+  title: { default: 'Techorphic | Software Development', template: '%s | Techorphic' },
   description: 'Techorphic — Scalable Software Development Services',
 };
 

@@ -121,6 +121,18 @@ export const fetchBlogs = async () => {
   }
 };
 
+// Returns null when no post has this slug. Throws when Strapi can't be reached, so a
+// cached post keeps being served instead of being replaced by a 404.
+export const fetchBlogBySlug = cache(async (slug: string) => {
+  const response = await api.get('/blogs', {
+    params: {
+      filters: { slug: { $eq: slug } },
+      populate: { thumbnail: true },
+    },
+  });
+  return response.data?.data?.[0] ?? null;
+});
+
 export const fetchBlogsPage = async () => {
   try {
     const response = await api.get('/blogs-page', {

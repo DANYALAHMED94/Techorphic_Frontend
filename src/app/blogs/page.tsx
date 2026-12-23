@@ -3,6 +3,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/features/landing/nav/Navbar';
 import { fetchBlogs, fetchBlogsPage } from '@/lib/api';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Software Development Blog',
+  description:
+    'Practical articles from the Techorphic team on React, web performance and building software products.',
+  path: '/blogs',
+});
 
 // ✅ ISR enabled: page will revalidate every 60 seconds
 export const revalidate = 60; // ⏳ change to whatever interval you like

@@ -18,6 +18,7 @@ export const metadata = {
   title: 'Techorphic | Scalable Software Development Services',
   description:
     'Techorphic delivers scalable, intuitive solutions — from apps processing 1M+ payments monthly to healthcare tools speeding up signups by 40%.',
+  alternates: { canonical: '/' },
   keywords: [
     'Techorphic',
     'software development',

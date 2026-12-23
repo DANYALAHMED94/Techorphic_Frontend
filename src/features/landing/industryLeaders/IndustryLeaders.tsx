@@ -113,10 +113,10 @@ if (!top_headline && !bottom_headline && (!features || features.length === 0)) {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
 
       <div ref={titleRef} className="text-center mb-20 relative z-10">
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[0.9] tracking-tight max-w-[700px]">
+        <h2 className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[0.9] tracking-tight max-w-[700px]">
           {top_headline}
           <br />
-        </h1>
+        </h2>
        
       </div>
 

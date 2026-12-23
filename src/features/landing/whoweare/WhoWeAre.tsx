@@ -81,7 +81,7 @@ export default function WhoWeAre({ data }: WhoWeAreProps) {
       {/* Main content */}
       <div className="relative z-10 w-full backdrop-blur-2xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 bg-black/60">
         <div className="max-w-7xl mx-auto">
-          <motion.h1
+          <motion.h2
             className="font-bold mb-4 sm:mb-6 text-center py-6 sm:py-8 font-overcame lg:py-10"
             style={{ fontSize: 'clamp(30px, 6vw, 70px)' }}
             initial={{ opacity: 0, y: -50, scale: 0.9 }}
@@ -89,7 +89,7 @@ export default function WhoWeAre({ data }: WhoWeAreProps) {
             transition={{ duration: 0.8, ease: 'easeOut' }}
           >
             {data?.title || 'Who We Are'}
-          </motion.h1>
+          </motion.h2>
 
           <div className="flex flex-col items-center justify-center space-y-6 sm:space-y-8 mt-6 sm:mt-8 lg:mt-10">
             {/* First content block */}
