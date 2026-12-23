@@ -2,42 +2,65 @@
 // no confirmed office in and gave client numbers that contradicted the homepage. Icons,
 // process steps and technologies still come from Strapi.
 
+import { servicePage } from '@/content/service-pages';
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 const block = (text: string) => [{ type: 'paragraph', children: [{ type: 'text', text }] }];
 
-const SERVICES: [title: string, description: string][] = [
+// The slugs are the service pages linked from each card.
+const SERVICES: [title: string, description: string, slugs: string[]][] = [
   [
     'Custom Web Applications',
     'Portals, dashboards, internal tools and customer-facing platforms, built around how your team works.',
+    ['full-stack-development', 'vue-js-development', 'progressive-web-app-development'],
   ],
   [
     'Websites',
     'Fast, mobile-friendly websites that explain what you do and make it easy to get in touch.',
+    ['react-nextjs-development'],
   ],
   [
     'MVP Development',
     'A first working version of your product, small enough to launch early and improve with real user feedback.',
+    ['full-stack-development', 'cross-platform-app-development'],
   ],
   [
     'Mobile App Development',
     'iOS and Android apps, including Flutter apps that share one codebase across both.',
+    [
+      'ios-app-development',
+      'android-app-development',
+      'react-native-development',
+      'flutter-app-development',
+      'cross-platform-app-development',
+    ],
   ],
   [
     'Cloud Solutions',
     'Hosting, deployment and monitoring on AWS, Azure or Google Cloud, sized to your traffic and budget.',
+    [
+      'aws-integration',
+      'azure-development',
+      'google-cloud-development',
+      'serverless-development',
+      'cloud-migration',
+    ],
   ],
   [
     'AI & Machine Learning',
     'Chatbots, document processing and predictions, added where they save your team or customers time.',
+    ['ai-chatbot-development', 'computer-vision-development', 'predictive-analytics'],
   ],
   [
     'E-commerce Development',
     'Online stores with product management, payments and order handling that your team can run.',
+    ['ecommerce-development'],
   ],
   [
     'UI/UX Design',
     'Wireframes, prototypes and finished screens, so you can see the product before it is built.',
+    ['ui-design', 'ux-research-prototyping', 'mobile-app-design'],
   ],
 ];
 
@@ -85,10 +108,14 @@ export function withServicesCopy(cms: any) {
         ),
         cta_button: 'Get a Free Estimation',
         cta_link: '/contact',
-        ServiceItem: SERVICES.map(([title, description], id) => ({
+        ServiceItem: SERVICES.map(([title, description, slugs], id) => ({
           id,
           title,
           description: block(description),
+          links: slugs.flatMap((slug) => {
+            const page = servicePage(slug);
+            return page ? [{ href: `/${slug}`, name: page.name }] : [];
+          }),
         })),
       },
     ],

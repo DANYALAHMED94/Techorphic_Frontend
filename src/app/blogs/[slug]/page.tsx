@@ -1,10 +1,13 @@
 import React from 'react';
 import Navbar from '@/features/landing/nav/Navbar';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { fetchBlogBySlug } from '@/lib/api';
 import { pageMetadata } from '@/lib/seo';
+import { BLOG_SERVICES } from '@/constants/blogServices';
+import { servicePage } from '@/content/service-pages';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 
 interface PageProps {
@@ -38,6 +41,8 @@ export default async function Page({ params }: PageProps) {
   const { slug } = await params;
   const selectedBlog = await fetchBlogBySlug(slug);
   if (!selectedBlog) notFound();
+
+  const service = servicePage(BLOG_SERVICES[slug] ?? '');
 
   // ✅ Thumbnail handling
   let thumbnailUrl = null;
@@ -98,6 +103,16 @@ export default async function Page({ params }: PageProps) {
           <div className="prose lg:prose-lg mt-6 text-gray-700">
             {selectedBlog.content && <BlocksRenderer content={selectedBlog.content} />}
           </div>
+
+          {service && (
+            <p className="mt-10 border-t border-black/15 pt-6 text-xl text-gray-800">
+              Need help with this on your own project? See our{' '}
+              <Link href={`/${service.slug}`} className="font-medium underline underline-offset-4">
+                {service.name}
+              </Link>{' '}
+              service.
+            </p>
+          )}
         </div>
       </div>
     </div>

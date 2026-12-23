@@ -67,4 +67,21 @@ export const LANDING_PAGES: ServicePage[] = [
   dataEngineering,
 ];
 
+// The same nine groups as the homepage service cards. Each page links to the others in its group,
+// so add a new page to a group as well.
+const SERVICE_GROUPS: { name: string; pages: ServicePage[] }[] = [
+  { name: 'Web Development', pages: [reactNextjs, vue, fullStack, pwa, ecommerce] },
+  { name: 'Mobile Development', pages: [ios, android, reactNative, flutter, crossPlatform] },
+  { name: 'Cloud Solutions', pages: [aws, azure, googleCloud, serverless, cloudMigration] },
+  { name: 'AI & Machine Learning', pages: [aiChatbot, computerVision, predictiveAnalytics] },
+  { name: 'Blockchain & Web3', pages: [smartContracts, web3] },
+  { name: 'DevOps & Infrastructure', pages: [ciCd, dockerKubernetes, infrastructure] },
+  { name: 'UI/UX Design', pages: [uiDesign, uxResearch, mobileAppDesign] },
+  { name: 'Quality Assurance', pages: [qaTesting, performanceTesting, securityTesting] },
+  { name: 'Data Analytics', pages: [businessIntelligence, dataEngineering] },
+];
+
+export const serviceGroup = (slug: string) =>
+  SERVICE_GROUPS.find(({ pages }) => pages.some((page) => page.slug === slug));
+
 export const servicePage = (slug: string) => LANDING_PAGES.find((page) => page.slug === slug);
