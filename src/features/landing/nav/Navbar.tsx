@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import ServicesLink from '@/components/custom/ServicesLink';
 import LETSDISCUSS from '@/icons/LetsDiscuss';
 
 const Navbar = () => {
@@ -42,12 +43,9 @@ const Navbar = () => {
           >
             Home
           </Link>
-          <Link
-            href="/services"
-            className="text-[#323232] hover:text-gray-900 font-[700] transition-colors whitespace-nowrap"
-          >
+          <ServicesLink className="text-[#323232] hover:text-gray-900 font-[700] transition-colors whitespace-nowrap">
             Services
-          </Link>
+          </ServicesLink>
           <Link
             href="/blogs"
             className="text-[#323232] hover:text-gray-900 font-[700] transition-colors whitespace-nowrap"
@@ -108,9 +106,11 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden relative z-50 transition-all duration-300 ease-in-out ${
+        // Only opening is animated. Closing slowly would move the page after a link to a section
+        // has already scrolled to it.
+        className={`lg:hidden relative z-50 ${
           isMobileMenuOpen
-            ? 'max-h-[1000px] opacity-100 mt-4 pb-6'
+            ? 'transition-all duration-300 ease-in-out max-h-[1000px] opacity-100 mt-4 pb-6'
             : 'max-h-0 opacity-0 overflow-hidden invisible'
         }`}
       >
@@ -123,13 +123,12 @@ const Navbar = () => {
             >
               Home
             </Link>
-            <Link
-              href="/services"
+            <ServicesLink
               className="text-[#323232] hover:text-gray-900 font-[700] py-2 px-2 transition-colors"
               onClick={closeMobileMenu}
             >
               Services
-            </Link>
+            </ServicesLink>
             <Link
               href="/blogs"
               className="text-[#323232] hover:text-gray-900 font-[700] py-2 px-2 transition-colors"

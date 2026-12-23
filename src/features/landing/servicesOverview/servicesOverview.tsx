@@ -58,6 +58,7 @@ export default function ServicesOverview({
   );
 
   // Refs for GSAP
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -98,6 +99,27 @@ export default function ServicesOverview({
     });
 
     return () => mm.revert();
+  }, []);
+
+  // Arriving at /#services: the pinned sections above only get their full height once GSAP has
+  // set them up, which leaves the browser's own jump too high. Scroll again each time GSAP
+  // re-measures the page, until the visitor takes over or the page has settled.
+  useEffect(() => {
+    if (window.location.hash !== '#services') return;
+
+    const scrollToSection = () => wrapperRef.current?.scrollIntoView();
+    const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    const stop = () => {
+      ScrollTrigger.removeEventListener('refresh', scrollToSection);
+      inputs.forEach((name) => window.removeEventListener(name, stop));
+      clearTimeout(timer);
+    };
+    const timer = setTimeout(stop, 3000);
+
+    ScrollTrigger.addEventListener('refresh', scrollToSection);
+    inputs.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+    ScrollTrigger.refresh();
+    return stop;
   }, []);
 
   // Error handling for undefined data
@@ -224,6 +246,8 @@ export default function ServicesOverview({
 
   return (
     <div
+      id="services"
+      ref={wrapperRef}
       className="w-full bg-cover bg-center relative "
       style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
     >
