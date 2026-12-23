@@ -132,7 +132,12 @@ export const ios: ServicePage = {
       },
     ],
   },
-  related: ['android-app-development', 'cross-platform-app-development', 'flutter-app-development'],
+  related: [
+    'android-app-development',
+    'cross-platform-app-development',
+    'flutter-app-development',
+    'mobile-app-design',
+  ],
   closing: {
     heading: 'Planning an iPhone app?',
     text: 'Tell us what it should do and who it is for. We will reply with questions and an estimate.',

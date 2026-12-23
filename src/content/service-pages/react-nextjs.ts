@@ -142,7 +142,7 @@ export const reactNextjs: ServicePage = {
       },
     ],
   },
-  related: ['cross-platform-app-development', 'aws-integration'],
+  related: ['full-stack-development', 'cross-platform-app-development', 'aws-integration'],
   closing: {
     heading: 'Planning a website or web app?',
     text: 'Tell us who will use it and what they need to do. We will reply with questions and an estimate.',

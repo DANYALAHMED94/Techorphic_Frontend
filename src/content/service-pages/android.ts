@@ -125,7 +125,12 @@ export const android: ServicePage = {
       },
     ],
   },
-  related: ['ios-app-development', 'cross-platform-app-development', 'flutter-app-development'],
+  related: [
+    'ios-app-development',
+    'cross-platform-app-development',
+    'flutter-app-development',
+    'mobile-app-design',
+  ],
   closing: {
     heading: 'Need an Android app?',
     text: 'Tell us who will use it and where they are. We will reply with questions and an estimate.',
