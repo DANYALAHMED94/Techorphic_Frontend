@@ -78,9 +78,10 @@ export default function ServicesOverview({
 
     if (!section || !scrollContainer) return;
 
-    const totalScroll = scrollContainer.scrollWidth - section.offsetWidth;
-
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+    // Phones get a plain stacked list; the pinned scroll needs room for the cards.
+    mm.add('(min-width: 768px)', () => {
+      const totalScroll = scrollContainer.scrollWidth - section.offsetWidth;
       gsap.to(scrollContainer, {
         x: -totalScroll,
         ease: 'none',
@@ -94,9 +95,9 @@ export default function ServicesOverview({
           invalidateOnRefresh: true,
         },
       });
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   // Error handling for undefined data
@@ -112,7 +113,7 @@ export default function ServicesOverview({
 
   // Dynamic rotation logic
   const getCardRotation = (index: number) => {
-    return index % 2 === 0 ? '-rotate-2' : 'rotate-2';
+    return index % 2 === 0 ? 'md:-rotate-2' : 'md:rotate-2';
   };
 
   const services =
@@ -229,7 +230,7 @@ export default function ServicesOverview({
       {/* GSAP Horizontal Scrolling Service Cards Section */}
       <section
         ref={sectionRef}
-        className="h-screen  overflow-hidden relative -mt-8 bg-transparent"
+        className="md:h-screen pb-12 md:pb-0 overflow-hidden relative -mt-8 bg-transparent"
         style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
       >
         <div className="container mx-auto px-4 pt-20 relative z-10">
@@ -242,7 +243,7 @@ export default function ServicesOverview({
           >
             <motion.h2
               variants={textRevealVariants}
-              className=" mx-auto max-w-[700px] text-4xl md:text-5xl  mb-8 text-gray-800 font-display font-bold"
+              className=" mx-auto max-w-[700px] text-3xl md:text-5xl mb-4 md:mb-8 text-gray-800 font-display font-bold"
             >
               <motion.span
                 initial={{ opacity: 0, y: 30 }}
@@ -263,25 +264,23 @@ export default function ServicesOverview({
         </div>
         <div
           ref={scrollContainerRef}
-          className="flex h-fit items-center absolute mt-5"
-          style={{
-            width: `${services.length * 350}px`,
-          }}
+          className="flex flex-col gap-4 px-4 mt-8 md:flex-row md:gap-0 md:px-0 md:h-fit md:w-[var(--track)] md:items-center md:absolute md:mt-5"
+          style={{ '--track': `${services.length * 350}px` } as React.CSSProperties}
         >
           {services.map((service, index) => (
             <div
               key={index}
-              className={`relative group flex-shrink-0 w-[350px] ${getCardRotation(index)} rounded-2xl mx-4 flex items-center bg-black`}
+              className={`relative group md:flex-shrink-0 md:w-[350px] ${getCardRotation(index)} rounded-2xl md:mx-4 flex items-center bg-black`}
             >
               <motion.div
                 initial="hidden"
                 animate="visible"
                 variants={cardVariants}
                 whileHover="hover"
-                className="cursor-pointer p-6 h-full relative overflow-hidden min-h-[350px] w-full"
+                className="p-6 h-full relative overflow-hidden md:min-h-[350px] w-full"
               >
                 <motion.h3
-                  className="text-2xl md:text-3xl font-bold text-[#00FFBC] mb-8 leading-tight"
+                  className="text-2xl md:text-3xl font-bold text-[#00FFBC] mb-4 md:mb-8 leading-tight"
                   transition={{ duration: 0.2 }}
                 >
                   {service.title}

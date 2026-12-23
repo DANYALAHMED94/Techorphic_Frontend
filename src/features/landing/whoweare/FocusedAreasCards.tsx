@@ -20,7 +20,9 @@ export default function FocusedAreasCards({ data }: FocusedAreasCardsProps) {
   const cardsRef = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+    // Phones get a plain stacked list; the pinned scroll needs room for the cards.
+    mm.add('(min-width: 768px)', () => {
       const cardWidth = 256; // w-64 = 256px
       const cardSpacing = 18; // Reduced space between cards
       const totalCardWidth = cardWidth + cardSpacing;
@@ -72,9 +74,9 @@ export default function FocusedAreasCards({ data }: FocusedAreasCardsProps) {
         },
         cardsRef.current.length * 0.2,
       );
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [data]);
 
   // Function to split service names into title and subtitle (preserving the original format)
@@ -113,17 +115,17 @@ export default function FocusedAreasCards({ data }: FocusedAreasCardsProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative h-screen bg-gray-950 text-white flex flex-col items-center justify-center overflow-hidden px-6"
+      className="relative md:h-screen py-16 md:py-0 bg-gray-950 text-white flex flex-col items-center justify-center overflow-hidden px-6"
     >
       <div className="absolute inset-0 bg-gradient-to-r from-black via-emerald-950/90 to-emerald-500/90 z-0" />
       {/* Animated background gradient - rotated from left-to-right instead of left-to-right */}
       <div className="absolute inset-0 bg-black/60" />
 
-      <p className="uppercase font-bold text-3xl z-40 font-display lg:text-5xl text-center mb-16 text-white">
+      <p className="uppercase font-bold text-3xl z-40 font-display lg:text-5xl text-center mb-10 md:mb-16 text-white">
         Our Focused Areas
       </p>
 
-      <div className="relative w-full max-w-7xl h-[400px] flex justify-center items-center">
+      <div className="relative w-full max-w-7xl z-10 grid grid-cols-2 gap-3 md:flex md:h-[400px] md:justify-center md:items-center">
         {data.map((area, index) => {
           const { title, subtitle } = splitServiceName(area?.name || area?.focus_areas || '');
 
@@ -131,10 +133,10 @@ export default function FocusedAreasCards({ data }: FocusedAreasCardsProps) {
             <div
               key={area.id}
               ref={(el) => el && (cardsRef.current[index] = el)}
-              className="absolute"
+              className="md:absolute"
             >
               <div
-                className={`w-64 h-44 rounded-3xl shadow-lg transform-gpu relative overflow-hidden cursor-pointer ${
+                className={`w-full h-28 md:w-64 md:h-44 rounded-2xl md:rounded-3xl shadow-lg transform-gpu relative overflow-hidden ${
                   index % 4 === 0
                     ? 'rotate-2'
                     : index % 4 === 1
@@ -158,12 +160,12 @@ export default function FocusedAreasCards({ data }: FocusedAreasCardsProps) {
                 />
 
                 {/* Content */}
-                <div className="h-full flex flex-col justify-center items-center p-6 text-center relative z-10">
-                  <h2 className="text-2xl lg:text-3xl font-bold text-black mb-1 leading-tight">
+                <div className="h-full flex flex-col justify-center items-center p-3 md:p-6 text-center relative z-10">
+                  <h2 className="text-lg md:text-2xl lg:text-3xl font-bold text-black mb-1 leading-tight">
                     {title}
                   </h2>
                   {subtitle && (
-                    <h3 className="text-2xl lg:text-3xl font-bold text-black leading-tight">
+                    <h3 className="text-lg md:text-2xl lg:text-3xl font-bold text-black leading-tight">
                       {subtitle}
                     </h3>
                   )}

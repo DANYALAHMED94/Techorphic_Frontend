@@ -42,9 +42,11 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
     const scrollContainer = scrollContainerRef.current;
 
     if (!sectionEl || !scrollContainer) return;
-    const totalScroll = scrollContainer.scrollWidth - sectionEl.offsetWidth;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+    // Phones get a plain stacked list; the pinned scroll needs room for the cards.
+    mm.add('(min-width: 768px)', () => {
+      const totalScroll = scrollContainer.scrollWidth - sectionEl.offsetWidth;
       gsap.to(scrollContainer, {
         x: -totalScroll,
         ease: 'none',
@@ -58,9 +60,9 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
           invalidateOnRefresh: true,
         },
       });
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   // Animations
@@ -109,7 +111,7 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
   return (
     <div className="bg-black text-white relative overflow-hidden">
       {/* Horizontal Section */}
-      <section ref={sectionRef} className="h-screen overflow-hidden relative">
+      <section ref={sectionRef} className="md:h-screen pt-16 md:pt-0 overflow-hidden relative">
         {/* Header */}
         <motion.div
           ref={headerRef}
@@ -144,8 +146,8 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
         {/* Services Cards */}
         <div
           ref={scrollContainerRef}
-          className="flex h-fit items-center absolute bottom-1"
-          style={{ width: `${services.length * 360}px` }}
+          className="flex flex-col gap-4 px-4 md:flex-row md:gap-0 md:px-0 md:h-fit md:w-[var(--track)] md:items-center md:absolute md:bottom-1"
+          style={{ '--track': `${services.length * 360}px` } as React.CSSProperties}
         >
           {services.map((service, index) => (
             <motion.div
@@ -153,13 +155,13 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
               initial="hidden"
               animate="visible"
               variants={cardVariants}
-              className="flex-shrink-0 w-[380px] group mx-4 bg-transparent rounded-2xl border text-[#00FFBC] border-[#00FFBC]"
+              className="md:flex-shrink-0 md:w-[380px] group md:mx-4 bg-transparent rounded-2xl border text-[#00FFBC] border-[#00FFBC]"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="rounded-2xl p-8 min-h-[370px] relative overflow-hidden">
+              <div className="rounded-2xl p-6 md:p-8 md:min-h-[370px] relative overflow-hidden">
                 <div className="relative z-10 h-full flex flex-col">
                   <motion.h3
-                    className="text-2xl md:text-3xl font-bold text-[#00FFBC] mb-6 leading-tight"
+                    className="text-2xl md:text-3xl font-bold text-[#00FFBC] mb-3 md:mb-6 leading-tight"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 + 0.3 }}

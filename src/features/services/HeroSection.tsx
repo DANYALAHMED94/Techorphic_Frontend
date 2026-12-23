@@ -1,4 +1,5 @@
 'use client';
+import { compressedImage } from '@/lib/images';
 import { gridSpan } from '@/features/landing/projects/types';
 import { motion } from 'framer-motion';
 import React from 'react';
@@ -13,9 +14,7 @@ interface HeroSectionProps {
 const extractText = (blocks: any[]): string => {
   if (!blocks || !Array.isArray(blocks)) return '';
   return blocks
-    .map((block) =>
-      block?.children?.map((child: any) => child?.text || '').join(' ')
-    )
+    .map((block) => block?.children?.map((child: any) => child?.text || '').join(' '))
     .join(' ');
 };
 
@@ -58,11 +57,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({ caseStudies, servicesPage }) 
                 verticalAlign: 'middle',
               }}
             >
-              {servicesPage?.page_title || 'Web Development'}
-             {' '}
-              <span className="text-[#00FFBC]">
-                {servicesPage?.city_name}
-              </span>
+              {servicesPage?.page_title || 'Web Development'}{' '}
+              <span className="text-[#00FFBC]">{servicesPage?.city_name}</span>
             </h1>
           </div>
 
@@ -104,7 +100,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ caseStudies, servicesPage }) 
                     ${sizeClass}
                   `}
                   style={{
-                    backgroundImage: `url('${study.case_studies_img?.url || '/placeholder.svg'}')`,
+                    backgroundImage: `url('${compressedImage(study.case_studies_img?.url || '/placeholder.svg')}')`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                   }}
