@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import FAQsSection from '@/features/landing/FAQsSection/FAQsSection';
 import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
@@ -17,6 +18,16 @@ const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
 });
+
+const GTM_ID = 'GTM-MGWMKVP5';
+
+// Google's snippet for this container. It belongs here only: every page uses this layout, and
+// Google allows one tag per page.
+const GOOGLE_TAG = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -41,6 +52,10 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: GOOGLE_TAG }} />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <MotionProvider>
           <main>
@@ -50,6 +65,7 @@ export default async function RootLayout({
           </main>
           <Footer footer={footerData} />
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
