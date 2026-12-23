@@ -24,10 +24,12 @@ interface CTAButton {
   is_highlighted: boolean;
 }
 
+type RichText = string | { children?: { text?: string }[] }[];
+
 interface HeroSectionProps {
   title?: string;
   subtitle?: string;
-  description?: any;
+  description?: RichText;
   technologies?: Technology[];
   ctaButtons?: CTAButton[];
 }
@@ -40,13 +42,11 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   ctaButtons = [],
 }) => {
   // Convert rich text to plain text
-  const getPlainText = (richText: any) => {
+  const getPlainText = (richText?: RichText) => {
     if (!richText) return '';
     if (typeof richText === 'string') return richText;
     if (Array.isArray(richText)) {
-      return richText
-        .map((block: any) => block.children?.map((child: any) => child.text).join(''))
-        .join(' ');
+      return richText.map((block) => block.children?.map((child) => child.text).join('')).join(' ');
     }
     return '';
   };
@@ -54,7 +54,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   const descriptionText = getPlainText(description) || '';
 
   // ✅ Safe helper to fix invalid URL issue
-  const getIconUrl = (icon: any) => {
+  const getIconUrl = (icon?: Technology['icon']) => {
     const rawUrl = icon?.url || icon?.data?.attributes?.url;
     if (!rawUrl) return null;
     if (rawUrl.startsWith('http')) return rawUrl; // already Cloudinary
@@ -67,10 +67,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Main Content Grid */}
         <div className="flex flex-col w-full justify-between">
           {/* Left Column - Main Heading */}
-          <div className="w-full md:w-[50%]">
+          <div className="w-full md:w-[50%] lg:w-full">
             <h1
               id="hero-heading"
-              className="font-bold text-5xl md:leading-[80px] md:text-[68px] md:tracking-[-0.017em] text-[#020209] md:max-w-[460px]"
+              className="font-bold text-5xl md:leading-[80px] md:text-[68px] md:tracking-[-0.017em] text-[#020209] md:max-w-[460px] lg:max-w-[800px]"
               style={{
                 fontFamily: 'Orbitron Display, system-ui, -apple-system, sans-serif',
                 textShadow: '4px 4px 4px rgba(0, 0, 0, 0.25)',
@@ -82,7 +82,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* Right Column - Description */}
-          <div className="flex items-end md:justify-end transform md:-translate-y-13 mt-6 sm:mt-0">
+          <div className="flex items-end md:justify-end transform md:-translate-y-13 lg:translate-y-0 mt-6 sm:mt-0">
             <div className="md:w-[35%]">
               {subtitle && (
                 <h2 className="text-xl font-semibold mb-3 text-[#020209] md:text-right">
@@ -170,28 +170,24 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           </p>
 
           {/* CTA Buttons */}
-     {ctaButtons.length > 0 && (
-  <div className="flex flex-col sm:flex-row gap-4 pt-8">
-    {ctaButtons.map((button) => (
-      <Link
-        key={button.id}
-        href={button.url}
-        aria-label={`Navigate to ${button.label}`}
-        className={`
+          {ctaButtons.length > 0 && (
+            <div className="flex flex-col sm:flex-row gap-4 pt-8">
+              {ctaButtons.map((button) => (
+                <Link
+                  key={button.id}
+                  href={button.url}
+                  aria-label={`Navigate to ${button.label}`}
+                  className={`
           flex items-center justify-center
           h-11 px-6 rounded-md font-bold text-center
-          ${button.is_highlighted
-            ? 'bg-black text-white'
-            : 'bg-[#00FFBC] text-black'
-          }
+          ${button.is_highlighted ? 'bg-black text-white' : 'bg-[#00FFBC] text-black'}
         `}
-      >
-        {button.label}
-      </Link>
-    ))}
-  </div>
-)}
-
+                >
+                  {button.label}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
