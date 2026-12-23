@@ -126,7 +126,12 @@ export const mobileAppDesign: ServicePage = {
       },
     ],
   },
-  related: ['ios-app-development', 'android-app-development', 'cross-platform-app-development'],
+  related: [
+    'ux-research-prototyping',
+    'ios-app-development',
+    'android-app-development',
+    'cross-platform-app-development',
+  ],
   closing: {
     heading: 'Want to see your app before you build it?',
     text: 'Tell us the idea and who it is for. We will reply with questions and an estimate.',

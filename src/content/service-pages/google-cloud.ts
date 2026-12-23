@@ -121,7 +121,7 @@ export const googleCloud: ServicePage = {
       },
     ],
   },
-  related: ['serverless-development', 'aws-integration', 'android-app-development'],
+  related: ['serverless-development', 'data-engineering', 'cloud-migration'],
   closing: {
     heading: 'Building on Google Cloud?',
     text: 'Tell us what you are building and what you already use. We will reply with questions and an estimate.',

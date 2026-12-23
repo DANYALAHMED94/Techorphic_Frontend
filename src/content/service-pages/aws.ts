@@ -130,7 +130,7 @@ export const aws: ServicePage = {
       },
     ],
   },
-  related: ['serverless-development', 'google-cloud-development', 'full-stack-development'],
+  related: ['serverless-development', 'cloud-migration', 'full-stack-development'],
   closing: {
     heading: 'Want to put AWS to work?',
     text: 'Tell us what you run today and what needs to improve. We will reply with questions and an estimate.',

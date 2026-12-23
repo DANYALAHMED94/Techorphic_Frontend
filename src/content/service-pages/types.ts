@@ -19,7 +19,8 @@ export interface ServicePage {
   // The description shown in search results.
   description: string;
   intro: string;
-  work: {
+  // Leave out when the site has no project to show for this service.
+  work?: {
     heading: string;
     linkLabel: string;
     projects: ProjectRef[];

@@ -128,7 +128,12 @@ export const fullStack: ServicePage = {
       },
     ],
   },
-  related: ['react-nextjs-development', 'cross-platform-app-development', 'aws-integration'],
+  related: [
+    'react-nextjs-development',
+    'ecommerce-development',
+    'cross-platform-app-development',
+    'aws-integration',
+  ],
   closing: {
     heading: 'Have a product to build?',
     text: 'Tell us who will use it and what each of them needs to do. We will reply with questions and an estimate.',
