@@ -32,8 +32,12 @@ const SECTIONS: { heading: string; paragraphs: string[] }[] = [
     ],
   },
   {
-    heading: 'Cookies',
-    paragraphs: ['This website does not set advertising or analytics cookies.'],
+    heading: 'Cookies and analytics',
+    paragraphs: [
+      'This website uses Google Analytics and Vercel Web Analytics to understand how visitors use it. Google Analytics sets cookies and sends Google information such as the pages you visit and your device and browser type.',
+      'Vercel Web Analytics does not use third-party cookies. It records the pages visited, the site you came from, your approximate location, and your device and browser type.',
+      'You can block or delete cookies in your browser settings.',
+    ],
   },
   {
     heading: 'How long we keep it, and your choices',
