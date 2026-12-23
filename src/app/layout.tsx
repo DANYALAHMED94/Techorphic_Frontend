@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import FAQsSection from '@/features/landing/FAQsSection/FAQsSection';
+import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
 import Footer from '@/features/landing/footer/footer';
 import { fetchHomepage } from '@/lib/api';
 import MotionProvider from '@/components/custom/MotionProvider';
@@ -44,6 +45,7 @@ export default async function RootLayout({
         <MotionProvider>
           <main>
             {children}
+            <ClientTestimonials />
             <FAQsSection faqs={faqData} title={faqTitle} />
           </main>
           <Footer footer={footerData} />
