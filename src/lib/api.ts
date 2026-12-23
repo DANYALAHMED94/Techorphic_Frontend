@@ -80,6 +80,14 @@ export const fetchHomepage = cache(async () => {
       data.ClientTestimonial = data.ClientTestimonial[0] || null;
     }
 
+    // The IEP entry has no description of its own (Strapi holds Preply's text), so it stays
+    // hidden until one is written.
+    for (const study of data.case_studie ?? []) {
+      study.case_studie_Image = (study.case_studie_Image ?? []).filter(
+        (image) => !/\/iep_/i.test(image.case_studies_img?.url ?? ''),
+      );
+    }
+
     // The Gruwp entry claims HIPAA compliance, which has not been confirmed.
     for (const study of data.case_studie ?? []) {
       for (const image of study.case_studie_Image ?? []) {

@@ -95,6 +95,8 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
           <div className="relative">
             {/* Navigation Arrows */}
             <button
+              type="button"
+              aria-label="Previous industry"
               onClick={scrollPrev}
               className="absolute -left-8 cursor-pointer top-1/2 -translate-y-1/2 z-20 group"
             >
@@ -102,6 +104,8 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
             </button>
 
             <button
+              type="button"
+              aria-label="Next industry"
               onClick={scrollNext}
               className="absolute -right-8 cursor-pointer top-1/2 -translate-y-1/2 z-20"
             >
@@ -161,6 +165,9 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
               {scrollSnaps.map((_, index) => (
                 <button
                   key={index}
+                  type="button"
+                  aria-label={`Show industry ${index + 1}`}
+                  aria-current={index === selectedIndex}
                   onClick={() => scrollTo(index)}
                   className={`h-2 w-2 transition-all duration-300 ${
                     index === selectedIndex
@@ -178,7 +185,7 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
               {servicesTags.map((service: string, index: number) => (
                 <span
                   key={index}
-                  className="backdrop-blur-sm text-black bg-white px-4 py-3 rounded-md text-sm font-[400] cursor-pointer"
+                  className="backdrop-blur-sm text-black bg-white px-4 py-3 rounded-md text-sm font-[400]"
                 >
                   {service}
                 </span>

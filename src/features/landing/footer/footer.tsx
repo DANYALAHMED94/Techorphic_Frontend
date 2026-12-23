@@ -1,12 +1,14 @@
 'use client';
+import Link from 'next/link';
 import { ArrowUp } from 'lucide-react';
 import { SOCIAL_LINKS } from '@/lib/site';
 
 export default function Footer({ footer }: { footer: any }) {
   const scrollToTop = () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: reduceMotion ? 'auto' : 'smooth',
     });
   };
 
@@ -46,7 +48,7 @@ export default function Footer({ footer }: { footer: any }) {
                 </p>
                 <p>
                   <a
-                    href={`tel:${footer.phoneee || '+92 323 140 48 85?'}`}
+                    href={`tel:${(footer.phone || '+92 323 140 48 85').replace(/[^+\d]/g, '')}`}
                     className="hover:underline transition-all duration-200 hover:text-gray-700"
                   >
                     {footer.phone || '+92 323 140 48 85'}
@@ -86,7 +88,7 @@ export default function Footer({ footer }: { footer: any }) {
           <button
             onClick={scrollToTop}
             className="fixed right-4 sm:right-6 lg:right-8 bottom-4 sm:bottom-6 lg:bottom-8 bg-black text-white w-6 sm:w-7 lg:w-8 h-16 sm:h-20 lg:h-24 rounded-xl sm:rounded-2xl flex flex-col items-center justify-center text-xs sm:text-sm uppercase font-semibold shadow-lg hover:bg-gray-800 transition-colors duration-200 z-50 cursor-pointer"
-            aria-label="Scroll to top "
+            aria-label="Scroll to top"
           >
             <ArrowUp className="w-3 h-3 sm:w-4 sm:h-4 mb-1" />
             <span
@@ -102,7 +104,10 @@ export default function Footer({ footer }: { footer: any }) {
         <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 border-t-2 border-black mx-4 sm:mx-6 lg:mx-8 text-sm sm:text-base lg:text-lg mt-12 sm:mt-16 lg:mt-20">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-2 sm:space-y-0">
             <p className="font-medium">
-              All Rights Reserved | {footer.company_name || 'Techorphic'}
+              All Rights Reserved | {footer.company_name || 'Techorphic'} |{' '}
+              <Link href="/privacy" className="underline">
+                Privacy Policy
+              </Link>
             </p>
             <p className="text-xs sm:text-sm text-gray-700">
               © {new Date().getFullYear()} {footer.company_name || 'Techorphic'} Developers

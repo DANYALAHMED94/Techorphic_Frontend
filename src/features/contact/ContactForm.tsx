@@ -2,6 +2,7 @@
 'use client';
 
 import type React from 'react';
+import Link from 'next/link';
 import { useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -79,6 +80,10 @@ interface AnimatedInputProps {
   index: number;
   rows?: number;
   isInView: boolean;
+  id: string;
+  autoComplete?: string;
+  required?: boolean;
+  error?: string;
 }
 
 const AnimatedInput: React.FC<AnimatedInputProps> = ({
@@ -89,145 +94,176 @@ const AnimatedInput: React.FC<AnimatedInputProps> = ({
   index,
   rows,
   isInView,
+  id,
+  autoComplete,
+  required,
+  error,
 }) => {
   const [isFocused, setIsFocused] = useState(false);
-  const inputId = label.toLowerCase().replace(/\s/g, '-');
+  const text = required ? `${label} *` : label;
 
   const InputComponent = rows ? motion.textarea : motion.input;
 
   return (
-    <motion.div
-      className="relative overflow-hidden"
-      initial={{
-        opacity: 0,
-        x: -100,
-        scale: 0.8,
-        rotateY: -15,
-      }}
-      animate={
-        isInView
-          ? {
-              opacity: 1,
-              x: 0,
-              scale: 1,
-              rotateY: 0,
-            }
-          : {
-              opacity: 0,
-              x: -100,
-              scale: 0.8,
-              rotateY: -15,
-            }
-      }
-      transition={{
-        delay: index * 0.05,
-        duration: 0.8,
-        ease: [0.25, 0.46, 0.45, 0.94],
-        type: 'spring',
-        stiffness: 100,
-        damping: 15,
-      }}
-      whileHover={{
-        scale: 1.02,
-        transition: { duration: 0.2 },
-      }}
-    >
-      {/* Background highlight effect */}
+    <div>
       <motion.div
-        className="absolute inset-0 bg-gradient-to-r from-[#00A77B]/5 to-[#33E2B4]/5 rounded-lg"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: isFocused ? 1 : 0, scale: isFocused ? 1 : 0.8 }}
-        transition={{ duration: 0.3 }}
-      />
-
-      <label htmlFor={inputId} className="sr-only">
-        {label}
-      </label>
-
-      <InputComponent
-        id={inputId}
-        type={type}
-        value={value}
-        onChange={(e: any) => onChange(e.target.value)}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
-        placeholder={label}
-        rows={rows}
-        className="w-full bg-transparent border-b border-gray-300 py-4 px-2 text-lg text-black placeholder-[#404040] focus:outline-none focus:border-transparent resize-none relative z-10 transition-all duration-300"
-        aria-label={label}
-        whileFocus={{}}
-        transition={{ duration: 0.2 }}
-      />
-
-      {/* Main animated drawing line effect */}
-      <motion.div
-        className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-[#00A77B] via-[#33E2B4] to-[#00A77B] shadow-sm"
+        className="relative overflow-hidden"
         initial={{
-          width: 0,
           opacity: 0,
-          boxShadow: '0 0 0px rgba(0, 167, 123, 0)',
+          x: -100,
+          scale: 0.8,
+          rotateY: -15,
         }}
-        animate={{
-          width: isFocused || value ? '100%' : 0,
-          opacity: isFocused || value ? 1 : 0,
-          boxShadow:
-            isFocused || value ? '0 0 12px rgba(0, 167, 123, 0.5)' : '0 0 0px rgba(0, 167, 123, 0)',
-        }}
+        animate={
+          isInView
+            ? {
+                opacity: 1,
+                x: 0,
+                scale: 1,
+                rotateY: 0,
+              }
+            : {
+                opacity: 0,
+                x: -100,
+                scale: 0.8,
+                rotateY: -15,
+              }
+        }
         transition={{
-          width: { duration: 0.7, ease: 'easeInOut' },
-          opacity: { duration: 0.3 },
-          boxShadow: { duration: 0.4 },
+          delay: index * 0.05,
+          duration: 0.8,
+          ease: [0.25, 0.46, 0.45, 0.94],
+          type: 'spring',
+          stiffness: 100,
+          damping: 15,
         }}
-      />
-
-      {/* Enhanced glow effect */}
-      <motion.div
-        className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-transparent via-[#33E2B4] to-transparent blur-sm"
-        initial={{
-          width: 0,
-          opacity: 0,
+        whileHover={{
+          scale: 1.02,
+          transition: { duration: 0.2 },
         }}
-        animate={{
-          width: isFocused ? '100%' : value ? '100%' : 0,
-          opacity: isFocused ? 0.8 : value ? 0.4 : 0,
-        }}
-        transition={{
-          duration: 0.7,
-          ease: 'easeInOut',
-          delay: isFocused ? 0.1 : 0,
-        }}
-      />
-
-      {/* Animated traveling dot */}
-      {(isFocused || value) && (
+      >
+        {/* Background highlight effect */}
         <motion.div
-          className="absolute bottom-0 w-2 h-2 bg-[#33E2B4] rounded-full shadow-lg"
-          initial={{ left: 0, opacity: 0, scale: 0 }}
+          className="absolute inset-0 bg-gradient-to-r from-[#00A77B]/5 to-[#33E2B4]/5 rounded-lg"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: isFocused ? 1 : 0, scale: isFocused ? 1 : 0.8 }}
+          transition={{ duration: 0.3 }}
+        />
+
+        <label htmlFor={id} className="sr-only">
+          {text}
+        </label>
+
+        <InputComponent
+          id={id}
+          name={id}
+          autoComplete={autoComplete}
+          required={required}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          type={type}
+          value={value}
+          onChange={(e: any) => onChange(e.target.value)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          placeholder={text}
+          rows={rows}
+          className="w-full bg-transparent border-b border-gray-300 py-4 px-2 text-lg text-black placeholder-[#404040] focus:outline-none focus:border-transparent resize-none relative z-10 transition-all duration-300"
+          whileFocus={{}}
+          transition={{ duration: 0.2 }}
+        />
+
+        {/* Main animated drawing line effect */}
+        <motion.div
+          className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-[#00A77B] via-[#33E2B4] to-[#00A77B] shadow-sm"
+          initial={{
+            width: 0,
+            opacity: 0,
+            boxShadow: '0 0 0px rgba(0, 167, 123, 0)',
+          }}
           animate={{
-            left: '100%',
-            opacity: isFocused ? 1 : 0,
-            scale: isFocused ? 1 : 0,
+            width: isFocused || value ? '100%' : 0,
+            opacity: isFocused || value ? 1 : 0,
+            boxShadow:
+              isFocused || value
+                ? '0 0 12px rgba(0, 167, 123, 0.5)'
+                : '0 0 0px rgba(0, 167, 123, 0)',
           }}
           transition={{
-            left: { duration: 0.7, ease: 'easeInOut' },
-            opacity: { duration: 0.2 },
-            scale: { duration: 0.2 },
+            width: { duration: 0.7, ease: 'easeInOut' },
+            opacity: { duration: 0.3 },
+            boxShadow: { duration: 0.4 },
           }}
-          style={{ transform: 'translateX(-50%)' }}
         />
+
+        {/* Enhanced glow effect */}
+        <motion.div
+          className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-transparent via-[#33E2B4] to-transparent blur-sm"
+          initial={{
+            width: 0,
+            opacity: 0,
+          }}
+          animate={{
+            width: isFocused ? '100%' : value ? '100%' : 0,
+            opacity: isFocused ? 0.8 : value ? 0.4 : 0,
+          }}
+          transition={{
+            duration: 0.7,
+            ease: 'easeInOut',
+            delay: isFocused ? 0.1 : 0,
+          }}
+        />
+
+        {/* Animated traveling dot */}
+        {(isFocused || value) && (
+          <motion.div
+            className="absolute bottom-0 w-2 h-2 bg-[#33E2B4] rounded-full shadow-lg"
+            initial={{ left: 0, opacity: 0, scale: 0 }}
+            animate={{
+              left: '100%',
+              opacity: isFocused ? 1 : 0,
+              scale: isFocused ? 1 : 0,
+            }}
+            transition={{
+              left: { duration: 0.7, ease: 'easeInOut' },
+              opacity: { duration: 0.2 },
+              scale: { duration: 0.2 },
+            }}
+            style={{ transform: 'translateX(-50%)' }}
+          />
+        )}
+      </motion.div>
+      {error && (
+        <p id={`${id}-error`} className="mt-2 px-2 text-base text-red-700">
+          {error}
+        </p>
       )}
-    </motion.div>
+    </div>
   );
 };
+
+type FieldId = 'name' | 'email' | 'message';
+
+function validate(values: Record<FieldId, string>): Partial<Record<FieldId, string>> {
+  const errors: Partial<Record<FieldId, string>> = {};
+  if (!values.name.trim()) errors.name = 'Please enter your name.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
+    errors.email = 'Please enter an email address we can reply to, like name@company.com.';
+  if (!values.message.trim()) errors.message = 'Please tell us what you want to build.';
+  return errors;
+}
 
 export default function ContactForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
-  const [technologies, setTechnologies] = useState('');
+  const [timeline, setTimeline] = useState('');
   const [howHear, setHowHear] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<Partial<Record<FieldId, string>>>({});
+
+  const clearError = (id: FieldId) => setErrors((prev) => ({ ...prev, [id]: undefined }));
 
   const serviceOptions = ['Website', 'Mobile App', 'Web App', 'SEO', 'Other'];
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
@@ -252,18 +288,25 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+
+    const found = validate({ name, email, message });
+    setErrors(found);
+    const firstInvalid = (['name', 'email', 'message'] as const).find((id) => found[id]);
+    if (firstInvalid) {
+      form.querySelector<HTMLElement>(`#${firstInvalid}`)?.focus();
+      return;
+    }
     setIsSubmitting(true);
 
     // Prepare form data
-    const honeypot = (e.currentTarget as HTMLFormElement).elements.namedItem(
-      'website',
-    ) as HTMLInputElement | null;
+    const honeypot = form.elements.namedItem('website') as HTMLInputElement | null;
     const formData = {
       website: honeypot?.value ?? '',
       name,
       email,
       company,
-      technologies,
+      timeline,
       howHear,
       message,
       selectedServices,
@@ -278,7 +321,7 @@ export default function ContactForm() {
       setName('');
       setEmail('');
       setCompany('');
-      setTechnologies('');
+      setTimeline('');
       setHowHear('');
       setMessage('');
       setSelectedServices([]);
@@ -313,16 +356,49 @@ export default function ContactForm() {
   };
 
   const inputFields = [
-    { label: 'Your Name', type: 'text', value: name, onChange: setName },
-    { label: 'Work Email', type: 'email', value: email, onChange: setEmail },
-    { label: 'Company Name', type: 'text', value: company, onChange: setCompany },
     {
-      label: 'What technologies do you work with?',
+      id: 'name',
+      label: 'Your Name',
       type: 'text',
-      value: technologies,
-      onChange: setTechnologies,
+      value: name,
+      onChange: (value: string) => {
+        setName(value);
+        clearError('name');
+      },
+      autoComplete: 'name',
+      required: true,
+      error: errors.name,
     },
     {
+      id: 'email',
+      label: 'Work Email',
+      type: 'email',
+      value: email,
+      onChange: (value: string) => {
+        setEmail(value);
+        clearError('email');
+      },
+      autoComplete: 'email',
+      required: true,
+      error: errors.email,
+    },
+    {
+      id: 'company',
+      label: 'Company Name',
+      type: 'text',
+      value: company,
+      onChange: setCompany,
+      autoComplete: 'organization',
+    },
+    {
+      id: 'timeline',
+      label: 'When do you want to start?',
+      type: 'text',
+      value: timeline,
+      onChange: setTimeline,
+    },
+    {
+      id: 'how-hear',
       label: 'How did you hear about us?',
       type: 'text',
       value: howHear,
@@ -378,6 +454,7 @@ export default function ContactForm() {
       {/* Form Section */}
       <motion.form
         onSubmit={handleSubmit}
+        noValidate
         className="w-full max-w-7xl space-y-8"
         initial={{ opacity: 0, y: 50 }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
@@ -401,15 +478,7 @@ export default function ContactForm() {
           transition={{ duration: 0.6, delay: 0.1 }}
         >
           {inputFields.map((field, index) => (
-            <AnimatedInput
-              key={index}
-              label={field.label}
-              type={field.type}
-              value={field.value}
-              onChange={field.onChange}
-              index={index}
-              isInView={isInView}
-            />
+            <AnimatedInput key={field.id} {...field} index={index} isInView={isInView} />
           ))}
         </motion.div>
 
@@ -480,15 +549,29 @@ export default function ContactForm() {
           transition={{ delay: 0.3, duration: 0.8, ease: 'easeOut' }}
         >
           <AnimatedInput
-            label="Your Message"
+            id="message"
+            label="What do you want to build?"
+            required
+            error={errors.message}
             type="text"
             value={message}
-            onChange={setMessage}
+            onChange={(value) => {
+              setMessage(value);
+              clearError('message');
+            }}
             index={6}
             rows={4}
             isInView={isInView}
           />
         </motion.div>
+
+        <p className="text-base text-[#404040]">
+          We only use these details to reply to you. Read our{' '}
+          <Link href="/privacy" className="underline">
+            privacy policy
+          </Link>
+          .
+        </p>
 
         {/* Submit Button with enhanced entrance */}
         <motion.div

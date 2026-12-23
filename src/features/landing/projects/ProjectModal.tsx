@@ -330,10 +330,10 @@ export function StandaloneArt({
         backgroundImage: `radial-gradient(ellipse at 15% 20%, ${accent}55, transparent 55%), radial-gradient(ellipse at 85% 85%, #e0782f44, transparent 55%)`,
       }}
     >
-      <div className="relative z-10 flex flex-col items-center gap-4 px-6 text-center md:flex-row md:gap-6 md:text-left">
+      <div className="relative z-10 flex flex-col items-center gap-4 px-6 text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={project.standalone?.logo} alt="" className={`${logoSize} rounded-full`} />
-        <span className="text-3xl font-bold leading-tight text-white sm:text-4xl md:text-6xl">
+        <span className="text-3xl font-bold leading-tight text-white sm:text-4xl">
           {project.title}
         </span>
       </div>

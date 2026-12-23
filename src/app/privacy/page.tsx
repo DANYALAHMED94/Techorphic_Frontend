@@ -1,0 +1,81 @@
+import Navbar from '@/features/landing/nav/Navbar';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description:
+    'What information the Techorphic website collects, why we collect it and how to have it removed.',
+  path: '/privacy',
+});
+
+const EMAIL = 'info@techorphic.com';
+
+const SECTIONS: { heading: string; paragraphs: string[] }[] = [
+  {
+    heading: 'What we collect',
+    paragraphs: [
+      'When you send the contact form we receive your name, email address and message. If you choose to share them, we also receive your company name, the services you are interested in, your budget, when you would like to start and how you heard about us.',
+      'Our servers also see your IP address when you send the form. We use it briefly to block spam and repeated submissions.',
+    ],
+  },
+  {
+    heading: 'Why we collect it',
+    paragraphs: [
+      'We use your details to reply to you, understand your project and prepare an estimate. We do not sell your details.',
+    ],
+  },
+  {
+    heading: 'Where it goes',
+    paragraphs: [
+      'Your enquiry is emailed to our team and saved in the content system that runs this website. The companies that provide our website hosting, email and content system process it on our behalf.',
+      'If you book a call, you do that on Calendly, which has its own privacy policy. Some images on this site load from Cloudinary and Apple, whose servers see your IP address when they do.',
+    ],
+  },
+  {
+    heading: 'Cookies',
+    paragraphs: ['This website does not set advertising or analytics cookies.'],
+  },
+  {
+    heading: 'How long we keep it, and your choices',
+    paragraphs: [
+      'We keep enquiries for as long as we need them to reply to you and manage any project that follows. You can ask us at any time to show you, correct or delete the details we hold about you.',
+    ],
+  },
+];
+
+export default function PrivacyPage() {
+  return (
+    <div
+      className="min-h-[100vh] w-full bg-cover bg-center relative"
+      style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
+    >
+      <div className="relative z-10">
+        <Navbar />
+      </div>
+      <article className="mx-auto max-w-3xl px-6 py-16 text-lg leading-relaxed text-black">
+        <h1 className="font-display mb-4 text-4xl md:text-5xl">Privacy Policy</h1>
+        <p className="text-[#404040]">Last updated: 23 December 2026</p>
+        {SECTIONS.map(({ heading, paragraphs }) => (
+          <section key={heading} className="mt-10">
+            <h2 className="mb-3 text-2xl font-bold">{heading}</h2>
+            {paragraphs.map((text) => (
+              <p key={text} className="mb-4">
+                {text}
+              </p>
+            ))}
+          </section>
+        ))}
+        <section className="mt-10">
+          <h2 className="mb-3 text-2xl font-bold">Contact</h2>
+          <p>
+            Email{' '}
+            <a href={`mailto:${EMAIL}`} className="underline">
+              {EMAIL}
+            </a>{' '}
+            with any question or request about your information.
+          </p>
+        </section>
+      </article>
+    </div>
+  );
+}

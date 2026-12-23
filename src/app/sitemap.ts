@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/services` },
     { url: `${BASE_URL}/blogs` },
     { url: `${BASE_URL}/contact` },
+    { url: `${BASE_URL}/privacy` },
     ...blogs
       .filter((blog) => blog.slug)
       .map((blog) => ({
