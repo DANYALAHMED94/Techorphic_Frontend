@@ -3,7 +3,7 @@ import Navbar from '@/features/landing/nav/Navbar';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { fetchBlogBySlug, fetchBlogs } from '@/lib/api';
+import { fetchBlogBySlug } from '@/lib/api';
 import { pageMetadata } from '@/lib/seo';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 
@@ -11,14 +11,12 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Posts are built ahead of time and refreshed every 60 seconds. New posts are built on
-// their first visit.
+// Posts are built on their first visit and refreshed every 60 seconds. They are not built during
+// a deployment, because one Strapi error on a post would then stop the whole site from updating.
 export const revalidate = 60;
 
-export async function generateStaticParams() {
-  const response = (await fetchBlogs()) as { data?: { slug?: string }[] };
-  const blogs = response?.data ?? [];
-  return blogs.filter((blog) => blog.slug).map((blog) => ({ slug: blog.slug as string }));
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
