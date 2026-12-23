@@ -15,4 +15,10 @@ export const REVIEWS: Review[] = [
     role: 'Director of Programme Delivery and Partnerships, Refocused',
     photo: '/reviews/tom-moon.webp',
   },
+  {
+    text: 'It was not an easy project, and they did a really good job. They are flexible, they listen to your needs, and they suggest possible alternatives. I would definitely recommend the entire team.',
+    name: 'Francesco',
+    role: 'Founder, Veterinario Vicino a Me',
+    photo: '/reviews/francesco.webp',
+  },
 ];
