@@ -77,7 +77,7 @@ export default function FocusedAreasCards({ data }: FocusedAreasCardsProps) {
     });
 
     return () => mm.revert();
-  }, [data]);
+  }, [data.length]);
 
   // Function to split service names into title and subtitle (preserving the original format)
   const splitServiceName = (name: string) => {
