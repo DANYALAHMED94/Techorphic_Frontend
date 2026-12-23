@@ -316,7 +316,7 @@ function ProjectCover({ project }: { project: Project }) {
 export function StandaloneArt({
   project,
   className = '',
-  logoSize = 'h-20 w-20 md:h-28 md:w-28',
+  logoSize = 'h-16 w-16 md:h-28 md:w-28',
 }: {
   project: Project;
   className?: string;
@@ -330,10 +330,10 @@ export function StandaloneArt({
         backgroundImage: `radial-gradient(ellipse at 15% 20%, ${accent}55, transparent 55%), radial-gradient(ellipse at 85% 85%, #e0782f44, transparent 55%)`,
       }}
     >
-      <div className="relative z-10 flex flex-col items-center gap-4 px-6 text-center">
+      <div className="relative z-10 flex flex-col items-center gap-2 px-6 pb-12 text-center md:gap-4 md:pb-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={project.standalone?.logo} alt="" className={`${logoSize} rounded-full`} />
-        <span className="text-3xl font-bold leading-tight text-white sm:text-4xl">
+        <span className="text-2xl font-bold leading-tight text-white md:text-4xl">
           {project.title}
         </span>
       </div>
