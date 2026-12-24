@@ -154,6 +154,26 @@ export const INDUSTRIES = [
       },
     ],
   },
+  {
+    key: 'sports',
+    title: 'Sports',
+    src: '/sectors/yora-score.webp',
+    image: 'Three screens of the Yora Score app: a team line-up, coming matches and match details',
+    projects: [
+      {
+        name: 'Yora Score',
+        description:
+          'A football app with live scores, match schedules, line-ups, statistics and news from teams and leagues around the world.',
+        links: [
+          { label: 'Website', href: 'https://www.yorascore.pro/' },
+          {
+            label: 'Google Play',
+            href: 'https://play.google.com/store/apps/details?id=pro.yorascore.app',
+          },
+        ],
+      },
+    ],
+  },
 ] as const;
 
 // Strapi has a second testing step that repeats the first one. Both are shown as one.
