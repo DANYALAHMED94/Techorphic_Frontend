@@ -18,7 +18,8 @@ import { CONTACT_EMAIL } from '@/lib/site';
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
-const MODEL = 'claude-opus-5-6';
+// The low-cost Claude model, chosen to keep the price of a chat down.
+const MODEL = 'claude-haiku-5-5';
 
 const MINUTE = 60 * 1000;
 const tooFast = createRateLimiter(15, 10 * MINUTE);
@@ -107,12 +108,12 @@ export async function POST(request: Request) {
 
   let events;
   try {
-    events = await client.beta.messages.create(
+    events = await client.messages.create(
       {
         model: MODEL,
         // Includes the model's thinking, so it is well above the length of an answer.
         max_tokens: 4000,
-        output_config: { effort: 'low' },
+        output_config: { effort: 'medium' },
         system: [
           {
             type: 'text',
@@ -121,9 +122,6 @@ export async function POST(request: Request) {
           },
         ],
         messages,
-        // If a safety check wrongly declines a question, another Claude model answers it.
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
         stream: true,
       },
       { signal: request.signal },
