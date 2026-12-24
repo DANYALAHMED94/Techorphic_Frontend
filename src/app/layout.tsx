@@ -5,6 +5,7 @@ import './globals.css';
 import FAQsSection from '@/features/landing/FAQsSection/FAQsSection';
 import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
 import Footer from '@/features/landing/footer/footer';
+import { FAQS } from '@/constants/faqs';
 import { fetchHomepage } from '@/lib/api';
 import MotionProvider from '@/components/custom/MotionProvider';
 import { BASE_URL } from '@/lib/seo';
@@ -46,9 +47,6 @@ export default async function RootLayout({
   const data = await fetchHomepage();
 
   const footerData = data?.Footer?.[0] ?? null;
-  const faqSection = data?.FAQSection?.[0] ?? null;
-  const faqData = faqSection?.faqitem ?? [];
-  const faqTitle = faqSection?.title ?? 'FAQS';
 
   return (
     <html lang="en">
@@ -61,7 +59,7 @@ export default async function RootLayout({
           <main>
             {children}
             <ClientTestimonials />
-            <FAQsSection faqs={faqData} title={faqTitle} />
+            <FAQsSection faqs={FAQS} />
           </main>
           <Footer footer={footerData} />
         </MotionProvider>
