@@ -1,106 +1,73 @@
-// app/blogs/page.tsx
 import Link from 'next/link';
-import Image from 'next/image';
+import Breadcrumbs from '@/components/custom/Breadcrumbs';
+import PostCard from '@/features/blog/PostCard';
 import Navbar from '@/features/landing/nav/Navbar';
-import { fetchBlogs, fetchBlogsPage } from '@/lib/api';
+import { allPosts } from '@/lib/blogs';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'Software Development Blog',
+  title: 'AI and Software Development Blog',
   description:
-    'Practical articles from the Techorphic team on React, web performance and building software products.',
+    'Plain-English guides to AI agents, chatbots, React and building software: what things cost, how they work and when to choose something simpler.',
   path: '/blogs',
 });
 
-// ✅ ISR enabled: page will revalidate every 60 seconds
-export const revalidate = 60; // ⏳ change to whatever interval you like
+// Picks up posts published in Strapi within a minute.
+export const revalidate = 60;
 
 export default async function BlogList() {
-  // Pre-rendered at build time, then revalidated every 60s
-  const [blogsData, pageData] = await Promise.all([fetchBlogs(), fetchBlogsPage()]);
-
-  const blogs = blogsData?.data || [];
-  const blogPageData = pageData || null;
-
-  const formatDate = (dateString: string) => {
-    if (!dateString) return '';
-    try {
-      return new Date(dateString).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-      });
-    } catch {
-      return dateString;
-    }
-  };
+  const [latest, ...others] = await allPosts();
 
   return (
-    <div
-      className="min-h-[100vh] w-full bg-cover bg-center relative"
-      style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
-    >
-      <div className="relative z-10">
-        <Navbar />
+    <>
+      <div className="bg-[radial-gradient(circle_at_80%_45%,#0f7a5c,#0b4a39_30%,#04140f_65%,#000)] text-white">
+        <Navbar dark />
+        <header className="px-6 pt-8 pb-40 md:pt-12 md:pb-52">
+          <div className="mx-auto max-w-7xl">
+            <Breadcrumbs
+              trail={[
+                { name: 'Home', path: '/' },
+                { name: 'Blog', path: '/blogs' },
+              ]}
+            />
+            <h1 className="font-display max-w-4xl text-[34px] leading-[1.2] md:text-[50px]">
+              AI and Software Development Blog
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed md:text-2xl md:leading-relaxed">
+              Guides for people who are planning, buying or building software. What things cost, how
+              they work and when something simpler will do.
+            </p>
+          </div>
+        </header>
       </div>
 
-      <div className="container mx-auto px-6 py-16">
-        <div className="mb-16">
-          <h1 className="text-4xl md:text-5xl font-[400] mt-10 font-display text-black mb-4 leading-tight">
-            YOUR SOURCE TO THE LATEST
-            <br />
-            TRENDS OF DIGITAL ERA
-          </h1>
+      <div className="flow-root bg-[#EFFFFA] px-6 pb-20 md:pb-28">
+        {/* The newest post overlaps the dark section above. */}
+        <div className="mx-auto max-w-7xl">
+          <div className="relative -mt-28 md:-mt-36">
+            <PostCard post={latest} featured />
+          </div>
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            {others.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
         </div>
-
-        {blogs.length === 0 ? (
-          <div className="text-center py-16">
-            <p className="text-gray-500 text-lg">No blog posts found.</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogs.map((blog: any) => {
-              const { id, title, slug, excerpt, date, createdAt, publishedAt, thumbnail } = blog;
-
-              let thumbnailUrl = null;
-              if (thumbnail?.url) {
-                const url = thumbnail.url;
-                thumbnailUrl = url.startsWith('http')
-                  ? url
-                  : `${process.env.NEXT_PUBLIC_STRAPI_URL}${url}`;
-              }
-
-              return (
-                <Link
-                  key={id}
-                  href={`/blogs/${slug}`}
-                  className="group block hover:scale-105 transition-transform duration-300"
-                >
-                  {thumbnailUrl && (
-                    <div className="relative h-[15rem] w-full overflow-hidden rounded-xl">
-                      <Image
-                        src={thumbnailUrl}
-                        fill
-                        alt={title || 'Blog Image'}
-                        className="object-cover"
-                      />
-                    </div>
-                  )}
-                  <p className="text-gray-500 mt-1 text-sm text-right">
-                    {formatDate(date) || formatDate(publishedAt) || formatDate(createdAt)}
-                  </p>
-                  <div className="mt-4">
-                    <h2 className="text-2xl font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">
-                      {title}
-                    </h2>
-                    <p className="text-gray-600 mt-2 line-clamp-3">{excerpt}</p>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        )}
       </div>
-    </div>
+
+      <section className="bg-white px-6 py-16 text-center text-black md:py-24">
+        <h2 className="font-display text-3xl leading-tight md:text-4xl">Have a project in mind?</h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed md:text-xl">
+          Tell us what you want to build or fix. We will tell you what we would do and what it would
+          take.
+        </p>
+        <Link
+          href="/contact"
+          className="mt-8 inline-block rounded-[16px] bg-black px-8 py-3 text-lg text-white transition hover:bg-gray-800"
+        >
+          Get a Free Estimation
+        </Link>
+      </section>
+    </>
   );
 }

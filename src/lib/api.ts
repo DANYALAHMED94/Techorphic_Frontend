@@ -167,20 +167,6 @@ export const fetchBlogBySlug = cache(async (slug: string) => {
   return response.data?.data?.[0] ?? null;
 });
 
-export const fetchBlogsPage = async () => {
-  try {
-    const response = await api.get('/blogs-page', {
-      // ✅ fix here
-      params: { populate: '*' },
-    });
-    console.log('✅ blog-main-page:', response);
-    return response.data.data;
-  } catch (error) {
-    console.error('❌ Error fetching blogs page:', error);
-    return null;
-  }
-};
-
 export const fetchServicesPage = async () => {
   try {
     const response = await api.get('/services-page', {

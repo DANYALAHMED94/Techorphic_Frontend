@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { ArrowUpRight, Check, ChevronRight, Minus } from 'lucide-react';
+import { ArrowUpRight, Check, Minus } from 'lucide-react';
+import Breadcrumbs from '@/components/custom/Breadcrumbs';
 import Navbar from '@/features/landing/nav/Navbar';
 import { PROJECT_DETAILS } from '@/constants/projects';
+import { BLOG_POSTS } from '@/content/blog-posts';
 import { serviceGroup, servicePage } from '@/content/service-pages';
 import type { ServicePage } from '@/content/service-pages/types';
-import { BASE_URL } from '@/lib/seo';
 
 const heading = 'font-display text-3xl leading-tight md:text-5xl';
 const primaryButton =
@@ -22,15 +23,22 @@ export default function ServiceLanding({ page }: { page: ServicePage }) {
   const screens = PROJECT_DETAILS.find((project) => project.key === work?.screenshots);
   const group = serviceGroup(page.slug);
   const groupPages = (group?.pages ?? []).filter(({ slug }) => slug !== page.slug);
+  const relatedPages = page.related
+    .flatMap((slug) => servicePage(slug) ?? [])
+    .filter((p) => !groupPages.includes(p));
+  const pageLinks = (pages: ServicePage[]) =>
+    pages.map(({ slug, name }) => ({ href: `/${slug}`, label: name }));
   const linkRows = [
-    { heading: `More in ${group?.name}`, pages: groupPages },
+    { heading: `More in ${group?.name}`, links: pageLinks(groupPages) },
+    { heading: 'Related services', links: pageLinks(relatedPages) },
     {
-      heading: 'Related services',
-      pages: page.related
-        .flatMap((slug) => servicePage(slug) ?? [])
-        .filter((p) => !groupPages.includes(p)),
+      heading: 'From our blog',
+      links: BLOG_POSTS.filter(({ service }) => service === page.slug).map(({ slug, title }) => ({
+        href: `/blogs/${slug}`,
+        label: title,
+      })),
     },
-  ].filter(({ pages }) => pages.length > 0);
+  ].filter(({ links }) => links.length > 0);
   const trail = [
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
@@ -39,22 +47,6 @@ export default function ServiceLanding({ page }: { page: ServicePage }) {
 
   return (
     <>
-      {/* The same trail as the one under the menu, in the form search engines read. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: trail.map(({ name, path }, i) => ({
-              '@type': 'ListItem',
-              position: i + 1,
-              name,
-              item: `${BASE_URL}${path}`,
-            })),
-          }),
-        }}
-      />
       <div
         className="relative w-full bg-cover bg-center text-black"
         style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
@@ -64,25 +56,7 @@ export default function ServiceLanding({ page }: { page: ServicePage }) {
         </div>
         <section className="px-6 pt-16 pb-20 md:pt-24 md:pb-28">
           <div className="mx-auto max-w-7xl">
-            <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                {trail.map(({ name, path }, i) => {
-                  const current = i === trail.length - 1;
-                  return (
-                    <li key={path} className="flex items-center gap-2">
-                      {i > 0 && <ChevronRight aria-hidden className="h-4 w-4 shrink-0" />}
-                      {current ? (
-                        <span aria-current="page">{name}</span>
-                      ) : (
-                        <Link href={path} className="underline underline-offset-4">
-                          {name}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
-            </nav>
+            <Breadcrumbs trail={trail} />
             <h1 className="font-display max-w-4xl text-4xl leading-tight md:text-6xl">
               {page.name}
             </h1>
@@ -267,16 +241,16 @@ export default function ServiceLanding({ page }: { page: ServicePage }) {
       {linkRows.length > 0 && (
         <section className="bg-[#EFFFFA] px-6 py-14 text-black">
           <div className="mx-auto max-w-7xl space-y-8">
-            {linkRows.map(({ heading, pages }) => (
+            {linkRows.map(({ heading, links }) => (
               <div key={heading} className="flex flex-wrap items-baseline gap-x-8 gap-y-4">
                 <h2 className="text-xl font-bold">{heading}</h2>
-                {pages.map(({ slug, name }) => (
+                {links.map(({ href, label }) => (
                   <Link
-                    key={slug}
-                    href={`/${slug}`}
+                    key={href}
+                    href={href}
                     className="text-lg font-medium underline underline-offset-4"
                   >
-                    {name}
+                    {label}
                   </Link>
                 ))}
               </div>
