@@ -5,6 +5,7 @@ import './globals.css';
 import FAQsSection from '@/features/landing/FAQsSection/FAQsSection';
 import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
 import Footer from '@/features/landing/footer/footer';
+import ChatWidget from '@/features/chat/ChatWidget';
 import { fetchHomepage } from '@/lib/api';
 import MotionProvider from '@/components/custom/MotionProvider';
 import { BASE_URL } from '@/lib/seo';
@@ -50,6 +51,9 @@ export default async function RootLayout({
   const faqData = faqSection?.faqitem ?? [];
   const faqTitle = faqSection?.title ?? 'FAQS';
 
+  // Pages are built ahead of time, so adding or removing the key takes effect with a new deploy.
+  const chatEnabled = Boolean(process.env.ANTHROPIC_API_KEY);
+
   return (
     <html lang="en">
       <head>
@@ -71,7 +75,9 @@ export default async function RootLayout({
                 description: footerData.description,
               }
             }
+            aboveChat={chatEnabled}
           />
+          {chatEnabled && <ChatWidget />}
         </MotionProvider>
         <Analytics />
       </body>

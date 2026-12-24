@@ -6,9 +6,11 @@ import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/lib/site';
 
 interface FooterProps {
   footer: { company_name?: string; description?: string } | null;
+  // Leaves room for the chat button under the "to top" button.
+  aboveChat?: boolean;
 }
 
-export default function Footer({ footer }: FooterProps) {
+export default function Footer({ footer, aboveChat = false }: FooterProps) {
   const [showToTop, setShowToTop] = useState(false);
 
   useEffect(() => {
@@ -92,7 +94,7 @@ export default function Footer({ footer }: FooterProps) {
             <button
               type="button"
               onClick={scrollToTop}
-              className="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black text-white shadow-lg transition-colors duration-200 hover:bg-gray-800"
+              className={`fixed ${aboveChat ? 'right-[1.375rem] bottom-[5.25rem] sm:right-[1.875rem] sm:bottom-[5.75rem]' : 'right-4 bottom-4 sm:right-6 sm:bottom-6'} z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black text-white shadow-lg transition-colors duration-200 hover:bg-gray-800`}
               aria-label="Scroll to top"
             >
               <ArrowUp className="h-5 w-5" />

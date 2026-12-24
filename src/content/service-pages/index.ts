@@ -69,7 +69,7 @@ export const LANDING_PAGES: ServicePage[] = [
 
 // The same nine groups as the homepage service cards. Each page links to the others in its group,
 // so add a new page to a group as well.
-const SERVICE_GROUPS: { name: string; pages: ServicePage[] }[] = [
+export const SERVICE_GROUPS: { name: string; pages: ServicePage[] }[] = [
   { name: 'Web Development', pages: [reactNextjs, vue, fullStack, pwa, ecommerce] },
   { name: 'Mobile Development', pages: [ios, android, reactNative, flutter, crossPlatform] },
   { name: 'Cloud Solutions', pages: [aws, azure, googleCloud, serverless, cloudMigration] },
