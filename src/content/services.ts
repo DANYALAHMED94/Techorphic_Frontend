@@ -14,15 +14,46 @@ const REASONS: [title: string, description: string][] = [
   ['Custom approach', 'Each product is shaped around your users, goals and budget.'],
 ];
 
-const INDUSTRIES: Record<string, string> = {
-  'Healthcare Solutions': 'Tools that cut paperwork for clinicians and make care easier to manage.',
-  'E-commerce & Retail':
-    'Online stores and marketplaces that are simple to shop and simple to run.',
-  'Financial Services': 'Web and mobile products for payments, reporting and customer accounts.',
-  'Education & Learning': 'Learning platforms, exam portals and tools for teachers and students.',
-  'Tech Startups':
-    'First versions, new features and extra development capacity for growing products.',
-};
+// The pictures are drawings of example products, not client work. They are in public/sectors,
+// named after the key. `image` is the picture's description for screen readers.
+export const INDUSTRIES = [
+  {
+    key: 'healthcare',
+    title: 'Healthcare',
+    description: 'Tools that cut paperwork for clinicians and make care easier to manage.',
+    examples: ['Patient portals', 'Online booking', 'Visit notes'],
+    image: 'Example of a clinic schedule on a computer and a visit booking app on a phone',
+  },
+  {
+    key: 'ecommerce',
+    title: 'E-commerce & Retail',
+    description: 'Online stores and marketplaces that are simple to shop and simple to run.',
+    examples: ['Online stores', 'Marketplaces', 'Checkout and payments'],
+    image: 'Example of an online store on a computer and its shopping cart on a phone',
+  },
+  {
+    key: 'finance',
+    title: 'Financial Services',
+    description: 'Web and mobile products for payments, reporting and customer accounts.',
+    examples: ['Finance portals', 'Client dashboards', 'Payment apps'],
+    image: 'Example of a cash flow dashboard on a computer and a card app on a phone',
+  },
+  {
+    key: 'education',
+    title: 'Education & Learning',
+    description: 'Learning platforms, exam portals and tools for teachers and students.',
+    examples: ['Learning platforms', 'Online exam portals', 'Student apps'],
+    image: 'Example of an online biology course on a computer and a quiz on a phone',
+  },
+  {
+    key: 'tech-startups',
+    title: 'Tech Startups',
+    description:
+      'First versions, new features and extra development capacity for growing products.',
+    examples: ['MVPs', 'SaaS products', 'Mobile apps'],
+    image: 'Example of a sketch becoming the first version of a travel app',
+  },
+] as const;
 
 // Strapi has a second testing step that repeats the first one. Both are shown as one.
 const TESTING_STEP = 'Quality Assurance & Testing';
@@ -35,7 +66,6 @@ const TESTING_ITEMS = [
 ];
 
 export function withServicesCopy(cms: any) {
-  const solutions = cms?.Solutions;
   const process = cms?.web_development_process;
 
   return {
@@ -70,17 +100,6 @@ export function withServicesCopy(cms: any) {
             ? { ...step, items: TESTING_ITEMS.map((item_names, id) => ({ id, item_names })) }
             : step,
         ),
-    },
-    Solutions: solutions && {
-      ...solutions,
-      title: 'INDUSTRIES WE BUILD FOR',
-      description: 'The kinds of products we design and develop.',
-      solution_card: (solutions.solution_card ?? []).map((card: any) => ({
-        id: card.id,
-        title: card.title?.trim(),
-        description: INDUSTRIES[card.title?.trim()] ?? card.description,
-        img: card.img,
-      })),
     },
   };
 }

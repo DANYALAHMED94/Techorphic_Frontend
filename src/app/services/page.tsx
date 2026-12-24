@@ -1,7 +1,7 @@
 import Navbar from '@/features/landing/nav/Navbar';
 import ServiceCards from '@/features/landing/servicesOverview/ServiceCards';
 import HeroSection from '@/features/services/HeroSection';
-import SolutionsCarousel from '@/features/services/SolutionsCarousel';
+import Industries from '@/features/services/Industries';
 import Technologies from '@/features/services/Technologies';
 import WebDevelopmentProcess from '@/features/services/WebDevelopmentProcess';
 import WhyTechorphic from '@/features/services/WhyUs';
@@ -53,7 +53,7 @@ export default async function page() {
       <Technologies data={servicesPageData?.TechnologiesSection || []} />
       <WhyTechorphic data={servicesPageData?.Why_us || null} />
       <WebDevelopmentProcess data={webDevProcessData} />
-      <SolutionsCarousel data={servicesPageData?.Solutions || null} />
+      <Industries />
       <section
         className="bg-white bg-cover bg-center px-6 py-16 text-center md:py-24"
         style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
