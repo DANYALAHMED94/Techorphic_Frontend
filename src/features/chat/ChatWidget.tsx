@@ -4,16 +4,18 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Check, MessageCircle, X } from 'lucide-react';
-import { CHAT_LIMITS, SHOW_FORM, type ChatMessage } from '@/lib/chat';
+import { CHAT_LIMITS, SHOW_FORM, type ChatContact, type ChatMessage } from '@/lib/chat';
 import { CONTACT_EMAIL } from '@/lib/site';
 import ChatText from './ChatText';
-import LeadForm from './LeadForm';
+import SendChat from './SendChat';
+import StartForm from './StartForm';
 
 const STARTERS = [
   'What can you build for me?',
   'Have you built mobile apps?',
   'How do I get an estimate?',
 ];
+const CONTACT_KEY = 'chat-contact';
 const PHONE = '(max-width: 639px)';
 const BUBBLE = 'max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5';
 
@@ -29,6 +31,8 @@ function visibleText(answer: string): string {
 // The chat button and window, on every page. It never opens by itself.
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
+  // Given before the first message. Kept for this browser tab, so a reload does not ask again.
+  const [contact, setContact] = useState<ChatContact | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   // The answer being written, or null when none is.
   const [answer, setAnswer] = useState<string | null>(null);
@@ -45,6 +49,26 @@ export default function ChatWidget() {
   const turns = messages.filter(({ role }) => role === 'user').length;
   const full = turns >= CHAT_LIMITS.turns;
 
+  const openChat = () => {
+    if (!contact) {
+      try {
+        setContact(JSON.parse(sessionStorage.getItem(CONTACT_KEY) ?? 'null'));
+      } catch {
+        // Storage is blocked, so the visitor is asked again.
+      }
+    }
+    setOpen(true);
+  };
+
+  const start = (details: ChatContact) => {
+    setContact(details);
+    try {
+      sessionStorage.setItem(CONTACT_KEY, JSON.stringify(details));
+    } catch {
+      // Storage is blocked. The chat still works.
+    }
+  };
+
   const close = () => {
     setOpen(false);
     launcherRef.current?.focus();
@@ -54,10 +78,7 @@ export default function ChatWidget() {
   // above the keyboard, which covers the page without resizing it.
   useEffect(() => {
     if (!open) return;
-    if (!window.matchMedia(PHONE).matches) {
-      inputRef.current?.focus();
-      return;
-    }
+    if (!window.matchMedia(PHONE).matches) return;
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
     const view = window.visualViewport;
@@ -75,6 +96,11 @@ export default function ChatWidget() {
       view?.removeEventListener('scroll', fit);
     };
   }, [open]);
+
+  // The text box appears once the contact details are in.
+  useEffect(() => {
+    if (open && contact && !window.matchMedia(PHONE).matches) inputRef.current?.focus();
+  }, [open, contact]);
 
   useEffect(() => {
     const log = logRef.current;
@@ -111,7 +137,7 @@ export default function ChatWidget() {
       const said = visibleText(reply).slice(0, CHAT_LIMITS.answer);
       setMessages([
         ...next,
-        { role: 'assistant', content: said || 'Please leave your details below.' },
+        { role: 'assistant', content: said || 'You can send this chat to our team below.' },
       ]);
       const last = next.filter(({ role }) => role === 'user').length >= CHAT_LIMITS.turns;
       if (reply.includes(SHOW_FORM) || last) {
@@ -140,7 +166,7 @@ export default function ChatWidget() {
       <button
         ref={launcherRef}
         type="button"
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={() => (open ? close() : openChat())}
         aria-expanded={open}
         aria-label={open ? 'Close chat' : 'Chat with our AI assistant'}
         className="fixed right-4 bottom-4 z-50 flex h-14 min-w-14 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 bg-black px-4 text-white shadow-lg transition-colors duration-200 hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00A77B] sm:right-6 sm:bottom-6"
@@ -218,7 +244,8 @@ export default function ChatWidget() {
                 )}
               </div>
 
-              {messages.length === 0 && !busy && form === 'hidden' && (
+              {!contact && <StartForm onStart={start} />}
+              {contact && messages.length === 0 && !busy && (
                 <div className="flex flex-col items-start gap-2 pt-1">
                   {STARTERS.map((question) => (
                     <button
@@ -238,8 +265,9 @@ export default function ChatWidget() {
                   {error}
                 </p>
               )}
-              {form === 'open' && (
-                <LeadForm
+              {contact && form === 'open' && (
+                <SendChat
+                  contact={contact}
                   messages={messages}
                   onSent={() => setForm('sent')}
                   onCancel={() => setForm('hidden')}
@@ -253,22 +281,22 @@ export default function ChatWidget() {
                   <span className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#00FFBC]">
                     <Check className="h-3 w-3" strokeWidth={3} />
                   </span>
-                  Thank you. Our team has your details and will reply by email.
+                  Thank you. Our team has this chat and will get back to you by email or phone.
                 </p>
               )}
             </div>
 
             <div className="border-t border-black/10 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-              {form === 'hidden' && (
+              {contact && messages.length > 0 && !busy && form === 'hidden' && (
                 <button
                   type="button"
                   onClick={() => setForm('open')}
                   className="mb-2 cursor-pointer text-sm font-semibold text-[#007a5a] underline underline-offset-4 hover:text-black"
                 >
-                  Prefer a person? Leave your details
+                  Prefer a person? Send this chat to our team
                 </button>
               )}
-              {full ? (
+              {!contact ? null : full ? (
                 <p className="py-2 text-sm text-[#404040]">
                   This chat has reached its limit. Our team can take it from here.
                 </p>

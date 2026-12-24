@@ -25,7 +25,7 @@ const tooFast = createRateLimiter(15, 10 * MINUTE);
 const tooManyToday = createRateLimiter(60, 24 * 60 * MINUTE);
 const siteLimit = createRateLimiter(500, 24 * 60 * MINUTE);
 
-const UNAVAILABLE = `The chat is not available right now. Please leave your details below or email ${CONTACT_EMAIL}.`;
+const UNAVAILABLE = `The chat is not available right now. Please try again later or email ${CONTACT_EMAIL}.`;
 const NO_ANSWER = `Sorry, I can't answer that here. You can email the team at ${CONTACT_EMAIL}.`;
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
