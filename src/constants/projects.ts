@@ -1,10 +1,10 @@
-// Project details shown in the "Our Work in Action" popup on the homepage.
+// The projects shown in "Some of our work" on the homepage and the Services page.
+// The single service pages (content/service-pages) also use entries from here, by key.
 //
-// The card images and one-line descriptions come from Strapi (homepage →
-// case_studie → case_studie_Image). Strapi has no fields for links, highlights
-// or tech stack, so those live here and are matched to a Strapi card by `match`
-// (tested against the card's image URL and its Strapi description).
-// Projects with `standalone: true` are not in Strapi and are added as extra cards.
+// This list is the only source for that section: pictures, texts and links are not read from
+// Strapi. To add a project, put its picture in public/projects (1600 x 1000) and add an entry
+// here. When you change a picture, give it a new file name, because pictures are cached by name.
+// The first two projects get the large cards, and the first five show before "Show all".
 
 export type ProjectLinkKind = 'website' | 'appstore' | 'playstore' | 'pdf';
 
@@ -14,11 +14,14 @@ export interface ProjectLink {
   href: string;
 }
 
-export interface ProjectDetail {
+export interface Project {
   key: string;
-  match: RegExp;
   title: string;
   category: string;
+  image: string;
+  alt: string;
+  // One line on the card. The popup shows `summary`.
+  blurb: string;
   platforms: string[];
   tagline?: string;
   summary: string[];
@@ -26,65 +29,44 @@ export interface ProjectDetail {
   tech: string[];
   links: ProjectLink[];
   screenshots?: string[];
-  standalone?: {
-    logo: string;
-    accent: string;
-  };
 }
 
 const appStoreShot = (path: string) =>
   `https://is1-ssl.mzstatic.com/image/thumb/${path}/600x0w.webp`;
 
-export const PROJECT_DETAILS: ProjectDetail[] = [
+// public/projects/<key>-1.webp, <key>-2.webp and so on
+const screens = (key: string, count: number) =>
+  Array.from({ length: count }, (_, i) => `/projects/${key}-${i + 1}.webp`);
+
+export const PROJECT_DETAILS: Project[] = [
   {
-    key: 'gruwp',
-    match: /gruwp/i,
-    title: 'Gruwp',
-    category: 'Healthcare · SaaS',
-    platforms: ['Web'],
-    tagline: 'Less paperwork, more time with clients.',
+    key: 'hoyaal',
+    title: 'Hoyaal',
+    category: 'Travel · Hotels',
+    image: '/projects/hoyaal.webp',
+    alt: 'The Hoyaal hotel booking website on a computer and on a phone',
+    blurb: 'Hotel booking across Somalia and Ethiopia.',
+    platforms: ['Web', 'Android', 'Dashboards'],
     summary: [
-      'Gruwp is a therapy platform built for clinicians. It automates SOAP notes, tracks client goals and keeps communication in one place, cutting the admin work that sits around every session.',
+      'Hoyaal is a hotel booking service for Somalia and Ethiopia. Guests compare hotels, see the full price before they pay and book in minutes.',
+      'We built the guest app, a dashboard for hotels and a dashboard for the company’s own staff.',
     ],
     highlights: [
-      'Automated SOAP note generation',
-      'Client goal tracking across sessions',
-      'Secure clinician and client communication',
+      'Hotel search by location, dates and rooms',
+      'Full price shown before payment',
+      'English and Somali',
+      'Separate dashboards for hotels and staff',
     ],
     tech: [],
-    links: [],
-  },
-  {
-    key: 'iep',
-    match: /\biep\b|\/iep_/i,
-    title: 'IEP',
-    category: 'Education',
-    platforms: [],
-    // The Strapi text for this card describes Preply, not this project, so it
-    // is not shown. Add the real summary here.
-    summary: [],
-    highlights: [],
-    tech: [],
-    links: [],
-  },
-  {
-    key: 'football',
-    match: /football_/i,
-    title: 'Football App',
-    category: 'Sports · Live data',
-    platforms: ['Mobile'],
-    summary: [
-      'A football app that gives fans live scores, match statistics and real-time updates for the games they follow.',
-    ],
-    highlights: ['Live scores', 'Match statistics', 'Real-time match updates'],
-    tech: [],
-    links: [],
+    links: [{ kind: 'website', label: 'Visit website', href: 'https://www.hoyaal.com/' }],
   },
   {
     key: 'indie',
-    match: /indie/i,
     title: 'Indie Films R Us',
     category: 'Entertainment · Streaming',
+    image: '/projects/indie-films.webp',
+    alt: 'Two screens of the Indie Films R Us app: the home screen and this week’s top films',
+    blurb: 'A pay-per-film streaming service for independent cinema.',
     platforms: ['iOS', 'Web', 'Admin dashboard'],
     tagline: 'All indie, all the time.',
     summary: [
@@ -132,23 +114,91 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     ],
   },
   {
-    key: 'papa-score',
-    match: /papa/i,
-    title: 'Papa Score',
-    category: 'Sports · Live data',
-    platforms: ['Mobile'],
+    key: 'refocused',
+    title: 'Refocused',
+    category: 'Education',
+    image: '/projects/refocused.webp',
+    alt: 'The Refocused website, with the heading Practical SEMH interventions',
+    blurb: 'Social, emotional and mental health support for UK schools.',
+    platforms: ['Web'],
     summary: [
-      'Papa Score keeps football fans connected in real time with live scores, match updates, statistics and highlights.',
+      'Refocused helps UK schools support pupils’ social, emotional and mental health. Schools get ready-to-use programmes, and a platform that tracks pupils’ progress.',
     ],
-    highlights: ['Live scores and match updates', 'Team and match statistics', 'Match highlights'],
+    highlights: [
+      'Ready-to-use programmes for schools',
+      'Pupil booklets and staff guidance',
+      'Progress tracking',
+    ],
     tech: [],
-    links: [],
+    links: [{ kind: 'website', label: 'Visit website', href: 'https://www.refocused.uk/' }],
+  },
+  {
+    key: 'heydividend',
+    title: 'HeyDividend',
+    category: 'Finance · AI',
+    image: '/projects/heydividend.webp',
+    alt: 'Two screens of the HeyDividend app: a podcast briefing and a portfolio',
+    blurb: 'Tracks dividend income, with an AI assistant.',
+    platforms: ['iOS'],
+    summary: [
+      'HeyDividend is an app for people who invest for dividend income. It shows what a portfolio pays and when, and an AI assistant answers questions about it.',
+    ],
+    highlights: [
+      'Portfolio value and annual income in one view',
+      'Calendar of dividend dates',
+      'Risk checks on funds',
+      'AI assistant that answers questions about the portfolio',
+      'Spoken daily briefing',
+    ],
+    tech: [],
+    links: [
+      {
+        kind: 'appstore',
+        label: 'App Store',
+        href: 'https://apps.apple.com/us/app/heydividend/id6761496728',
+      },
+    ],
+    screenshots: screens('heydividend', 4),
+  },
+  {
+    key: 'shifakom',
+    title: 'Shifakom',
+    category: 'Healthcare',
+    image: '/projects/shifakom.webp',
+    alt: 'Three screens of the Shifakom app: the doctor’s home screen, a video visit and an appointment',
+    blurb: 'Connects clinics, volunteer doctors and patients.',
+    platforms: ['iOS', 'Android'],
+    summary: [
+      'Shifakom is a free app that connects clinics, volunteer doctors and patients. It handles appointments, patient records and video visits.',
+    ],
+    highlights: [
+      'Video visits',
+      'Appointments and patient records',
+      'Doctors set their own hours',
+      'Separate access for doctors, clinics and assistants',
+    ],
+    tech: [],
+    links: [
+      {
+        kind: 'appstore',
+        label: 'App Store',
+        href: 'https://apps.apple.com/us/app/shifakom/id6757705131',
+      },
+      {
+        kind: 'playstore',
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=techorphic.com.shifa_app',
+      },
+    ],
+    screenshots: screens('shifakom', 4),
   },
   {
     key: 'owensboro',
-    match: /owensboro/i,
     title: 'The Owensboro App',
     category: 'Community · Lifestyle',
+    image: '/projects/owensboro.webp',
+    alt: 'Three pictures of The Owensboro App, with its events and groups screens and the city at night',
+    blurb: 'Events, businesses and groups for one city, in one app.',
     platforms: ['iOS', 'Android', 'Admin panel'],
     tagline: 'Everything happening in Owensboro, in one app.',
     summary: [
@@ -188,9 +238,119 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
         'PurpleSource211/v4/c5/7a/ae/c57aae5a-3a15-c892-77b4-05831a718ea1/New_App_Store_Banners_-_3.png',
       ),
     ],
-    standalone: {
-      logo: '/projects/owensboro-logo.png',
-      accent: '#1f8a83',
-    },
+  },
+  {
+    key: 'pathzi',
+    title: 'Pathzi',
+    category: 'Education · Careers',
+    image: '/projects/pathzi.webp',
+    alt: 'Three screens of the Pathzi app: a career profile, the swipe screen and a career plan',
+    blurb: 'Careers UK students can swipe through, with a plan for each.',
+    platforms: ['iOS', 'Android'],
+    summary: [
+      'Pathzi is a careers app for UK students. They swipe through careers, compare the routes in and get a step-by-step plan.',
+    ],
+    highlights: [
+      'Swipe through careers and save the ones that fit',
+      'Salary, hours and skills for each career',
+      'Step-by-step plan for every route in',
+      'Jobs, courses and apprenticeships nearby',
+    ],
+    tech: [],
+    links: [
+      { kind: 'website', label: 'Visit website', href: 'https://pathzi.co.uk/' },
+      {
+        kind: 'appstore',
+        label: 'App Store',
+        href: 'https://apps.apple.com/us/app/pathzi/id6758307107',
+      },
+      {
+        kind: 'playstore',
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.pathzi.app',
+      },
+    ],
+    screenshots: screens('pathzi', 4),
+  },
+  {
+    key: 'otolet',
+    title: 'OTO~Let',
+    category: 'Property · Real estate',
+    image: '/projects/otolet.webp',
+    alt: 'The OTO~Let website, with the heading Tenant Screening Made Easy',
+    blurb: 'Tenant screening for landlords in South Africa.',
+    platforms: ['Web'],
+    summary: [
+      'OTO~Let is a tenant screening platform for landlords and organisations in South Africa. It helps them check tenants and prevent rental fraud.',
+    ],
+    highlights: [
+      'Tenant applications in one place',
+      'A risk score for each applicant',
+      'Helps prevent rental fraud',
+    ],
+    tech: [],
+    links: [{ kind: 'website', label: 'Visit website', href: 'https://otolet.africa/' }],
+  },
+  {
+    key: 'yora-score',
+    title: 'Yora Score',
+    category: 'Sports · Live data',
+    image: '/projects/yora-score.webp',
+    alt: 'Three screens of the Yora Score app: competitions, live matches and match events',
+    blurb: 'Live football scores, line-ups, statistics and news.',
+    platforms: ['Android'],
+    summary: [
+      'Yora Score is a football app with live scores, match schedules, line-ups, statistics and news from teams and leagues around the world.',
+    ],
+    highlights: [
+      'Live scores and match events',
+      'Line-ups and match statistics',
+      'Match schedules and football news',
+    ],
+    tech: [],
+    links: [
+      { kind: 'website', label: 'Visit website', href: 'https://www.yorascore.pro/' },
+      {
+        kind: 'playstore',
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=pro.yorascore.app',
+      },
+    ],
+    screenshots: screens('yora-score', 4),
+  },
+  {
+    key: 'gruwp',
+    title: 'Gruwp',
+    category: 'Healthcare · SaaS',
+    image: '/projects/gruwp.webp',
+    alt: 'The Gruwp logo',
+    blurb: 'Automated notes and goal tracking for therapists.',
+    platforms: ['Web'],
+    tagline: 'Less paperwork, more time with clients.',
+    summary: [
+      'Gruwp is a therapy platform built for clinicians. It automates SOAP notes, tracks client goals and keeps communication in one place, cutting the admin work that sits around every session.',
+    ],
+    highlights: [
+      'Automated SOAP note generation',
+      'Client goal tracking across sessions',
+      'Secure clinician and client communication',
+    ],
+    tech: [],
+    links: [],
+  },
+  {
+    key: 'papa-score',
+    title: 'Papa Score',
+    category: 'Sports · Live data',
+    image: '/projects/papa-score.webp',
+    alt: 'The Papa Score logo',
+    blurb: 'Live scores, statistics and highlights for football fans.',
+    platforms: ['Mobile'],
+    summary: [
+      'Papa Score keeps football fans connected in real time with live scores, match updates, statistics and highlights.',
+    ],
+    highlights: ['Live scores and match updates', 'Team and match statistics', 'Match highlights'],
+    tech: [],
+    links: [],
   },
 ];

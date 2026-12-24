@@ -3,6 +3,7 @@ import { fetchHomepage } from '@/lib/api';
 import HeroSection from '@/features/landing/hero/HeroSection';
 import IndustryLeaders from '@/features/landing/industryLeaders/IndustryLeaders';
 import Navbar from '@/features/landing/nav/Navbar';
+import ProjectsSection from '@/features/landing/projects/ProjectsSection';
 import ServicesOverview from '@/features/landing/servicesOverview/servicesOverview';
 import WhoWeAre from '@/features/landing/whoweare/WhoWeAre';
 import FocusedAreasCards from '@/features/landing/whoweare/FocusedAreasCards';
@@ -73,7 +74,6 @@ export default async function Home() {
     : null;
 
   const coreSolutionData = homepageData.CoreSolution?.[0] || null;
-  const caseStudiesData = homepageData.case_studie?.[0] || null;
 
   return (
     <PageWrapper>
@@ -139,9 +139,9 @@ export default async function Home() {
       )}
 
       {/* SERVICES */}
-      {coreSolutionData && (
-        <ServicesOverview data={coreSolutionData} caseStudies={caseStudiesData} />
-      )}
+      {coreSolutionData && <ServicesOverview data={coreSolutionData} />}
+
+      <ProjectsSection />
     </PageWrapper>
   );
 }

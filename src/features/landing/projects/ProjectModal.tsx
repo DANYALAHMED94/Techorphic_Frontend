@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -15,8 +16,7 @@ import {
   Smartphone,
   X,
 } from 'lucide-react';
-import type { ProjectLinkKind } from '@/constants/projects';
-import type { Project } from './types';
+import type { Project, ProjectLinkKind } from '@/constants/projects';
 
 const LINK_ICONS: Record<ProjectLinkKind, typeof Globe> = {
   website: Globe,
@@ -116,7 +116,15 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
             </div>
 
             {/* Cover */}
-            <ProjectCover project={project} />
+            <Image
+              key={project.key}
+              src={project.image}
+              alt={project.alt}
+              width={1600}
+              height={1000}
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              className="aspect-[16/10] w-full bg-gray-100 object-cover object-top sm:aspect-[16/7]"
+            />
 
             <div className="px-6 pb-8 pt-6 md:px-10 md:pb-10">
               {/* Meta */}
@@ -154,7 +162,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
                           className={project.tech.length > 0 ? 'md:col-span-3' : 'md:col-span-5'}
                         >
                           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-400">
-                            What we delivered
+                            Key features
                           </h3>
                           <ul className="space-y-3">
                             {project.highlights.map((item) => (
@@ -287,56 +295,5 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
       )}
     </AnimatePresence>,
     document.body,
-  );
-}
-
-function ProjectCover({ project }: { project: Project }) {
-  if (project.standalone) {
-    return (
-      <StandaloneArt
-        project={project}
-        className="relative aspect-[4/3] w-full sm:aspect-[16/7]"
-        logoSize="h-20 w-20 md:h-32 md:w-32"
-      />
-    );
-  }
-  if (!project.imageUrl) return null;
-  return (
-    <div
-      className="aspect-[16/9] w-full bg-gray-100 bg-cover bg-center sm:aspect-[16/7]"
-      style={{ backgroundImage: `url('${project.imageUrl}')` }}
-      role="img"
-      aria-label={project.title}
-    />
-  );
-}
-
-// Card art for projects that are not in Strapi (no designed image): logo and title on a dark field.
-// The caller sets positioning and size through className.
-export function StandaloneArt({
-  project,
-  className = '',
-  logoSize = 'h-16 w-16 md:h-28 md:w-28',
-}: {
-  project: Project;
-  className?: string;
-  logoSize?: string;
-}) {
-  const accent = project.standalone?.accent ?? '#00FFBC';
-  return (
-    <div
-      className={`flex items-center justify-center overflow-hidden bg-[#07090c] ${className}`}
-      style={{
-        backgroundImage: `radial-gradient(ellipse at 15% 20%, ${accent}55, transparent 55%), radial-gradient(ellipse at 85% 85%, #e0782f44, transparent 55%)`,
-      }}
-    >
-      <div className="relative z-10 flex flex-col items-center gap-2 px-6 pb-12 text-center md:gap-4 md:pb-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={project.standalone?.logo} alt="" className={`${logoSize} rounded-full`} />
-        <span className="text-2xl font-bold leading-tight text-white md:text-4xl">
-          {project.title}
-        </span>
-      </div>
-    </div>
   );
 }

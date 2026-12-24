@@ -4,7 +4,7 @@ import Industries from '@/features/services/Industries';
 import Technologies from '@/features/services/Technologies';
 import WebDevelopmentProcess from '@/features/services/WebDevelopmentProcess';
 import WhyTechorphic from '@/features/services/WhyUs';
-import Projects from '@/features/services/Projects';
+import ProjectsSection from '@/features/landing/projects/ProjectsSection';
 import Link from 'next/link';
 import React from 'react';
 import { fetchHomepage, fetchServicesPage } from '@/lib/api';
@@ -22,7 +22,6 @@ export default async function page() {
   const homepageData = await fetchHomepage();
   const servicesPageData = withServicesCopy(await fetchServicesPage());
 
-  const caseStudiesData = homepageData?.case_studie?.[0] ?? {};
   const webDevProcessData = servicesPageData?.web_development_process || null;
 
   return (
@@ -44,7 +43,7 @@ export default async function page() {
           Get a Free Estimation
         </Link>
       </div>
-      <Projects caseStudies={caseStudiesData.case_studie_Image ?? []} />
+      <ProjectsSection />
       <Technologies data={servicesPageData?.TechnologiesSection || []} />
       <WhyTechorphic data={servicesPageData?.Why_us || null} />
       <WebDevelopmentProcess data={webDevProcessData} />
