@@ -6,13 +6,12 @@ import React from 'react';
 interface IconItem {
   id: number;
   icon?: {
+    name?: string;
     url: string;
     alternativeText?: string;
     width?: number;
     height?: number;
   };
-  customWidth?: number;  // if you store custom size in Strapi
-  customHeight?: number;
 }
 
 interface TechnologiesProps {
@@ -25,77 +24,78 @@ interface TechnologiesProps {
   };
 }
 
+// The icons have no descriptions in Strapi, only file names.
+const ICON_NAMES: Record<string, string> = {
+  laravel: 'Laravel',
+  CodeIgniter: 'CodeIgniter',
+  java: 'Java',
+  blockchain: 'Blockchain',
+  react: 'React',
+  ror: 'Ruby on Rails',
+  NodeJs: 'Node.js',
+  pythone: 'Python',
+  android: 'Android',
+  apple: 'Apple',
+  windows: 'Windows',
+  d: 'Django',
+  php: 'PHP',
+};
+
+const fileName = (item: IconItem) => item.icon?.name?.replace(/\.\w+$/, '') ?? '';
+
+// Strapi holds the Django logo as two files, "d" and "j", which belong together.
+const groupIcons = (items: IconItem[]) =>
+  items.reduce<IconItem[][]>((groups, item) => {
+    const previous = groups.at(-1);
+    if (fileName(item) === 'j' && previous && fileName(previous[0]) === 'd') previous.push(item);
+    else groups.push([item]);
+    return groups;
+  }, []);
+
 export default function Technologies({ data }: TechnologiesProps) {
   if (!data) return null;
 
+  const icons = groupIcons(
+    [...(data.tech_icons ?? []), ...(data.bottom_icon ?? [])].filter((item) => item.icon?.url),
+  );
+
   return (
     <div
-      className="md:min-h-[100vh] pb-12 md:pb-0 w-full bg-cover bg-center relative"
+      className="w-full bg-cover bg-center relative px-6 py-16 md:py-24"
       style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Title + Description */}
-        <div className="container mx-auto px-6 pt-20 pb-6 text-center relative z-10">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-[400] font-display mb-4 leading-tight whitespace-pre-line">
-            {data.title}
-          </h2>
+      <div className="max-w-7xl mx-auto text-center">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-[400] font-display mb-4 leading-tight md:whitespace-pre-line">
+          {data.title}
+        </h2>
+        <p className="text-lg md:text-xl lg:text-2xl text-[#041913] max-w-2xl mx-auto leading-relaxed">
+          {data.description}
+        </p>
 
-          <p className="text-lg md:text-xl lg:text-2xl text-[#041913] max-w-xl mx-auto leading-relaxed">
-            {data.description}
-          </p>
-        </div>
-
-        {/* First row of tech icons (aligned right, same as static) */}
-        {data.tech_icons && data.tech_icons.length > 0 && (
-          <div className="my-10 px-4 md:px-0">
-            <div className="flex items-center justify-end">
-              <div className="grid grid-cols-7 gap-1">
-                {data.tech_icons.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-center text-gray-600"
-                  >
-                    {item.icon?.url && (
-                      <Image
-                        src={item.icon.url}
-                        alt={item.icon.alternativeText || 'tech icon'}
-                        width={item.customWidth || item.icon.width || 80}  // fallback larger
-                        height={item.customHeight || item.icon.height || 80}
-                        className="object-contain"
-                      />
-                    )}
-                  </div>
+        {icons.length > 0 && (
+          <ul className="mx-auto my-12 flex max-w-5xl flex-wrap justify-center gap-y-8 md:my-14 md:gap-y-12">
+            {icons.map((group) => (
+              <li
+                key={group[0].id}
+                className="flex h-12 w-1/5 items-center justify-center gap-0.5 px-2 md:w-[14.28%]"
+              >
+                {group.map(({ id, icon }, i) => (
+                  <Image
+                    key={id}
+                    src={icon!.url}
+                    alt={i > 0 ? '' : icon!.alternativeText || ICON_NAMES[fileName(group[0])] || ''}
+                    width={icon!.width || 60}
+                    height={icon!.height || 60}
+                    className="max-h-full object-contain"
+                  />
                 ))}
-              </div>
-            </div>
-
-            {/* Second row (bottom icons, centered, same spacing as static) */}
-            {data.bottom_icon && data.bottom_icon.length > 0 && (
-              <div className="grid grid-cols-7 mt-8 md:mt-12 gap-4 md:gap-18 md:w-fit">
-                {data.bottom_icon.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-center text-gray-600"
-                  >
-                    {item.icon?.url && (
-                      <Image
-                        src={item.icon.url}
-                        alt={item.icon.alternativeText || 'bottom icon'}
-                        width={item.customWidth || item.icon.width || 60}  // fallback same as static
-                        height={item.customHeight || item.icon.height || 60}
-                        className="object-contain"
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+              </li>
+            ))}
+          </ul>
         )}
 
-        {/* Bottom description */}
         {data.bottom_description && (
-          <p className="px-6 md:px-0 text-lg md:text-xl lg:text-2xl text-[#041913] max-w-xl leading-relaxed">
+          <p className="text-lg md:text-xl lg:text-2xl text-[#041913] max-w-2xl mx-auto leading-relaxed">
             {data.bottom_description}
           </p>
         )}

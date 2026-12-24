@@ -44,7 +44,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ caseStudies, servicesPage }) 
   };
 
   return (
-    <section className="w-full px-6 py-16 pb-[8rem]">
+    <section className="w-full px-6 pt-16 pb-20 md:pb-28">
       <div className="max-w-7xl mx-auto">
         {/* Main Content Grid */}
         <div className="flex flex-col w-full justify-between">
@@ -62,25 +62,25 @@ const HeroSection: React.FC<HeroSectionProps> = ({ caseStudies, servicesPage }) 
             </h1>
           </div>
 
-          <p className="font-[300] md:text-[33px] text-[30px] leading-[110%] tracking-[-1.7%] mt-16 max-w-5xl">
+          <p className="font-[300] md:text-[33px] text-[22px] leading-[130%] tracking-[-1.7%] mt-8 md:mt-12 max-w-5xl">
             {extractText(servicesPage?.intro_paragraph)}
           </p>
 
-          <p className="font-[300] md:text-[33px] text-[30px] leading-[110%] tracking-[-1.7%] mt-16 max-w-5xl">
+          <p className="font-[300] md:text-[33px] text-[22px] leading-[130%] tracking-[-1.7%] mt-8 md:mt-12 max-w-5xl">
             Need something{' '}
             <span className="font-bold">
               {servicesPage?.highlighted_text || 'simple/built to scale?'}
             </span>
           </p>
 
-          <p className="font-[300] md:text-[33px] text-[30px] leading-[110%] tracking-[-1.7%] max-w-5xl">
+          <p className="font-[300] md:text-[33px] text-[22px] leading-[130%] tracking-[-1.7%] max-w-5xl">
             {extractText(servicesPage?.second_paragraph) ||
               `Whatever stage you're at, Techorphic blends creativity and code to build exactly what your business needs.`}
           </p>
         </div>
 
         {/* Bottom Content */}
-        <div className="mt-20">
+        <div className="mt-12 md:mt-16">
           <motion.div
             variants={containerVariants}
             initial="hidden"

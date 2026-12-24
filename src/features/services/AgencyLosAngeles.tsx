@@ -49,14 +49,14 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
     const mm = gsap.matchMedia(sectionRef);
     // Phones get a plain stacked list; the pinned scroll needs room for the cards.
     mm.add('(min-width: 768px)', () => {
-      const totalScroll = scrollContainer.scrollWidth - sectionEl.offsetWidth;
+      const travel = () => Math.max(0, scrollContainer.offsetWidth - sectionEl.offsetWidth);
       gsap.to(scrollContainer, {
-        x: -totalScroll,
+        x: () => -travel(),
         ease: 'none',
         scrollTrigger: {
           trigger: sectionEl,
           start: 'top top',
-          end: () => `+=${scrollContainer.scrollWidth}`,
+          end: () => `+=${travel()}`,
           scrub: 1,
           pin: true,
           anticipatePin: 1,
@@ -114,14 +114,17 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
   return (
     <div className="bg-black text-white relative overflow-hidden">
       {/* Horizontal Section */}
-      <section ref={sectionRef} className="md:h-screen pt-16 md:pt-0 overflow-hidden relative">
+      <section
+        ref={sectionRef}
+        className="pt-16 md:pt-0 overflow-hidden relative md:flex md:h-screen md:min-h-[600px] md:flex-col md:justify-center"
+      >
         {/* Header */}
         <motion.div
           ref={headerRef}
           initial="hidden"
           animate={headerInView ? 'visible' : 'hidden'}
           variants={containerVariants}
-          className="container mx-auto px-6 pb-6 text-center relative z-10"
+          className="mx-auto w-full max-w-7xl px-6 pb-8 md:pb-10 text-center relative z-10"
         >
           <motion.h2
             variants={textRevealVariants}
@@ -149,8 +152,8 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
         {/* Services Cards */}
         <div
           ref={scrollContainerRef}
-          className="flex flex-col gap-4 px-4 md:flex-row md:gap-0 md:px-0 md:h-fit md:w-[var(--track)] md:items-stretch md:absolute md:bottom-1"
-          style={{ '--track': `${services.length * 360}px` } as React.CSSProperties}
+          // The side padding lines the first and last cards up with the edges of the page column.
+          className="flex flex-col gap-4 px-6 md:w-max md:flex-row md:items-stretch md:gap-6 md:px-[max(1.5rem,calc((100vw-80rem)/2))]"
         >
           {services.map((service, index) => (
             <motion.div
@@ -158,7 +161,7 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
               initial="hidden"
               animate="visible"
               variants={cardVariants}
-              className="md:flex-shrink-0 md:w-[380px] group md:mx-4 bg-transparent rounded-2xl border text-[#00FFBC] border-[#00FFBC]"
+              className="md:flex-shrink-0 md:w-[380px] group bg-transparent rounded-2xl border text-[#00FFBC] border-[#00FFBC]"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="rounded-2xl p-6 md:p-8 md:min-h-[370px] relative overflow-hidden">

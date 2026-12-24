@@ -1,6 +1,6 @@
 // Copy for the Services page. It replaces the Strapi text, which named cities Techorphic has
 // no confirmed office in and gave client numbers that contradicted the homepage. Icons,
-// process steps and technologies still come from Strapi.
+// technologies and the process steps other than testing still come from Strapi.
 
 import { servicePage } from '@/content/service-pages';
 
@@ -81,11 +81,22 @@ const INDUSTRIES: Record<string, string> = {
     'First versions, new features and extra development capacity for growing products.',
 };
 
+// Strapi has a second testing step that repeats the first one. Both are shown as one.
+const TESTING_STEP = 'Quality Assurance & Testing';
+const REPEATED_TESTING_STEP = 'Automated & manual testing';
+const TESTING_ITEMS = [
+  'Automated & manual testing',
+  'Load & performance testing',
+  'Security checks',
+  'User experience validation',
+];
+
 const HIDDEN_TAGS = ['HIPAA Compliance Consulting'];
 
 export function withServicesCopy(cms: any) {
   const agency = cms?.PremierAgencySection?.[0];
   const solutions = cms?.Solutions;
+  const process = cms?.web_development_process;
   const tags: string[] = (solutions?.services_names ?? []).map((tag: any) => tag.services_names);
 
   return {
@@ -131,9 +142,19 @@ export function withServicesCopy(cms: any) {
         card_description,
       })),
     },
+    web_development_process: process && {
+      ...process,
+      steps: (process.steps ?? [])
+        .filter((step: any) => step.title?.trim() !== REPEATED_TESTING_STEP)
+        .map((step: any) =>
+          step.title?.trim() === TESTING_STEP
+            ? { ...step, items: TESTING_ITEMS.map((item_names, id) => ({ id, item_names })) }
+            : step,
+        ),
+    },
     Solutions: solutions && {
       ...solutions,
-      title: 'INDUSTRIES WE\nBUILD FOR',
+      title: 'INDUSTRIES WE BUILD FOR',
       description: 'The kinds of products we design and develop.',
       solution_card: (solutions.solution_card ?? []).map((card: any) => ({
         id: card.id,

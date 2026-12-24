@@ -72,7 +72,7 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
   const servicesTags = data?.services_names?.map((s: any) => s.services_names) || [];
 
   return (
-    <section className="min-h-screen bg-gradient-to-l from-emerald-500/90 via-emerald-950/90 to-black relative overflow-hidden">
+    <section className="bg-gradient-to-l from-emerald-500/90 via-emerald-950/90 to-black relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(16,185,129,0.1),transparent_50%)]"></div>
@@ -80,10 +80,10 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
       </div>
 
       <div className="bg-black/60">
-        <div className="container mx-auto px-4 py-16 relative z-10">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 relative z-10">
           {/* Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-display tracking-tight whitespace-pre-line">
+          <div className="text-center mb-10 md:mb-12">
+            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-display tracking-tight">
               {data?.title || 'SOLUTIONS WE HAVE PROVIDED'}
             </h2>
             <p className="text-xl md:text-2xl text-white max-w-2xl mx-auto leading-relaxed">
@@ -92,13 +92,13 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
           </div>
 
           {/* Carousel Container */}
-          <div className="relative">
+          <div className="relative px-10 md:px-14">
             {/* Navigation Arrows */}
             <button
               type="button"
               aria-label="Previous industry"
               onClick={scrollPrev}
-              className="absolute -left-8 cursor-pointer top-1/2 -translate-y-1/2 z-20 group"
+              className="absolute left-0 cursor-pointer top-1/2 -translate-y-1/2 z-20 group"
             >
               <ChevronLeft className="w-8 h-8 text-white group-hover:scale-110 transition-transform duration-200" />
             </button>
@@ -107,7 +107,7 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
               type="button"
               aria-label="Next industry"
               onClick={scrollNext}
-              className="absolute -right-8 cursor-pointer top-1/2 -translate-y-1/2 z-20"
+              className="absolute right-0 cursor-pointer top-1/2 -translate-y-1/2 z-20"
             >
               <ChevronRight className="w-8 h-8 text-white group-hover:scale-110 transition-transform duration-200" />
             </button>
@@ -117,11 +117,10 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
               <div className="flex">
                 {solutions.map((solution: any, index: number) => (
                   <div key={index} className="flex-[0_0_100%] min-w-0 ">
-                    <div className="h-[500px] grid grid-cols-1 lg:grid-cols-2 gap-6 p-6">
+                    <div className="grid h-full grid-cols-1 grid-rows-[1fr_auto] gap-4 lg:grid-cols-2 lg:grid-rows-1 lg:gap-6">
                       {/* Left Content */}
-                      <div className="flex flex-col justify-center space-y-4">
-                        {/* Main Card */}
-                        <div className="bg-white h-full rounded-2xl p-6 shadow-2xl transform ">
+                      <div className="flex flex-col justify-center rounded-2xl bg-white p-6 md:p-10">
+                        <div>
                           <h3 className="text-2xl font-bold text-gray-900 mb-3">
                             {solution.title}
                           </h3>
@@ -132,7 +131,7 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
                       </div>
 
                       {/* Right Image */}
-                      <div className="flex items-center justify-center">
+                      <div className="h-[220px] md:h-[320px] lg:h-[360px]">
                         <div className="bg-gradient-to-br from-gray-400 to-gray-500 rounded-2xl w-full h-full flex items-center justify-center shadow-2xl transform relative overflow-hidden">
                           {(() => {
                             // Hardcoded per-sector image first (the Strapi entries
