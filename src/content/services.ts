@@ -194,7 +194,7 @@ export function withServicesCopy(cms: any) {
     page_title: 'Web, Mobile & Cloud',
     city_name: 'Development',
     intro_paragraph: block(
-      'Techorphic works with startups and growing businesses to plan, design and build websites, web apps and mobile apps. Our team is based in Lahore and works with clients worldwide.',
+      'Techorphic works with startups and growing businesses to plan, design and build websites, web apps and mobile apps. We work with clients worldwide.',
     ),
     highlighted_text: 'simple, or built to scale?',
     second_paragraph: block(
