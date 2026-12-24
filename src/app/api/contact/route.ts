@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 // Contact form handler: emails the enquiry to the team and saves it as a lead in Strapi.
 //
@@ -208,7 +209,7 @@ export async function POST(request: Request) {
   const saved = saveResult.status === 'fulfilled' && saveResult.value;
   if (emailResult.status === 'rejected' && !saved) {
     return NextResponse.json(
-      { error: 'We could not send your message. Please email us at info@techorphic.com.' },
+      { error: `We could not send your message. Please email us at ${CONTACT_EMAIL}.` },
       { status: 502 },
     );
   }
