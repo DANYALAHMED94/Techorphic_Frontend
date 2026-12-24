@@ -79,6 +79,51 @@ export const INDUSTRIES = [
       },
     ],
   },
+  {
+    key: 'entertainment',
+    title: 'Entertainment',
+    src: '/sectors/indie-films.webp',
+    image: 'Two screens of the Indie Films R Us app: this week’s top films and the home screen',
+    projects: [
+      {
+        name: 'Indie Films R Us',
+        description:
+          'A streaming service for independent films, where viewers pay only for what they watch. We built the app, the website and the dashboard for filmmakers and admins.',
+        links: [
+          { label: 'Website', href: 'https://indiefilmsrus.com/' },
+          {
+            label: 'App Store',
+            href: 'https://apps.apple.com/us/app/indie-films-r-us/id6739507017',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'community',
+    title: 'Social & Community',
+    src: '/sectors/owensboro.webp',
+    image:
+      'Three pictures of The Owensboro App, with its events and groups screens and the city at night',
+    projects: [
+      {
+        name: 'The Owensboro App',
+        description:
+          'One app for the city of Owensboro, Kentucky. People find local events and businesses, join groups, chat and make friends.',
+        links: [
+          { label: 'Website', href: 'https://theowensboroapp.com' },
+          {
+            label: 'App Store',
+            href: 'https://apps.apple.com/us/app/the-owensboro-app/id6753979431',
+          },
+          {
+            label: 'Google Play',
+            href: 'https://play.google.com/store/apps/details?id=com.techorphic.TheOwensboroApp',
+          },
+        ],
+      },
+    ],
+  },
 ] as const;
 
 // Strapi has a second testing step that repeats the first one. Both are shown as one.

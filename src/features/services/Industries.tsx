@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useInView, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, GraduationCap, HeartPulse, Hotel } from 'lucide-react';
+import { ArrowUpRight, Clapperboard, GraduationCap, HeartPulse, Hotel, Users } from 'lucide-react';
 import { INDUSTRIES } from '@/content/services';
 
 const ICONS = {
   education: GraduationCap,
   healthcare: HeartPulse,
   travel: Hotel,
+  entertainment: Clapperboard,
+  community: Users,
 };
 
 const SECONDS_PER_INDUSTRY = 6;
@@ -55,7 +57,7 @@ export default function Industries() {
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
-          <div className="grid gap-3 md:grid-cols-3 lg:flex lg:flex-col">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:flex lg:flex-col">
             {INDUSTRIES.map(({ key, title, projects }, index) => {
               const Icon = ICONS[key];
               const selected = index === active;
@@ -68,7 +70,7 @@ export default function Industries() {
                     setActive(index);
                     setPicked(true);
                   }}
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 text-left text-base font-bold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FFBC] md:p-4 lg:flex-1 lg:gap-5 lg:px-6 lg:text-2xl ${
+                  className={`flex cursor-pointer items-center gap-2 rounded-2xl border p-3 text-left text-sm md:gap-3 sm:text-base font-bold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FFBC] last:col-span-2 md:p-4 md:last:col-span-1 lg:flex-1 lg:gap-5 lg:px-6 lg:text-2xl ${
                     selected
                       ? 'border-[#00FFBC] bg-[#00FFBC] text-black'
                       : 'border-white/20 bg-white/5 hover:border-[#00FFBC]'
@@ -81,7 +83,7 @@ export default function Industries() {
                   <span>
                     {title}
                     <span
-                      className={`block text-sm font-normal lg:mt-1 lg:text-lg ${
+                      className={`block text-xs font-normal sm:text-sm lg:mt-1 lg:text-lg ${
                         selected ? 'text-black/80' : 'text-white/70'
                       }`}
                     >
