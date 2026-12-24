@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { clientIp, createRateLimiter } from '@/lib/rateLimit';
+import { EMAIL_RE, isPhone } from '@/lib/chat';
 import { CONTACT_EMAIL } from '@/lib/site';
 
 // Contact form and website chat handler: emails the enquiry to the team and saves it as a lead in
@@ -18,7 +19,6 @@ import { CONTACT_EMAIL } from '@/lib/site';
 export const runtime = 'nodejs';
 
 const MAX = { short: 200, message: 5000, list: 20, transcript: 40000 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Light per-instance rate limit: 5 submissions per IP per 10 minutes.
 const rateLimited = createRateLimiter(5, 10 * 60 * 1000);
@@ -45,24 +45,45 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
+// Where the enquiry comes from. The chat sends 'chat-start' when a visitor gives their contact
+// details, before the first message, and 'chat' if they send the conversation to the team.
+type Source = 'form' | 'chat-start' | 'chat';
+
+const ORIGIN: Record<Source, string> = {
+  form: 'contact form',
+  'chat-start': 'website chat',
+  chat: 'website chat',
+};
+
 interface Lead {
+  source: Source;
   name: string;
   email: string;
+  // Only asked for in the chat.
+  phone: string;
   company: string;
   timeline: string;
   howHear: string;
   message: string;
   services: string[];
   budget: string[];
-  // The conversation, when the enquiry comes from the website chat. It is emailed, not saved.
+  // The conversation. It is emailed, not saved.
   transcript: string;
 }
 
+function subjectFor(lead: Lead): string {
+  if (lead.source === 'chat-start') return `New website chat started by ${lead.name}`;
+  if (lead.source === 'chat') return `Website chat from ${lead.name}`;
+  return `New enquiry from ${lead.name}${lead.company ? ` (${lead.company})` : ''}`;
+}
+
 function buildEmail(lead: Lead) {
-  const origin = lead.transcript ? 'website chat' : 'contact form';
+  const origin = ORIGIN[lead.source];
+  const title = subjectFor(lead);
   const rows: Array<[string, string]> = [
     ['Name', lead.name],
     ['Email', lead.email],
+    ['Phone', lead.phone],
     ['Company', lead.company],
     ['Services', lead.services.join(', ')],
     ['Budget', lead.budget.join(', ')],
@@ -72,7 +93,8 @@ function buildEmail(lead: Lead) {
   const filled = rows.filter(([, value]) => value);
 
   const text = [
-    `New enquiry from the techorphic.com ${origin}`,
+    title,
+    `Sent from the techorphic.com ${origin}`,
     '',
     ...filled.map(([label, value]) => `${label}: ${value}`),
     '',
@@ -85,7 +107,7 @@ function buildEmail(lead: Lead) {
 
   const html = `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;color:#111">
-  <h2 style="margin:0 0 4px">New enquiry from ${escapeHtml(lead.name)}</h2>
+  <h2 style="margin:0 0 4px">${escapeHtml(title)}</h2>
   <p style="margin:0 0 20px;color:#666">Sent from the techorphic.com ${origin}</p>
   <table style="border-collapse:collapse;width:100%">
     ${filled
@@ -132,7 +154,7 @@ async function sendEmail(lead: Lead): Promise<void> {
       .map((a) => a.trim())
       .filter(Boolean),
     replyTo: { name: lead.name, address: lead.email },
-    subject: `New enquiry from ${lead.name}${lead.company ? ` (${lead.company})` : ''}`,
+    subject: subjectFor(lead),
     text,
     html,
   });
@@ -140,6 +162,8 @@ async function sendEmail(lead: Lead): Promise<void> {
 
 // Resolves true when saved, false when saving is switched off.
 async function saveLead(lead: Lead): Promise<boolean> {
+  // The visitor was already saved when the chat started.
+  if (lead.source === 'chat') return false;
   if (process.env.CONTACT_SAVE_LEADS === 'false') return false;
   const base = process.env.STRAPI_URL || process.env.NEXT_PUBLIC_STRAPI_URL;
   if (!base) throw new Error('STRAPI_URL is not configured');
@@ -154,10 +178,14 @@ async function saveLead(lead: Lead): Promise<boolean> {
         referralSource: lead.howHear,
         services: lead.services,
         budget: lead.budget,
-        // Strapi has no timeline field, so it is kept with the message.
-        message: lead.timeline
-          ? `${lead.message}\n\nWants to start: ${lead.timeline}`
-          : lead.message,
+        // Strapi has no timeline or phone field, so they are kept with the message.
+        message: [
+          lead.message,
+          lead.timeline && `Wants to start: ${lead.timeline}`,
+          lead.phone && `Phone: ${lead.phone}`,
+        ]
+          .filter(Boolean)
+          .join('\n\n'),
       },
     }),
     signal: AbortSignal.timeout(10000),
@@ -184,9 +212,13 @@ export async function POST(request: Request) {
     );
   }
 
+  const source: Source =
+    body.source === 'chat-start' || body.source === 'chat' ? body.source : 'form';
   const lead: Lead = {
+    source,
     name: str(body.name, MAX.short),
     email: str(body.email, MAX.short),
+    phone: str(body.phone, MAX.short),
     company: str(body.company, MAX.short),
     timeline: str(body.timeline, MAX.short),
     howHear: str(body.howHear, MAX.short),
@@ -197,6 +229,9 @@ export async function POST(request: Request) {
   };
 
   if (!lead.name) return NextResponse.json({ error: 'Please enter your name.' }, { status: 400 });
+  if (source !== 'form' && !isPhone(lead.phone)) {
+    return NextResponse.json({ error: 'Please enter a valid phone number.' }, { status: 400 });
+  }
   if (!EMAIL_RE.test(lead.email)) {
     return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
   }

@@ -14,21 +14,21 @@ const SECTIONS: { heading: string; paragraphs: string[] }[] = [
     heading: 'What we collect',
     paragraphs: [
       'When you send the contact form we receive your name, email address and message. If you choose to share them, we also receive your company name, the services you are interested in, your budget, when you would like to start and how you heard about us.',
-      'When you use the chat assistant we receive the messages you type. If you leave your details in the chat, we also receive your name, your email address and a copy of that chat.',
+      'Before you start a chat with our assistant we ask for your name, email address and phone number. They are sent to our team straight away, even if you leave without writing a message. We also receive the messages you type, to answer them.',
       'Our servers also see your IP address when you send the form or a chat message. We use it briefly to block spam and repeated submissions.',
     ],
   },
   {
     heading: 'Why we collect it',
     paragraphs: [
-      'We use your details to reply to you, understand your project and prepare an estimate. We do not sell your details.',
+      'We use your details to reply to you by email or phone, understand your project and prepare an estimate. We do not sell your details.',
     ],
   },
   {
     heading: 'Where it goes',
     paragraphs: [
       'Your enquiry is emailed to our team and saved in the content system that runs this website. The companies that provide our website hosting, email and content system process it on our behalf.',
-      'Chat messages are answered by an AI model from Anthropic, which processes them on our behalf and may keep them for a limited time. We do not save a chat unless you leave your details, in which case it is emailed to our team with your enquiry. Please do not share passwords, payment details or other sensitive information in the chat.',
+      'Chat messages are answered by an AI model from Anthropic, which processes them on our behalf and may keep them for a limited time. We do not save the conversation. If you choose to send it to our team, it is emailed to them. Please do not share passwords, payment details or other sensitive information in the chat.',
       'If you book a call, you do that on Calendly, which has its own privacy policy. Some images on this site load from Cloudinary and Apple, whose servers see your IP address when they do.',
     ],
   },
