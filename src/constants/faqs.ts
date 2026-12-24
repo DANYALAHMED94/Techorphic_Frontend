@@ -52,6 +52,6 @@ export const FAQS: Faq[] = [
   {
     question: 'Can we work together from another country?',
     answer:
-      'Yes. Our team is in Lahore, Pakistan, and works with clients worldwide. We agree call times and how to send updates at the start. You can book a first 30-minute call from our contact page.',
+      'Yes. We work with clients worldwide. We agree call times and how to send updates at the start. You can book a first 30-minute call from our contact page.',
   },
 ];
