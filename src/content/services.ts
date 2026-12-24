@@ -14,44 +14,70 @@ const REASONS: [title: string, description: string][] = [
   ['Custom approach', 'Each product is shaped around your users, goals and budget.'],
 ];
 
-// The pictures are drawings of example products, not client work. They are in public/sectors,
-// named after the key. `image` is the picture's description for screen readers.
+// Only industries where Techorphic has a finished project. The pictures show the projects' real
+// screens. `image` is the picture's description for screen readers. Give a changed picture a new
+// file name, because the old one stays cached.
 export const INDUSTRIES = [
+  {
+    key: 'education',
+    title: 'Education',
+    src: '/sectors/refocused-pathzi.webp',
+    image: 'The Refocused website on a computer and the Pathzi app on a phone',
+    projects: [
+      {
+        name: 'Refocused',
+        description:
+          'Programmes that support pupils’ social, emotional and mental health in UK schools, with a platform that tracks their progress.',
+        links: [{ label: 'Website', href: 'https://www.refocused.uk/' }],
+      },
+      {
+        name: 'Pathzi',
+        description:
+          'A careers app for UK students. They swipe through careers, compare the routes in and get a step-by-step plan.',
+        links: [
+          { label: 'Website', href: 'https://pathzi.co.uk/' },
+          { label: 'App Store', href: 'https://apps.apple.com/us/app/pathzi/id6758307107' },
+          {
+            label: 'Google Play',
+            href: 'https://play.google.com/store/apps/details?id=com.pathzi.app',
+          },
+        ],
+      },
+    ],
+  },
   {
     key: 'healthcare',
     title: 'Healthcare',
-    description: 'Tools that cut paperwork for clinicians and make care easier to manage.',
-    examples: ['Patient portals', 'Online booking', 'Visit notes'],
-    image: 'Example of a clinic schedule on a computer and a visit booking app on a phone',
+    src: '/sectors/shifakom.webp',
+    image: 'Three screens of the Shifakom app: choosing a role, a video visit and a doctor’s hours',
+    projects: [
+      {
+        name: 'Shifakom',
+        description:
+          'A free app that connects clinics, volunteer doctors and patients. It handles appointments, patient records and video visits.',
+        links: [
+          { label: 'App Store', href: 'https://apps.apple.com/us/app/shifakom/id6757705131' },
+          {
+            label: 'Google Play',
+            href: 'https://play.google.com/store/apps/details?id=techorphic.com.shifa_app',
+          },
+        ],
+      },
+    ],
   },
   {
-    key: 'ecommerce',
-    title: 'E-commerce & Retail',
-    description: 'Online stores and marketplaces that are simple to shop and simple to run.',
-    examples: ['Online stores', 'Marketplaces', 'Checkout and payments'],
-    image: 'Example of an online store on a computer and its shopping cart on a phone',
-  },
-  {
-    key: 'finance',
-    title: 'Financial Services',
-    description: 'Web and mobile products for payments, reporting and customer accounts.',
-    examples: ['Finance portals', 'Client dashboards', 'Payment apps'],
-    image: 'Example of a cash flow dashboard on a computer and a card app on a phone',
-  },
-  {
-    key: 'education',
-    title: 'Education & Learning',
-    description: 'Learning platforms, exam portals and tools for teachers and students.',
-    examples: ['Learning platforms', 'Online exam portals', 'Student apps'],
-    image: 'Example of an online biology course on a computer and a quiz on a phone',
-  },
-  {
-    key: 'tech-startups',
-    title: 'Tech Startups',
-    description:
-      'First versions, new features and extra development capacity for growing products.',
-    examples: ['MVPs', 'SaaS products', 'Mobile apps'],
-    image: 'Example of a sketch becoming the first version of a travel app',
+    key: 'travel',
+    title: 'Travel & Hotels',
+    src: '/sectors/hoyaal.webp',
+    image: 'The Hoyaal hotel booking website on a computer and on a phone',
+    projects: [
+      {
+        name: 'Hoyaal',
+        description:
+          'Hotel booking across Somalia and Ethiopia. We built the guest app, a dashboard for hotels and a dashboard for the company’s own staff.',
+        links: [{ label: 'Website', href: 'https://www.hoyaal.com/' }],
+      },
+    ],
   },
 ] as const;
 
