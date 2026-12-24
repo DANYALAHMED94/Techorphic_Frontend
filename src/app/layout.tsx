@@ -63,7 +63,15 @@ export default async function RootLayout({
             <ClientTestimonials />
             <FAQsSection faqs={faqData} title={faqTitle} />
           </main>
-          <Footer footer={footerData} />
+          {/* Strapi still holds the old address, phone and email, so only these fields are sent. */}
+          <Footer
+            footer={
+              footerData && {
+                company_name: footerData.company_name,
+                description: footerData.description,
+              }
+            }
+          />
         </MotionProvider>
         <Analytics />
       </body>

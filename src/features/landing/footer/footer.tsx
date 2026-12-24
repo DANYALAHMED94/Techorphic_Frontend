@@ -2,9 +2,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUp } from 'lucide-react';
-import { SOCIAL_LINKS } from '@/lib/site';
+import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/lib/site';
 
-export default function Footer({ footer }: { footer: any }) {
+interface FooterProps {
+  footer: { company_name?: string; description?: string } | null;
+}
+
+export default function Footer({ footer }: FooterProps) {
   const [showToTop, setShowToTop] = useState(false);
 
   useEffect(() => {
@@ -46,31 +50,20 @@ export default function Footer({ footer }: { footer: any }) {
 
             {/* Contact Info */}
             <div className="col-span-1 flex flex-col space-y-3 sm:space-y-4 text-sm sm:text-base order-2 sm:order-none">
-              <div className="space-y-2 sm:space-y-3">
-                <p className="font-medium">{footer.address || 'Sabzazar Scheme, Lahore'}</p>
-                <p>
-                  <a
-                    href={`mailto:${footer.email || 'info@techorphic.com'}`}
-                    className="hover:underline transition-all duration-200 hover:text-gray-700"
-                  >
-                    {footer.email || 'info@techorphic.com'}
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href={`tel:${(footer.phone || '+92 323 140 48 85').replace(/[^+\d]/g, '')}`}
-                    className="hover:underline transition-all duration-200 hover:text-gray-700"
-                  >
-                    {footer.phone || '+92 323 140 48 85'}
-                  </a>
-                </p>
-              </div>
+              <p>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="hover:underline transition-all duration-200 hover:text-gray-700"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
 
               <a
                 href="https://calendly.com/techorphic-sales/30min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-black text-white px-4 sm:px-6 py-2 sm:py-3 rounded-md text-sm sm:text-base font-semibold shadow-lg hover:bg-gray-800 transition-colors duration-200 w-fit mt-4 sm:mt-6 cursor-pointer inline-block"
+                className="bg-black text-white px-4 sm:px-6 py-2 sm:py-3 rounded-md text-sm sm:text-base font-semibold shadow-lg hover:bg-gray-800 transition-colors duration-200 w-fit cursor-pointer inline-block"
               >
                 LET&apos;S DISCUSS
               </a>

@@ -1,5 +1,6 @@
 import Navbar from '@/features/landing/nav/Navbar';
 import { pageMetadata } from '@/lib/seo';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: 'Privacy Policy',
@@ -7,8 +8,6 @@ export const metadata = pageMetadata({
     'What information the Techorphic website collects, why we collect it and how to have it removed.',
   path: '/privacy',
 });
-
-const EMAIL = 'info@techorphic.com';
 
 const SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
@@ -73,8 +72,8 @@ export default function PrivacyPage() {
           <h2 className="mb-3 text-2xl font-bold">Contact</h2>
           <p>
             Email{' '}
-            <a href={`mailto:${EMAIL}`} className="underline">
-              {EMAIL}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+              {CONTACT_EMAIL}
             </a>{' '}
             with any question or request about your information.
           </p>
