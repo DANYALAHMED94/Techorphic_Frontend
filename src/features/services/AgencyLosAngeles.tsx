@@ -51,12 +51,15 @@ export default function AgencyLosAngeles({ data }: { data: PremierAgencySection[
                         href={href}
                         className="group/link rounded-sm text-base font-medium text-[#00FFBC] underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FFBC]"
                       >
-                        {/* The no-break space keeps the arrow on the last line of a long name. */}
-                        {name}&nbsp;
-                        <ArrowRight
-                          aria-hidden
-                          className="ml-1 inline h-4 w-4 transition-transform group-hover/link:translate-x-1"
-                        />
+                        {name.slice(0, name.lastIndexOf(' ') + 1)}
+                        {/* Keeps the arrow on the same line as the last word. */}
+                        <span className="whitespace-nowrap">
+                          {name.slice(name.lastIndexOf(' ') + 1)}
+                          <ArrowRight
+                            aria-hidden
+                            className="ml-2 inline h-4 w-4 transition-transform group-hover/link:translate-x-1"
+                          />
+                        </span>
                       </Link>
                     </li>
                   ))}

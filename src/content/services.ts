@@ -79,7 +79,7 @@ const SERVICES: [title: string, description: string, slugs: string[]][] = [
   ],
   [
     'Blockchain & Web3',
-    'Smart contracts, and the websites and apps around them, such as wallet sign-in and crypto payments.',
+    'Smart contracts, and the websites and apps around them, such as wallet login and crypto payments.',
     ['smart-contract-development', 'web3-development'],
   ],
 ];
