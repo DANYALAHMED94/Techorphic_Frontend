@@ -34,16 +34,19 @@ const WebDevelopmentProcess: React.FC<WebDevelopmentProcessProps> = ({ data }) =
 
     if (!container || cards.length === 0) return;
 
+    const travel = () => Math.max(0, container.offsetWidth - window.innerWidth);
+
     const mm = gsap.matchMedia(sectionRef);
     // Phones get a plain stacked list; the pinned scroll needs room for the cards.
     mm.add('(min-width: 768px)', () => {
       gsap.to(cards, {
-        x: () => -(container.scrollWidth - window.innerWidth + 200),
+        x: () => -travel(),
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: () => `+=${container.scrollWidth}`,
+          end: () => `+=${travel()}`,
+          invalidateOnRefresh: true,
           scrub: 1,
           pin: true,
         },
@@ -56,11 +59,11 @@ const WebDevelopmentProcess: React.FC<WebDevelopmentProcessProps> = ({ data }) =
   return (
     <section
       ref={sectionRef}
-      className="md:h-screen py-16 md:py-0 overflow-hidden relative"
+      className="py-16 md:py-0 overflow-hidden relative md:flex md:h-screen md:min-h-[600px] md:flex-col md:justify-center"
       style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
     >
       {/* Header */}
-      <div className="md:absolute top-0 left-0 w-full z-10 md:pt-20">
+      <div className="relative w-full z-10">
         <motion.div
           ref={headerRef}
           initial={{ opacity: 0, y: 50 }}
@@ -68,7 +71,7 @@ const WebDevelopmentProcess: React.FC<WebDevelopmentProcessProps> = ({ data }) =
           transition={{ duration: 0.8 }}
           className="text-center"
         >
-          <h2 className="text-3xl md:text-5xl font-bold px-4 font-display text-black mb-4 tracking-tight whitespace-pre-line">
+          <h2 className="text-3xl md:text-5xl font-bold px-4 font-display text-black mb-4 tracking-tight">
             {data?.title || 'OUR WEB DEVELOPMENT PROCESS'}
           </h2>
           <p className="text-lg md:text-xl text-gray-800 max-w-4xl mx-auto px-4 whitespace-pre-line">
@@ -79,22 +82,22 @@ const WebDevelopmentProcess: React.FC<WebDevelopmentProcessProps> = ({ data }) =
       </div>
 
       {/* Cards Container */}
-      <div className="mt-10 md:mt-0 md:absolute bottom-0 left-0 w-full md:h-3/5 md:flex items-center">
+      <div className="mt-10 md:mt-14 w-full">
         <div
           ref={scrollContainerRef}
-          className="flex flex-col gap-4 px-4 md:flex-row md:gap-0 md:px-0 md:items-center md:w-[var(--track)]"
-          style={{ '--track': `${processSteps.length * 350}px` } as React.CSSProperties}
+          // The side padding lines the first and last cards up with the edges of the page column.
+          className="flex flex-col gap-4 px-6 md:w-max md:flex-row md:items-stretch md:gap-8 md:px-[max(1.5rem,calc((100vw-80rem)/2))] md:py-4"
         >
           {processSteps.map((step, index) => (
             <div
               key={step.id}
               ref={(el) => (cardsRef.current[index] = el)}
-              className={`md:flex-shrink-0 md:w-[320px] shadow-md relative ${
-                index % 2 === 0 ? 'md:-rotate-5' : 'md:rotate-5'
-              } ${index > 0 ? 'md:ml-5' : ''}`}
+              className={`md:flex-shrink-0 md:w-[320px] relative ${
+                index % 2 === 0 ? 'md:-rotate-2' : 'md:rotate-2'
+              }`}
               style={{ zIndex: index + 1 }}
             >
-              <div className="bg-gray-900 rounded-3xl shadow-2xl p-6 md:p-8 md:h-[300px] relative overflow-hidden border border-gray-800">
+              <div className="bg-gray-900 rounded-3xl shadow-2xl p-6 md:p-8 h-full relative overflow-hidden border border-gray-800">
                 <h3
                   className="text-2xl font-bold mb-4 md:mb-8 leading-tight whitespace-pre-line"
                   style={{ color: '#00FFBC' }}

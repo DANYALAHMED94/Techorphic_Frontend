@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 
-export default function LETSDISCUSS() {
+export default function LETSDISCUSS({ dark = false }: { dark?: boolean }) {
   // Full "LET'S DISCUSS" path, designed for the 264x49 viewBox.
   // Rendered statically — no getBBox/transform re-centering, which was
   // timing-dependent and caused the right side ("DISCUSS") to be clipped
@@ -18,8 +18,8 @@ export default function LETSDISCUSS() {
       xmlns="http://www.w3.org/2000/svg"
       style={{ display: 'block' }}
     >
-      <rect width="264" height="49" rx="10" fill="#1A1A1A" />
-      <path d={FULL_D} fill="#F8F8F8" />
+      <rect width="264" height="49" rx="10" fill={dark ? '#00FFBC' : '#1A1A1A'} />
+      <path d={FULL_D} fill={dark ? '#1A1A1A' : '#F8F8F8'} />
     </svg>
   );
 }

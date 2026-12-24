@@ -5,7 +5,10 @@ import Image from 'next/image';
 import ServicesLink from '@/components/custom/ServicesLink';
 import LETSDISCUSS from '@/icons/LetsDiscuss';
 
-const Navbar = () => {
+// `dark` is for pages whose top section has a dark background.
+const Navbar = ({ dark = false }: { dark?: boolean }) => {
+  const linkColor = dark ? 'text-white hover:text-[#00FFBC]' : 'text-[#323232] hover:text-gray-900';
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
@@ -26,7 +29,7 @@ const Navbar = () => {
             className="text-2xl font-bold text-gray-800 hover:text-gray-600 transition-colors"
           >
             <Image
-              src="/logo.svg"
+              src={dark ? '/logo-light.svg' : '/logo.svg'}
               alt="Techorphic Logo"
               width={200}
               height={45}
@@ -37,24 +40,21 @@ const Navbar = () => {
 
         {/* Desktop Navigation Links */}
         <div className="hidden lg:flex ml-auto items-center space-x-4 xl:space-x-6 text-[14px] xl:text-[15px] mr-20">
-          <Link
-            href="/"
-            className="text-[#323232] hover:text-gray-900 font-[700] transition-colors whitespace-nowrap"
-          >
+          <Link href="/" className={`${linkColor} font-[700] transition-colors whitespace-nowrap`}>
             Home
           </Link>
-          <ServicesLink className="text-[#323232] hover:text-gray-900 font-[700] transition-colors whitespace-nowrap">
+          <ServicesLink className={`${linkColor} font-[700] transition-colors whitespace-nowrap`}>
             Services
           </ServicesLink>
           <Link
             href="/blogs"
-            className="text-[#323232] hover:text-gray-900 font-[700] transition-colors whitespace-nowrap"
+            className={`${linkColor} font-[700] transition-colors whitespace-nowrap`}
           >
             Blogs
           </Link>
           <Link
             href="/contact"
-            className="text-[#323232] hover:text-gray-900 font-[700] transition-colors whitespace-nowrap"
+            className={`${linkColor} font-[700] transition-colors whitespace-nowrap`}
           >
             Contact Us
           </Link>
@@ -69,7 +69,7 @@ const Navbar = () => {
             aria-label="Let's discuss: book a call"
             className="inline-flex items-center justify-center h-[49px]"
           >
-            <LETSDISCUSS />
+            <LETSDISCUSS dark={dark} />
           </a>
         </div>
 
@@ -77,7 +77,7 @@ const Navbar = () => {
         <div className="lg:hidden">
           <button
             onClick={toggleMobileMenu}
-            className="text-[#323232] hover:text-gray-900 focus:outline-none focus:text-gray-900 p-2"
+            className={`${linkColor} focus:outline-none p-2`}
             aria-label="Toggle mobile menu"
             aria-expanded={isMobileMenuOpen}
           >
@@ -114,24 +114,24 @@ const Navbar = () => {
             : 'max-h-0 opacity-0 overflow-hidden invisible'
         }`}
       >
-        <div className="border-t border-gray-200 pt-4">
+        <div className={`border-t pt-4 ${dark ? 'border-white/20' : 'border-gray-200'}`}>
           <div className="flex flex-col space-y-3">
             <Link
               href="/"
-              className="text-[#323232] hover:text-gray-900 font-[700] py-2 px-2 transition-colors"
+              className={`${linkColor} font-[700] py-2 px-2 transition-colors`}
               onClick={closeMobileMenu}
             >
               Home
             </Link>
             <ServicesLink
-              className="text-[#323232] hover:text-gray-900 font-[700] py-2 px-2 transition-colors"
+              className={`${linkColor} font-[700] py-2 px-2 transition-colors`}
               onClick={closeMobileMenu}
             >
               Services
             </ServicesLink>
             <Link
               href="/blogs"
-              className="text-[#323232] hover:text-gray-900 font-[700] py-2 px-2 transition-colors"
+              className={`${linkColor} font-[700] py-2 px-2 transition-colors`}
               onClick={closeMobileMenu}
             >
               Blogs
@@ -139,7 +139,7 @@ const Navbar = () => {
 
             <Link
               href="/contact"
-              className="text-[#323232] hover:text-gray-900 font-[700] py-2 px-2 transition-colors"
+              className={`${linkColor} font-[700] py-2 px-2 transition-colors`}
               onClick={closeMobileMenu}
             >
               Contact Us
@@ -150,7 +150,7 @@ const Navbar = () => {
               aria-label="Let's discuss"
               className="inline-flex items-center justify-center h-[49px] mt-2 mx-auto flex-shrink-0"
             >
-              <LETSDISCUSS />
+              <LETSDISCUSS dark={dark} />
             </Link>
           </div>
         </div>
