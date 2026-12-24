@@ -1,4 +1,3 @@
-import Navbar from '@/features/landing/nav/Navbar';
 import ServiceCards from '@/features/landing/servicesOverview/ServiceCards';
 import HeroSection from '@/features/services/HeroSection';
 import Industries from '@/features/services/Industries';
@@ -31,10 +30,6 @@ export default async function page() {
       className="min-h-[100vh] w-full bg-cover bg-center relative"
       style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
     >
-      {/* Original Navbar for hero section */}
-      <div className="relative z-10">
-        <Navbar />
-      </div>
       <HeroSection servicesPage={servicesPageData ?? {}} />
       <ServiceCards
         title="What We Build"

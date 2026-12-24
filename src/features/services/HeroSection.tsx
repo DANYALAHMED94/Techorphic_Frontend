@@ -1,4 +1,6 @@
 import React from 'react';
+import Image from 'next/image';
+import Navbar from '@/features/landing/nav/Navbar';
 
 interface HeroSectionProps {
   servicesPage?: any; // ✅ added servicesPage prop
@@ -13,43 +15,42 @@ const extractText = (blocks: any[]): string => {
 };
 
 const HeroSection: React.FC<HeroSectionProps> = ({ servicesPage }) => {
+  const paragraph = 'text-lg leading-relaxed md:text-2xl md:leading-relaxed';
+
   return (
-    <section className="w-full px-6 pt-16 pb-20 md:pb-28">
-      <div className="max-w-7xl mx-auto">
-        {/* Main Content Grid */}
-        <div className="flex flex-col w-full justify-between">
-          {/* Left Column - Main Heading */}
-          <div className="w-full md:w-[50%]">
-            <h1
-              className="font-bold leading-[48px] md:leading-[60px] mt-10 md:text-[50px] text-[40px] tracking-[-0.017em] text-[#020209]"
-              style={{
-                fontFamily: 'Orbitron Display, system-ui, -apple-system, sans-serif',
-                verticalAlign: 'middle',
-              }}
-            >
+    <div className="bg-[radial-gradient(circle_at_80%_45%,#0f7a5c,#0b4a39_30%,#04140f_65%,#000)] text-white">
+      <Navbar dark />
+      <section className="px-6 pt-8 pb-16 md:pt-12 md:pb-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+          <div>
+            <h1 className="font-display text-[40px] leading-[1.2] md:text-[50px]">
               {servicesPage?.page_title || 'Web Development'}{' '}
               <span className="text-[#00FFBC]">{servicesPage?.city_name}</span>
             </h1>
+            <p className={`mt-8 ${paragraph}`}>{extractText(servicesPage?.intro_paragraph)}</p>
+            <p className={`mt-8 ${paragraph}`}>
+              Need something{' '}
+              <span className="font-bold">
+                {servicesPage?.highlighted_text || 'simple/built to scale?'}
+              </span>
+            </p>
+            <p className={paragraph}>
+              {extractText(servicesPage?.second_paragraph) ||
+                `Whatever stage you're at, Techorphic blends creativity and code to build exactly what your business needs.`}
+            </p>
           </div>
-
-          <p className="font-[300] md:text-[33px] text-[22px] leading-[130%] tracking-[-1.7%] mt-8 md:mt-12 max-w-5xl">
-            {extractText(servicesPage?.intro_paragraph)}
-          </p>
-
-          <p className="font-[300] md:text-[33px] text-[22px] leading-[130%] tracking-[-1.7%] mt-8 md:mt-12 max-w-5xl">
-            Need something{' '}
-            <span className="font-bold">
-              {servicesPage?.highlighted_text || 'simple/built to scale?'}
-            </span>
-          </p>
-
-          <p className="font-[300] md:text-[33px] text-[22px] leading-[130%] tracking-[-1.7%] max-w-5xl">
-            {extractText(servicesPage?.second_paragraph) ||
-              `Whatever stage you're at, Techorphic blends creativity and code to build exactly what your business needs.`}
-          </p>
+          <Image
+            src="/sectors/our-apps.webp"
+            alt="Three apps we built: Pathzi, Hoyaal and Shifakom"
+            width={1280}
+            height={1200}
+            priority
+            sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw"
+            className="mx-auto w-full max-w-[620px]"
+          />
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };
 
