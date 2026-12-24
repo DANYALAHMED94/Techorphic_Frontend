@@ -16,10 +16,7 @@ export default function Projects({ caseStudies }: { caseStudies: StrapiCaseStudy
   const closeProject = useCallback(() => setOpenProject(null), []);
 
   return (
-    <section
-      className="bg-cover bg-center px-6 py-16 md:py-24"
-      style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
-    >
+    <section className="bg-black px-6 py-16 text-white md:py-24">
       <div className="mx-auto max-w-7xl">
         <h2 className="mb-10 text-center font-display text-3xl leading-tight md:mb-14 md:text-4xl lg:text-5xl">
           SOME OF OUR WORK
@@ -50,9 +47,9 @@ export default function Projects({ caseStudies }: { caseStudies: StrapiCaseStudy
                 <span className="mt-4 flex items-center justify-between gap-4">
                   <span>
                     <span className="block text-xl font-bold">{project.title}</span>
-                    <span className="block text-gray-700">{project.category}</span>
+                    <span className="block text-white/70">{project.category}</span>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-black px-4 py-2 text-sm font-semibold text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#00FFBC] px-4 py-2 text-sm font-semibold text-black">
                     View project
                     <ArrowUpRight aria-hidden className="h-4 w-4" />
                   </span>

@@ -1,5 +1,5 @@
 import Navbar from '@/features/landing/nav/Navbar';
-import AgencyLosAngeles from '@/features/services/AgencyLosAngeles';
+import ServiceCards from '@/features/landing/servicesOverview/ServiceCards';
 import HeroSection from '@/features/services/HeroSection';
 import SolutionsCarousel from '@/features/services/SolutionsCarousel';
 import Technologies from '@/features/services/Technologies';
@@ -36,7 +36,19 @@ export default async function page() {
         <Navbar />
       </div>
       <HeroSection servicesPage={servicesPageData ?? {}} />
-      <AgencyLosAngeles data={servicesPageData?.PremierAgencySection || []} />
+      <ServiceCards
+        title="What We Build"
+        subtitle="Pick one service or bring the whole project"
+        categories={homepageData?.CoreSolution?.[0]?.ServicesCategory ?? []}
+      />
+      <div className="px-6 pb-16 text-center md:py-16">
+        <Link
+          href="/contact"
+          className="inline-block rounded-[16px] bg-black px-12 py-3 text-xl text-white transition hover:bg-gray-800"
+        >
+          Get a Free Estimation
+        </Link>
+      </div>
       <Projects caseStudies={caseStudiesData.case_studie_Image ?? []} />
       <Technologies data={servicesPageData?.TechnologiesSection || []} />
       <WhyTechorphic data={servicesPageData?.Why_us || null} />
