@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useInView, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Clapperboard, GraduationCap, HeartPulse, Hotel, Users } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Clapperboard,
+  GraduationCap,
+  HeartPulse,
+  Hotel,
+  House,
+  Users,
+} from 'lucide-react';
 import { INDUSTRIES } from '@/content/services';
 
 const ICONS = {
@@ -12,6 +20,7 @@ const ICONS = {
   travel: Hotel,
   entertainment: Clapperboard,
   community: Users,
+  property: House,
 };
 
 const SECONDS_PER_INDUSTRY = 6;
@@ -70,7 +79,7 @@ export default function Industries() {
                     setActive(index);
                     setPicked(true);
                   }}
-                  className={`flex cursor-pointer items-center gap-2 rounded-2xl border p-3 text-left text-sm md:gap-3 sm:text-base font-bold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FFBC] last:col-span-2 md:p-4 md:last:col-span-1 lg:flex-1 lg:gap-5 lg:px-6 lg:text-2xl ${
+                  className={`flex cursor-pointer items-center gap-2 rounded-2xl border p-3 text-left text-sm md:gap-3 sm:text-base font-bold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FFBC] md:p-4 lg:flex-1 lg:gap-5 lg:px-6 lg:text-2xl ${
                     selected
                       ? 'border-[#00FFBC] bg-[#00FFBC] text-black'
                       : 'border-white/20 bg-white/5 hover:border-[#00FFBC]'

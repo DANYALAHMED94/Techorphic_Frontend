@@ -124,6 +124,20 @@ export const INDUSTRIES = [
       },
     ],
   },
+  {
+    key: 'property',
+    title: 'Property & Real Estate',
+    src: '/sectors/otolet.webp',
+    image: 'The OTO~Let website on a computer and on a phone',
+    projects: [
+      {
+        name: 'OTO~Let',
+        description:
+          'A tenant screening platform for landlords and organisations in South Africa. It helps them check tenants and prevent rental fraud.',
+        links: [{ label: 'Website', href: 'https://otolet.africa/' }],
+      },
+    ],
+  },
 ] as const;
 
 // Strapi has a second testing step that repeats the first one. Both are shown as one.
