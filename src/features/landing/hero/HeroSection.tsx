@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import ServicesLink from '@/components/custom/ServicesLink';
 
 interface Technology {
   id: number;
@@ -173,22 +172,18 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           {/* CTA Buttons */}
           {ctaButtons.length > 0 && (
             <div className="flex flex-col sm:flex-row gap-4 pt-8">
-              {ctaButtons.map((button) => {
-                const linkProps = {
-                  'aria-label': `Navigate to ${button.label}`,
-                  className: `flex items-center justify-center h-11 px-6 rounded-md font-bold text-center ${
+              {ctaButtons.map((button) => (
+                <Link
+                  key={button.id}
+                  href={button.url}
+                  aria-label={`Navigate to ${button.label}`}
+                  className={`flex items-center justify-center h-11 px-6 rounded-md font-bold text-center ${
                     button.is_highlighted ? 'bg-black text-white' : 'bg-[#00FFBC] text-black'
-                  }`,
-                  children: button.label,
-                };
-                // Strapi points "Our Services" at the Services page. It should lead to the
-                // services section further down this page.
-                return button.url === '/services' ? (
-                  <ServicesLink key={button.id} {...linkProps} />
-                ) : (
-                  <Link key={button.id} href={button.url} {...linkProps} />
-                );
-              })}
+                  }`}
+                >
+                  {button.label}
+                </Link>
+              ))}
             </div>
           )}
         </div>

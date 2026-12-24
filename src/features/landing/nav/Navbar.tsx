@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import ServicesLink from '@/components/custom/ServicesLink';
 import LETSDISCUSS from '@/icons/LetsDiscuss';
 
 // `dark` is for pages whose top section has a dark background.
@@ -43,9 +42,12 @@ const Navbar = ({ dark = false }: { dark?: boolean }) => {
           <Link href="/" className={`${linkColor} font-[700] transition-colors whitespace-nowrap`}>
             Home
           </Link>
-          <ServicesLink className={`${linkColor} font-[700] transition-colors whitespace-nowrap`}>
+          <Link
+            href="/services"
+            className={`${linkColor} font-[700] transition-colors whitespace-nowrap`}
+          >
             Services
-          </ServicesLink>
+          </Link>
           <Link
             href="/blogs"
             className={`${linkColor} font-[700] transition-colors whitespace-nowrap`}
@@ -106,11 +108,9 @@ const Navbar = ({ dark = false }: { dark?: boolean }) => {
 
       {/* Mobile Menu */}
       <div
-        // Only opening is animated. Closing slowly would move the page after a link to a section
-        // has already scrolled to it.
-        className={`lg:hidden relative z-50 ${
+        className={`lg:hidden relative z-50 transition-all duration-300 ease-in-out ${
           isMobileMenuOpen
-            ? 'transition-all duration-300 ease-in-out max-h-[1000px] opacity-100 mt-4 pb-6'
+            ? 'max-h-[1000px] opacity-100 mt-4 pb-6'
             : 'max-h-0 opacity-0 overflow-hidden invisible'
         }`}
       >
@@ -123,12 +123,13 @@ const Navbar = ({ dark = false }: { dark?: boolean }) => {
             >
               Home
             </Link>
-            <ServicesLink
+            <Link
+              href="/services"
               className={`${linkColor} font-[700] py-2 px-2 transition-colors`}
               onClick={closeMobileMenu}
             >
               Services
-            </ServicesLink>
+            </Link>
             <Link
               href="/blogs"
               className={`${linkColor} font-[700] py-2 px-2 transition-colors`}
