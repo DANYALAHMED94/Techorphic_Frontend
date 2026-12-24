@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { clientIp, createRateLimiter } from '@/lib/rateLimit';
 import { CONTACT_EMAIL } from '@/lib/site';
 
-// Contact form handler: emails the enquiry to the team and saves it as a lead in Strapi.
+// Contact form and website chat handler: emails the enquiry to the team and saves it as a lead in
+// Strapi.
 //
 // Runs on the server, so the browser only ever talks to this site over HTTPS
 // (the Strapi droplet is plain HTTP, which browsers block from an HTTPS page).
@@ -15,21 +17,11 @@ import { CONTACT_EMAIL } from '@/lib/site';
 
 export const runtime = 'nodejs';
 
-const MAX = { short: 200, message: 5000, list: 20 };
+const MAX = { short: 200, message: 5000, list: 20, transcript: 40000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Light per-instance rate limit: 5 submissions per IP per 10 minutes.
-const WINDOW_MS = 10 * 60 * 1000;
-const LIMIT = 5;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > LIMIT;
-}
+const rateLimited = createRateLimiter(5, 10 * 60 * 1000);
 
 function str(value: unknown, max: number): string {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
@@ -62,9 +54,12 @@ interface Lead {
   message: string;
   services: string[];
   budget: string[];
+  // The conversation, when the enquiry comes from the website chat. It is emailed, not saved.
+  transcript: string;
 }
 
 function buildEmail(lead: Lead) {
+  const origin = lead.transcript ? 'website chat' : 'contact form';
   const rows: Array<[string, string]> = [
     ['Name', lead.name],
     ['Email', lead.email],
@@ -77,20 +72,21 @@ function buildEmail(lead: Lead) {
   const filled = rows.filter(([, value]) => value);
 
   const text = [
-    'New enquiry from the techorphic.com contact form',
+    `New enquiry from the techorphic.com ${origin}`,
     '',
     ...filled.map(([label, value]) => `${label}: ${value}`),
     '',
     'Message:',
     lead.message || '(no message)',
     '',
+    ...(lead.transcript ? ['Chat:', lead.transcript, ''] : []),
     'Reply to this email to answer the client directly.',
   ].join('\n');
 
   const html = `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;color:#111">
   <h2 style="margin:0 0 4px">New enquiry from ${escapeHtml(lead.name)}</h2>
-  <p style="margin:0 0 20px;color:#666">Sent from the techorphic.com contact form</p>
+  <p style="margin:0 0 20px;color:#666">Sent from the techorphic.com ${origin}</p>
   <table style="border-collapse:collapse;width:100%">
     ${filled
       .map(
@@ -104,7 +100,13 @@ function buildEmail(lead: Lead) {
   <h3 style="margin:24px 0 8px">Message</h3>
   <div style="white-space:pre-wrap;padding:12px;border:1px solid #eee;background:#fafafa">${escapeHtml(
     lead.message || '(no message)',
-  )}</div>
+  )}</div>${
+    lead.transcript
+      ? `
+  <h3 style="margin:24px 0 8px">Chat</h3>
+  <div style="white-space:pre-wrap;padding:12px;border:1px solid #eee">${escapeHtml(lead.transcript)}</div>`
+      : ''
+  }
   <p style="margin-top:24px;color:#666;font-size:13px">Reply to this email to answer ${escapeHtml(lead.name)} directly.</p>
 </div>`;
 
@@ -175,8 +177,7 @@ export async function POST(request: Request) {
   // Honeypot: a hidden field real visitors never fill. Pretend success to bots.
   if (str(body.website, MAX.short)) return NextResponse.json({ ok: true });
 
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-  if (rateLimited(ip)) {
+  if (rateLimited(clientIp(request))) {
     return NextResponse.json(
       { error: 'Too many submissions. Please try again later.' },
       { status: 429 },
@@ -192,6 +193,7 @@ export async function POST(request: Request) {
     message: str(body.message, MAX.message),
     services: list(body.selectedServices),
     budget: list(body.selectedBudget),
+    transcript: str(body.transcript, MAX.transcript),
   };
 
   if (!lead.name) return NextResponse.json({ error: 'Please enter your name.' }, { status: 400 });
