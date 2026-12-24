@@ -66,6 +66,22 @@ export const INDUSTRIES = [
     ],
   },
   {
+    key: 'finance',
+    title: 'Finance',
+    src: '/sectors/heydividend.webp',
+    image: 'Three screens of the HeyDividend app: the AI assistant, a portfolio and the calendar',
+    projects: [
+      {
+        name: 'HeyDividend',
+        description:
+          'An app that tracks income from dividend investments. It has a payment calendar, risk checks and an AI assistant that answers questions about the portfolio.',
+        links: [
+          { label: 'App Store', href: 'https://apps.apple.com/us/app/heydividend/id6761496728' },
+        ],
+      },
+    ],
+  },
+  {
     key: 'travel',
     title: 'Travel & Hotels',
     src: '/sectors/hoyaal.webp',
