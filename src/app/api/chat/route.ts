@@ -9,7 +9,7 @@ import { CONTACT_EMAIL } from '@/lib/site';
 //
 // Env (server-only, set in Vercel → Settings → Environment Variables):
 //   ANTHROPIC_API_KEY   key from the Claude Console. Without it the chat button is not shown
-//                       (see app/layout.tsx), so redeploy after adding or removing it.
+//                       (see app/(site)/layout.tsx), so redeploy after adding or removing it.
 //   STRAPI_URL          Strapi base URL for the FAQs (falls back to NEXT_PUBLIC_STRAPI_URL)
 //
 // The endpoint is public and every answer costs money. The limits below slow abuse down, but

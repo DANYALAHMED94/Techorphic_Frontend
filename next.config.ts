@@ -1,3 +1,6 @@
+import { withPayload } from '@payloadcms/next/withPayload';
+import type { NextConfig } from 'next';
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: '/free-audit', destination: '/contact', permanent: true }];
@@ -35,4 +38,16 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const payloadConfig = withPayload(nextConfig);
+
+export default {
+  ...payloadConfig,
+  // withPayload adds its headers to every page. Only the admin panel needs them, and on the public
+  // pages they would make caches keep a separate copy per color scheme.
+  headers: async () =>
+    ((await payloadConfig.headers?.()) ?? []).map((rule) => ({
+      ...rule,
+      source: '/admin/:path*',
+    })),
+  poweredByHeader: true,
+};

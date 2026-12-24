@@ -34,3 +34,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Admin panel
+
+The panel at `/admin` is built on [Payload](https://payloadcms.com/docs). Its settings, including the
+environment variables it needs, are described at the top of `src/payload.config.ts`. People and
+permissions are in `src/admin/Users.ts`.
+
+If someone loses the phone they use for sign-in codes, clear `totp_secret` on their row in the
+`payload.admin_users` table in Supabase. They set up a new phone at the next login.

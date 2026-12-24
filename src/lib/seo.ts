@@ -11,7 +11,7 @@ interface PageSeo {
 }
 
 // Title, description, canonical address and share tags for one page.
-// Relative paths are resolved against `metadataBase` in app/layout.tsx.
+// Relative paths are resolved against `metadataBase` in app/(site)/layout.tsx.
 export function pageMetadata({
   title,
   description,
