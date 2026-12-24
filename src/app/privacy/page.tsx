@@ -28,7 +28,7 @@ const SECTIONS: { heading: string; paragraphs: string[] }[] = [
     heading: 'Where it goes',
     paragraphs: [
       'Your enquiry is emailed to our team and saved in the content system that runs this website. The companies that provide our website hosting, email and content system process it on our behalf.',
-      'Chat messages are answered by an AI model from Anthropic, which processes them on our behalf and may keep them for a limited time. The conversation is emailed to our team with your contact details, and they may read it to follow up and to improve the answers. Please do not share passwords, payment details or other sensitive information in the chat.',
+      'Chat messages are answered by an AI model from Anthropic, which processes them on our behalf and may keep them for a limited time. The conversation is emailed to our team with your contact details, or saved with our enquiries if the email fails. Our team may read it to follow up and to improve the answers. Please do not share passwords, payment details or other sensitive information in the chat.',
       'If you book a call, you do that on Calendly, which has its own privacy policy. Some images on this site load from Cloudinary and Apple, whose servers see your IP address when they do.',
     ],
   },
