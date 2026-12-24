@@ -22,7 +22,12 @@ export default function StartForm({ onStart }: { onStart: (contact: ChatContact)
     const form = e.currentTarget;
     const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? '').trim();
-    const contact = { name: value('name'), email: value('email'), phone: value('phone') };
+    const contact = {
+      id: crypto.randomUUID(),
+      name: value('name'),
+      email: value('email'),
+      phone: value('phone'),
+    };
 
     const problem = !contact.name
       ? { field: 'name' as const, text: 'Please enter your name.' }

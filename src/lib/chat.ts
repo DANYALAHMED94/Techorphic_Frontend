@@ -7,9 +7,17 @@ export interface ChatMessage {
 
 // Asked for before the first message.
 export interface ChatContact {
+  // Groups the emails about one chat in the team's inbox.
+  id: string;
   name: string;
   email: string;
   phone: string;
+}
+
+export function transcript(messages: ChatMessage[]): string {
+  return messages
+    .map(({ role, content }) => `${role === 'user' ? 'Visitor' : 'Assistant'}: ${content}`)
+    .join('\n\n');
 }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

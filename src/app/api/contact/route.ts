@@ -18,10 +18,13 @@ import { CONTACT_EMAIL } from '@/lib/site';
 
 export const runtime = 'nodejs';
 
+const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const MAX = { short: 200, message: 5000, list: 20, transcript: 40000 };
 
 // Light per-instance rate limit: 5 submissions per IP per 10 minutes.
 const rateLimited = createRateLimiter(5, 10 * 60 * 1000);
+// One chat can send its conversation several times.
+const logRateLimited = createRateLimiter(30, 10 * 60 * 1000);
 
 function str(value: unknown, max: number): string {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
@@ -45,15 +48,12 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
-// Where the enquiry comes from. The chat sends 'chat-start' when a visitor gives their contact
-// details, before the first message, and 'chat' if they send the conversation to the team.
-type Source = 'form' | 'chat-start' | 'chat';
-
-const ORIGIN: Record<Source, string> = {
-  form: 'contact form',
-  'chat-start': 'website chat',
-  chat: 'website chat',
-};
+// Where the enquiry comes from. The chat sends:
+//   'chat-start'  when a visitor gives their contact details, before the first message
+//   'chat-log'    the conversation so far, when the visitor leaves or stops writing
+//   'chat'        the conversation, when the visitor asks the team to contact them
+const SOURCES = ['form', 'chat-start', 'chat-log', 'chat'] as const;
+type Source = (typeof SOURCES)[number];
 
 interface Lead {
   source: Source;
@@ -69,16 +69,18 @@ interface Lead {
   budget: string[];
   // The conversation. It is emailed, not saved.
   transcript: string;
+  chatId: string;
 }
 
 function subjectFor(lead: Lead): string {
-  if (lead.source === 'chat-start') return `New website chat started by ${lead.name}`;
-  if (lead.source === 'chat') return `Website chat from ${lead.name}`;
+  if (lead.source === 'chat') return `${lead.name} asked for a reply in the website chat`;
+  // The same subject for both, so mail apps show them as one conversation.
+  if (lead.source !== 'form') return `Website chat with ${lead.name}`;
   return `New enquiry from ${lead.name}${lead.company ? ` (${lead.company})` : ''}`;
 }
 
 function buildEmail(lead: Lead) {
-  const origin = ORIGIN[lead.source];
+  const origin = lead.source === 'form' ? 'contact form' : 'website chat';
   const title = subjectFor(lead);
   const rows: Array<[string, string]> = [
     ['Name', lead.name],
@@ -98,9 +100,7 @@ function buildEmail(lead: Lead) {
     '',
     ...filled.map(([label, value]) => `${label}: ${value}`),
     '',
-    'Message:',
-    lead.message || '(no message)',
-    '',
+    ...(lead.source === 'chat-log' ? [] : ['Message:', lead.message || '(no message)', '']),
     ...(lead.transcript ? ['Chat:', lead.transcript, ''] : []),
     'Reply to this email to answer the client directly.',
   ].join('\n');
@@ -119,10 +119,14 @@ function buildEmail(lead: Lead) {
       )
       .join('')}
   </table>
-  <h3 style="margin:24px 0 8px">Message</h3>
+  ${
+    lead.source === 'chat-log'
+      ? ''
+      : `<h3 style="margin:24px 0 8px">Message</h3>
   <div style="white-space:pre-wrap;padding:12px;border:1px solid #eee;background:#fafafa">${escapeHtml(
     lead.message || '(no message)',
-  )}</div>${
+  )}</div>`
+  }${
     lead.transcript
       ? `
   <h3 style="margin:24px 0 8px">Chat</h3>
@@ -148,7 +152,12 @@ async function sendEmail(lead: Lead): Promise<void> {
     auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
   const { text, html } = buildEmail(lead);
+  const thread = lead.chatId && `<chat-${lead.chatId}@techorphic.com>`;
   await transporter.sendMail({
+    ...(thread &&
+      (lead.source === 'chat-start'
+        ? { messageId: thread }
+        : { inReplyTo: thread, references: thread })),
     from: { name: 'Techorphic Website', address: SMTP_USER },
     to: CONTACT_TO.split(',')
       .map((a) => a.trim())
@@ -163,7 +172,7 @@ async function sendEmail(lead: Lead): Promise<void> {
 // Resolves true when saved, false when saving is switched off.
 async function saveLead(lead: Lead): Promise<boolean> {
   // The visitor was already saved when the chat started.
-  if (lead.source === 'chat') return false;
+  if (lead.source === 'chat' || lead.source === 'chat-log') return false;
   if (process.env.CONTACT_SAVE_LEADS === 'false') return false;
   const base = process.env.STRAPI_URL || process.env.NEXT_PUBLIC_STRAPI_URL;
   if (!base) throw new Error('STRAPI_URL is not configured');
@@ -205,15 +214,15 @@ export async function POST(request: Request) {
   // Honeypot: a hidden field real visitors never fill. Pretend success to bots.
   if (str(body.website, MAX.short)) return NextResponse.json({ ok: true });
 
-  if (rateLimited(clientIp(request))) {
+  const source = SOURCES.find((s) => s === body.source) ?? 'form';
+  const limited = source === 'chat-log' ? logRateLimited : rateLimited;
+  if (limited(clientIp(request))) {
     return NextResponse.json(
       { error: 'Too many submissions. Please try again later.' },
       { status: 429 },
     );
   }
 
-  const source: Source =
-    body.source === 'chat-start' || body.source === 'chat' ? body.source : 'form';
   const lead: Lead = {
     source,
     name: str(body.name, MAX.short),
@@ -226,6 +235,7 @@ export async function POST(request: Request) {
     services: list(body.selectedServices),
     budget: list(body.selectedBudget),
     transcript: str(body.transcript, MAX.transcript),
+    chatId: UUID_RE.test(str(body.id, 36)) ? str(body.id, 36) : '',
   };
 
   if (!lead.name) return NextResponse.json({ error: 'Please enter your name.' }, { status: 400 });

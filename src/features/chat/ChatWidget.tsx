@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Check, MessageCircle, X } from 'lucide-react';
-import { CHAT_LIMITS, SHOW_FORM, type ChatContact, type ChatMessage } from '@/lib/chat';
+import { CHAT_LIMITS, SHOW_FORM, transcript, type ChatContact, type ChatMessage } from '@/lib/chat';
 import { CONTACT_EMAIL } from '@/lib/site';
 import ChatText from './ChatText';
 import SendChat from './SendChat';
@@ -16,6 +16,7 @@ const STARTERS = [
   'How do I get an estimate?',
 ];
 const CONTACT_KEY = 'chat-contact';
+const IDLE_MS = 3 * 60 * 1000;
 const PHONE = '(max-width: 639px)';
 const BUBBLE = 'max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5';
 
@@ -43,6 +44,8 @@ export default function ChatWidget() {
   const panelRef = useRef<HTMLDivElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  // How many messages the team has already been sent.
+  const loggedRef = useRef(0);
   const launcherRef = useRef<HTMLButtonElement>(null);
 
   const busy = answer !== null;
@@ -107,6 +110,42 @@ export default function ChatWidget() {
     if (open && log) log.scrollTop = log.scrollHeight;
   }, [open, messages, answer, form, error]);
 
+  // Emails the conversation to the team when the visitor leaves the page or stops writing. It is
+  // sent again only if something was added, and always in full.
+  useEffect(() => {
+    if (!contact || messages.length === 0) return;
+    const log = () => {
+      if (loggedRef.current >= messages.length) return;
+      const before = loggedRef.current;
+      loggedRef.current = messages.length;
+      fetch('/api/contact', {
+        method: 'POST',
+        // Lets the request finish after the page is closed.
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...contact, source: 'chat-log', transcript: transcript(messages) }),
+      })
+        .then((res) => {
+          if (!res.ok) loggedRef.current = before;
+        })
+        .catch(() => {
+          loggedRef.current = before;
+        });
+    };
+    // Phones do not always report a closed page, but they do report a hidden one.
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') log();
+    };
+    const idle = setTimeout(log, IDLE_MS);
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', log);
+    return () => {
+      clearTimeout(idle);
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', log);
+    };
+  }, [contact, messages]);
+
   const send = async (text: string) => {
     const content = text.trim();
     if (!content || busy || full) return;
@@ -137,7 +176,7 @@ export default function ChatWidget() {
       const said = visibleText(reply).slice(0, CHAT_LIMITS.answer);
       setMessages([
         ...next,
-        { role: 'assistant', content: said || 'You can send this chat to our team below.' },
+        { role: 'assistant', content: said || 'You can ask our team to contact you below.' },
       ]);
       const last = next.filter(({ role }) => role === 'user').length >= CHAT_LIMITS.turns;
       if (reply.includes(SHOW_FORM) || last) {
@@ -269,7 +308,10 @@ export default function ChatWidget() {
                 <SendChat
                   contact={contact}
                   messages={messages}
-                  onSent={() => setForm('sent')}
+                  onSent={() => {
+                    loggedRef.current = messages.length;
+                    setForm('sent');
+                  }}
                   onCancel={() => setForm('hidden')}
                 />
               )}
@@ -281,7 +323,7 @@ export default function ChatWidget() {
                   <span className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#00FFBC]">
                     <Check className="h-3 w-3" strokeWidth={3} />
                   </span>
-                  Thank you. Our team has this chat and will get back to you by email or phone.
+                  Thank you. Our team will get back to you by email or phone.
                 </p>
               )}
             </div>
@@ -293,7 +335,7 @@ export default function ChatWidget() {
                   onClick={() => setForm('open')}
                   className="mb-2 cursor-pointer text-sm font-semibold text-[#007a5a] underline underline-offset-4 hover:text-black"
                 >
-                  Prefer a person? Send this chat to our team
+                  Prefer a person? Ask our team to contact you
                 </button>
               )}
               {!contact ? null : full ? (
