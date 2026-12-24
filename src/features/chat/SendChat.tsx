@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { submitAuditRequest } from '@/lib/api';
-import type { ChatContact, ChatMessage } from '@/lib/chat';
+import { transcript, type ChatContact, type ChatMessage } from '@/lib/chat';
 
 const FIELD =
   'w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base text-black placeholder:text-gray-500 focus:border-[#007a5a] focus:outline-none focus:ring-2 focus:ring-[#00E2A6]/50';
@@ -14,7 +14,7 @@ interface SendChatProps {
   onCancel: () => void;
 }
 
-// Sends the conversation to the same inbox as the contact form.
+// Tells the team that the visitor wants a reply. Goes to the same inbox as the contact form.
 export default function SendChat({ contact, messages, onSent, onCancel }: SendChatProps) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
@@ -31,13 +31,11 @@ export default function SendChat({ contact, messages, onSent, onCancel }: SendCh
         source: 'chat',
         message: String(data.get('message') ?? '').trim(),
         howHear: 'Website chat',
-        transcript: messages
-          .map(({ role, content }) => `${role === 'user' ? 'Visitor' : 'Assistant'}: ${content}`)
-          .join('\n\n'),
+        transcript: transcript(messages),
       });
       onSent();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The chat was not sent. Please try again.');
+      setError(err instanceof Error ? err.message : 'Your request was not sent. Please try again.');
       setSending(false);
     }
   };
@@ -45,10 +43,10 @@ export default function SendChat({ contact, messages, onSent, onCancel }: SendCh
   return (
     <form
       onSubmit={handleSubmit}
-      aria-label="Send this chat to our team"
+      aria-label="Ask our team to contact you"
       className="space-y-3 rounded-2xl border border-[#00E2A6] bg-white p-4"
     >
-      <p className="font-semibold text-black">Send this chat to our team</p>
+      <p className="font-semibold text-black">Ask our team to contact you</p>
       <textarea
         name="message"
         rows={2}
@@ -71,7 +69,7 @@ export default function SendChat({ contact, messages, onSent, onCancel }: SendCh
           disabled={sending}
           className="flex-1 cursor-pointer rounded-lg bg-black px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gray-800 disabled:cursor-default disabled:opacity-60"
         >
-          {sending ? 'Sending…' : 'Send chat'}
+          {sending ? 'Sending…' : 'Contact me'}
         </button>
         <button
           type="button"
