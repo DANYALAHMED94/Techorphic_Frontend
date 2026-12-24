@@ -5,6 +5,8 @@ import SolutionsCarousel from '@/features/services/SolutionsCarousel';
 import Technologies from '@/features/services/Technologies';
 import WebDevelopmentProcess from '@/features/services/WebDevelopmentProcess';
 import WhyTechorphic from '@/features/services/WhyUs';
+import Projects from '@/features/services/Projects';
+import Link from 'next/link';
 import React from 'react';
 import { fetchHomepage, fetchServicesPage } from '@/lib/api';
 import { pageMetadata } from '@/lib/seo';
@@ -33,15 +35,30 @@ export default async function page() {
       <div className="relative z-10">
         <Navbar />
       </div>
-      <HeroSection
-        caseStudies={caseStudiesData.case_studie_Image ?? []}
-        servicesPage={servicesPageData ?? {}}
-      />
+      <HeroSection servicesPage={servicesPageData ?? {}} />
       <AgencyLosAngeles data={servicesPageData?.PremierAgencySection || []} />
+      <Projects caseStudies={caseStudiesData.case_studie_Image ?? []} />
       <Technologies data={servicesPageData?.TechnologiesSection || []} />
       <WhyTechorphic data={servicesPageData?.Why_us || null} />
       <WebDevelopmentProcess data={webDevProcessData} />
       <SolutionsCarousel data={servicesPageData?.Solutions || null} />
+      <section
+        className="bg-white bg-cover bg-center px-6 py-16 text-center md:py-24"
+        style={{ backgroundImage: "url('/hero-bg-2.svg')" }}
+      >
+        <h2 className="font-display text-3xl leading-tight md:text-4xl lg:text-5xl">
+          TELL US WHAT YOU NEED
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed md:text-xl">
+          Not sure which service fits? Describe your project and we will help you work it out.
+        </p>
+        <Link
+          href="/contact"
+          className="mt-8 inline-block rounded-[16px] bg-black px-12 py-3 text-xl text-white transition hover:bg-gray-800"
+        >
+          Contact Us
+        </Link>
+      </section>
     </div>
   );
 }

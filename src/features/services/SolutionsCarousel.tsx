@@ -69,7 +69,6 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
 
   // ✅ Fetch dynamic data from Strapi
   const solutions = data?.solution_card || [];
-  const servicesTags = data?.services_names?.map((s: any) => s.services_names) || [];
 
   return (
     <section className="bg-gradient-to-l from-emerald-500/90 via-emerald-950/90 to-black relative overflow-hidden">
@@ -174,20 +173,6 @@ const SolutionsCarousel = ({ data }: SolutionsCarouselProps) => {
                       : 'bg-white hover:bg-white/90'
                   }`}
                 />
-              ))}
-            </div>
-          </div>
-
-          {/* Services Tags */}
-          <div className="mt-12">
-            <div className="flex flex-wrap gap-3 justify-center max-w-6xl mx-auto">
-              {servicesTags.map((service: string, index: number) => (
-                <span
-                  key={index}
-                  className="backdrop-blur-sm text-black bg-white px-4 py-3 rounded-md text-sm font-[400]"
-                >
-                  {service}
-                </span>
               ))}
             </div>
           </div>

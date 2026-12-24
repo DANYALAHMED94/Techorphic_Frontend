@@ -62,6 +62,26 @@ const SERVICES: [title: string, description: string, slugs: string[]][] = [
     'Wireframes, prototypes and finished screens, so you can see the product before it is built.',
     ['ui-design', 'ux-research-prototyping', 'mobile-app-design'],
   ],
+  [
+    'Quality Assurance',
+    'Testing by hand and with automatic checks, to find problems before your customers do.',
+    ['qa-testing', 'performance-testing', 'security-testing'],
+  ],
+  [
+    'DevOps & Infrastructure',
+    'Automated releases, repeatable cloud setups and monitoring that spots problems early.',
+    ['ci-cd-setup', 'docker-kubernetes', 'cloud-infrastructure-monitoring'],
+  ],
+  [
+    'Data Analytics',
+    'Your numbers brought together from different systems and turned into clear dashboards.',
+    ['business-intelligence', 'data-engineering'],
+  ],
+  [
+    'Blockchain & Web3',
+    'Smart contracts, and the websites and apps around them, such as wallet sign-in and crypto payments.',
+    ['smart-contract-development', 'web3-development'],
+  ],
 ];
 
 const REASONS: [title: string, description: string][] = [
@@ -91,13 +111,10 @@ const TESTING_ITEMS = [
   'User experience validation',
 ];
 
-const HIDDEN_TAGS = ['HIPAA Compliance Consulting'];
-
 export function withServicesCopy(cms: any) {
   const agency = cms?.PremierAgencySection?.[0];
   const solutions = cms?.Solutions;
   const process = cms?.web_development_process;
-  const tags: string[] = (solutions?.services_names ?? []).map((tag: any) => tag.services_names);
 
   return {
     ...cms,
@@ -162,9 +179,6 @@ export function withServicesCopy(cms: any) {
         description: INDUSTRIES[card.title?.trim()] ?? card.description,
         img: card.img,
       })),
-      services_names: [...new Set(tags)]
-        .filter((name) => !HIDDEN_TAGS.includes(name))
-        .map((services_names) => ({ services_names })),
     },
   };
 }
