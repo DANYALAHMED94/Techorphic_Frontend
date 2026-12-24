@@ -67,7 +67,7 @@ interface Lead {
   message: string;
   services: string[];
   budget: string[];
-  // The conversation. It is emailed, not saved.
+  // The conversation. It is emailed, and saved only if the email fails.
   transcript: string;
   chatId: string;
 }
@@ -142,7 +142,10 @@ function buildEmail(lead: Lead) {
 async function sendEmail(lead: Lead): Promise<void> {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO) {
-    throw new Error('Contact email is not configured (SMTP_* / CONTACT_TO missing)');
+    const missing = Object.entries({ SMTP_HOST, SMTP_USER, SMTP_PASS, CONTACT_TO })
+      .filter(([, value]) => !value)
+      .map(([name]) => name);
+    throw new Error(`Contact email is not configured. Missing: ${missing.join(', ')}`);
   }
   const port = Number(SMTP_PORT) || 465;
   const transporter = nodemailer.createTransport({
@@ -150,6 +153,10 @@ async function sendEmail(lead: Lead): Promise<void> {
     port,
     secure: port === 465,
     auth: { user: SMTP_USER, pass: SMTP_PASS },
+    // Fail soon enough to still save the enquiry while the visitor waits.
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
   });
   const { text, html } = buildEmail(lead);
   const thread = lead.chatId && `<chat-${lead.chatId}@techorphic.com>`;
@@ -171,8 +178,6 @@ async function sendEmail(lead: Lead): Promise<void> {
 
 // Resolves true when saved, false when saving is switched off.
 async function saveLead(lead: Lead): Promise<boolean> {
-  // The visitor was already saved when the chat started.
-  if (lead.source === 'chat' || lead.source === 'chat-log') return false;
   if (process.env.CONTACT_SAVE_LEADS === 'false') return false;
   const base = process.env.STRAPI_URL || process.env.NEXT_PUBLIC_STRAPI_URL;
   if (!base) throw new Error('STRAPI_URL is not configured');
@@ -192,6 +197,7 @@ async function saveLead(lead: Lead): Promise<boolean> {
           lead.message,
           lead.timeline && `Wants to start: ${lead.timeline}`,
           lead.phone && `Phone: ${lead.phone}`,
+          lead.transcript && `Chat:\n${lead.transcript}`,
         ]
           .filter(Boolean)
           .join('\n\n'),
@@ -246,15 +252,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
   }
 
-  // The email is what the team acts on; the Strapi lead is a backup record.
-  const [emailResult, saveResult] = await Promise.allSettled([sendEmail(lead), saveLead(lead)]);
-  if (emailResult.status === 'rejected')
-    console.error('[contact] email failed:', emailResult.reason);
-  if (saveResult.status === 'rejected')
-    console.error('[contact] Strapi save failed:', saveResult.reason);
+  // The email is what the team acts on; the Strapi lead is a backup record. A visitor is already
+  // saved when the chat starts, so a conversation is saved only if its email fails.
+  const conversation = source === 'chat' || source === 'chat-log';
+  const email = sendEmail(lead).then(
+    () => true,
+    (err) => {
+      console.error('[contact] email failed:', err);
+      return false;
+    },
+  );
+  const save = () =>
+    saveLead(lead).catch((err) => {
+      console.error('[contact] Strapi save failed:', err);
+      return false;
+    });
+  const [emailed, saved] = conversation
+    ? [await email, !(await email) && (await save())]
+    : await Promise.all([email, save()]);
 
-  const saved = saveResult.status === 'fulfilled' && saveResult.value;
-  if (emailResult.status === 'rejected' && !saved) {
+  if (!emailed && !saved) {
     return NextResponse.json(
       { error: `We could not send your message. Please email us at ${CONTACT_EMAIL}.` },
       { status: 502 },
