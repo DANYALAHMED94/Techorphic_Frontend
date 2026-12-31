@@ -4,6 +4,9 @@
 
 export type Item = { title: string; text: string };
 
+// `source` links the page an outside fact comes from.
+export type GuideItem = Item & { source?: { label: string; href: string } };
+
 // A project from constants/projects.ts. `summary` and `highlights` replace the project's own
 // text where a page is about one part of it.
 export interface ProjectRef {
@@ -36,7 +39,7 @@ export interface ServicePage {
     otherHeading: string;
     other: string[];
   };
-  guide?: { heading: string; intro: string; items: Item[] };
+  guide?: { heading: string; intro: string; items: GuideItem[] };
   steps: Item[];
   questions: { heading: string; items: Item[] };
   // Slugs of other service pages.

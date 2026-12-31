@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Check, Minus } from 'lucide-react';
 import Breadcrumbs from '@/components/custom/Breadcrumbs';
+import SourceLink from '@/features/blog/SourceLink';
 import Navbar from '@/features/landing/nav/Navbar';
 import { PROJECT_DETAILS } from '@/constants/projects';
 import { BLOG_POSTS } from '@/content/blog-posts';
@@ -201,10 +202,17 @@ export default function ServiceLanding({ page }: { page: ServicePage }) {
               {page.guide.intro}
             </p>
             <dl className="mt-10 divide-y divide-black/15 border-y border-black/15">
-              {page.guide.items.map(({ title, text }) => (
+              {page.guide.items.map(({ title, text, source }) => (
                 <div key={title} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr] md:gap-10">
                   <dt className="text-xl font-bold">{title}</dt>
-                  <dd className="text-lg leading-relaxed text-[#404040]">{text}</dd>
+                  <dd className="text-lg leading-relaxed text-[#404040]">
+                    {text}
+                    {source && (
+                      <span className="mt-3 block text-base underline underline-offset-4">
+                        <SourceLink href={source.href}>{source.label}</SourceLink>
+                      </span>
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

@@ -133,6 +133,7 @@ export const fullStack: ServicePage = {
     'ecommerce-development',
     'cross-platform-app-development',
     'aws-integration',
+    'software-development-virginia',
   ],
   closing: {
     heading: 'Have a product to build?',
