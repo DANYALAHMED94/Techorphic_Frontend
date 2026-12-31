@@ -8,7 +8,6 @@ import ServicesOverview from '@/features/landing/servicesOverview/servicesOvervi
 import WhoWeAre from '@/features/landing/whoweare/WhoWeAre';
 import FocusedAreasCards from '@/features/landing/whoweare/FocusedAreasCards';
 import PageWrapper from './PageWrapper';
-import Script from 'next/script';
 import { SITE_URL, SOCIAL_LINKS } from '@/lib/site';
 
 export const revalidate = 60;
@@ -77,11 +76,10 @@ export default async function Home() {
 
   return (
     <PageWrapper>
-      {/* ✅ JSON-LD Schema (safe with next/script) */}
-      <Script
-        id="ld-json-schema"
+      {/* Company details for search engines and AI assistants. A plain script tag, so they are in
+          the page itself: many crawlers do not run the code that next/script needs. */}
+      <script
         type="application/ld+json"
-        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
@@ -90,7 +88,7 @@ export default async function Home() {
             url: SITE_URL,
             logo: `${SITE_URL}/logo.svg`,
             sameAs: SOCIAL_LINKS.map((link) => link.href),
-          }),
+          }).replace(/</g, '\\u003c'),
         }}
       />
 

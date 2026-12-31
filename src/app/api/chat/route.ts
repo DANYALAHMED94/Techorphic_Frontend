@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { NextResponse } from 'next/server';
-import { systemPrompt, type Faq } from '@/content/chat/knowledge';
+import { systemPrompt } from '@/content/chat/knowledge';
 import { CHAT_LIMITS, type ChatMessage } from '@/lib/chat';
 import { clientIp, createRateLimiter } from '@/lib/rateLimit';
 import { CONTACT_EMAIL } from '@/lib/site';
@@ -10,7 +10,6 @@ import { CONTACT_EMAIL } from '@/lib/site';
 // Env (server-only, set in Vercel → Settings → Environment Variables):
 //   ANTHROPIC_API_KEY   key from the Claude Console. Without it the chat button is not shown
 //                       (see app/layout.tsx), so redeploy after adding or removing it.
-//   STRAPI_URL          Strapi base URL for the FAQs (falls back to NEXT_PUBLIC_STRAPI_URL)
 //
 // The endpoint is public and every answer costs money. The limits below slow abuse down, but
 // they are counted per server instance. The hard cap is the spend limit in the Claude Console.
@@ -56,30 +55,6 @@ function parseMessages(value: unknown): ChatMessage[] | null {
   return messages;
 }
 
-// Kept for an hour. The chat still works without the FAQs.
-async function fetchFaqs(): Promise<Faq[]> {
-  const base = process.env.STRAPI_URL || process.env.NEXT_PUBLIC_STRAPI_URL;
-  if (!base) return [];
-  try {
-    const res = await fetch(
-      `${base.replace(/\/$/, '')}/api/homepage?populate[FAQSection][populate][0]=faqitem`,
-      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(3000) },
-    );
-    if (!res.ok) throw new Error(`Strapi responded ${res.status}`);
-    const items = (await res.json())?.data?.FAQSection?.[0]?.faqitem;
-    if (!Array.isArray(items)) return [];
-    return items
-      .map((item) => ({
-        question: String(item?.question ?? '').trim(),
-        answer: String(item?.answer ?? item?.Answer ?? '').trim(),
-      }))
-      .filter(({ question, answer }) => question && answer);
-  } catch (error) {
-    console.error('[chat] FAQs not loaded:', error);
-    return [];
-  }
-}
-
 export async function POST(request: Request) {
   if (!process.env.ANTHROPIC_API_KEY) return fail(UNAVAILABLE, 503);
   if (!sameOrigin(request)) return fail('Invalid request', 403);
@@ -117,7 +92,7 @@ export async function POST(request: Request) {
         system: [
           {
             type: 'text',
-            text: systemPrompt(await fetchFaqs()),
+            text: systemPrompt(),
             cache_control: { type: 'ephemeral' },
           },
         ],

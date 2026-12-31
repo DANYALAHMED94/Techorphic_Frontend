@@ -70,9 +70,6 @@ export const fetchHomepage = cache(async () => {
             },
           },
 
-          FAQSection: {
-            populate: ['faqitem'],
-          },
           Footer: {
             // ✅ properly closed
             populate: {
