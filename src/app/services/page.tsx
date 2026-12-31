@@ -9,6 +9,7 @@ import Link from 'next/link';
 import React from 'react';
 import { fetchHomepage, fetchServicesPage } from '@/lib/api';
 import { pageMetadata } from '@/lib/seo';
+import { virginia } from '@/content/service-pages/virginia';
 import { withServicesCopy } from '@/content/services';
 
 export const metadata = pageMetadata({
@@ -64,6 +65,13 @@ export default async function page() {
         >
           Contact Us
         </Link>
+        <p className="mt-8 text-lg">
+          In Virginia? See our{' '}
+          <Link href={`/${virginia.slug}`} className="font-medium underline underline-offset-4">
+            software development for Virginia businesses
+          </Link>
+          .
+        </p>
       </section>
     </div>
   );

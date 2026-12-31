@@ -28,6 +28,7 @@ import { serverless } from './serverless';
 import { smartContracts } from './smart-contracts';
 import { uiDesign } from './ui-design';
 import { uxResearch } from './ux-research';
+import { virginia } from './virginia';
 import { vue } from './vue';
 import { web3 } from './web3';
 
@@ -65,6 +66,7 @@ export const LANDING_PAGES: ServicePage[] = [
   securityTesting,
   businessIntelligence,
   dataEngineering,
+  virginia,
 ];
 
 // The same nine groups as the homepage service cards. Each page links to the others in its group,
