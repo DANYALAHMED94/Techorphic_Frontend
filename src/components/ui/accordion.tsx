@@ -45,18 +45,28 @@ function AccordionTrigger({
   );
 }
 
+// The answer stays in the page while it is folded, so search engines and AI assistants can read
+// it without clicking. "invisible" keeps folded text away from screen readers and the Tab key.
+// The role is cleared because Radix would announce every folded answer as an empty region.
 function AccordionContent({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+}: Omit<React.ComponentProps<typeof AccordionPrimitive.Content>, 'forceMount'>) {
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm"
+      className="group/content text-sm"
+      role={undefined}
+      aria-labelledby={undefined}
       {...props}
+      forceMount
     >
-      <div className={cn('pt-0 pb-4', className)}>{children}</div>
+      <div className="invisible grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-200 ease-out group-data-[state=open]/content:visible group-data-[state=open]/content:grid-rows-[1fr] motion-reduce:transition-none">
+        <div className="min-h-0 overflow-hidden">
+          <div className={cn('pt-0 pb-4', className)}>{children}</div>
+        </div>
+      </div>
     </AccordionPrimitive.Content>
   );
 }

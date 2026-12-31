@@ -1,17 +1,12 @@
 import { BLOG_POSTS } from '@/content/blog-posts';
 import { SERVICE_GROUPS } from '@/content/service-pages';
+import { FAQS } from '@/constants/faqs';
 import { PROJECT_DETAILS } from '@/constants/projects';
 import { CONTACT_EMAIL } from '@/lib/site';
 import { SHOW_FORM } from '@/lib/chat';
 
 // What the chat assistant is told. It is built from the same files as the pages, so a change to
-// a service, project or post reaches the assistant with the next deploy. The FAQs come from
-// Strapi (see app/api/chat/route.ts).
-
-export interface Faq {
-  question: string;
-  answer: string;
-}
+// a service, project or post reaches the assistant with the next deploy.
 
 const RULES = `You are the AI assistant in the chat window on techorphic.com, the website of Techorphic, a software development company. You talk to visitors who may want something built. Help them see whether Techorphic fits their project, and make it easy to get in touch.
 
@@ -64,19 +59,16 @@ const posts = BLOG_POSTS.map(
   (post) => `- ${post.title} (/blogs/${post.slug}): ${post.description}`,
 ).join('\n');
 
-export function systemPrompt(faqs: Faq[]): string {
-  const parts = [
+const faqs = FAQS.map(({ question, answer }) => `Q: ${question}\nA: ${answer}`).join('\n\n');
+
+export function systemPrompt(): string {
+  return [
     RULES,
     '# About Techorphic',
     `Pages: home (/), all services (/services), blog (/blogs), contact form (/contact), privacy policy (/privacy). Email: ${CONTACT_EMAIL}. Visitors can also book a free 30-minute call with the "Let's discuss" button at the bottom of every page.`,
     `# Services\n\n${services}`,
     `# Projects built for clients (shown on the homepage)\n\n${projects}`,
     `# Blog posts\n\n${posts}`,
-  ];
-  if (faqs.length) {
-    parts.push(
-      `# FAQs\n\n${faqs.map(({ question, answer }) => `Q: ${question}\nA: ${answer}`).join('\n\n')}`,
-    );
-  }
-  return parts.join('\n\n');
+    `# FAQs\n\n${faqs}`,
+  ].join('\n\n');
 }

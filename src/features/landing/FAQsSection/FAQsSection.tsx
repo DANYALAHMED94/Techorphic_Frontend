@@ -8,37 +8,38 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-
-type FAQ = {
-  id?: number;
-  question: string;
-  answer?: string; // fallback name
-  Answer?: string; // Strapi sometimes uses capital "A"
-};
+import type { Faq } from '@/constants/faqs';
 
 type FAQsSectionProps = {
-  faqs: FAQ[];
+  faqs: Faq[];
   title?: string;
 };
 
-export default function FAQsSection({ faqs, title = 'FAQS' }: FAQsSectionProps) {
+type Point = { x: number; y: number };
+type Particle = { from: Point; to: Point; duration: number };
+
+const randomPoint = (): Point => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+});
+
+const randomParticle = (): Particle => ({
+  from: randomPoint(),
+  to: randomPoint(),
+  duration: 8 + Math.random() * 4,
+});
+
+export default function FAQsSection({ faqs, title = 'FAQs' }: FAQsSectionProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { margin: '-100px' });
-  const [windowSize, setWindowSize] = useState({ width: 1200, height: 800 });
-  const [mounted, setMounted] = useState(false);
+  const [particles, setParticles] = useState<Particle[]>([]);
 
+  // Positions are random, so they are picked in the browser after the first render.
   useEffect(() => {
-    setMounted(true);
-    if (typeof window !== 'undefined') {
-      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
-
-      const handleResize = () => {
-        setWindowSize({ width: window.innerWidth, height: window.innerHeight });
-      };
-
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
+    const frame = requestAnimationFrame(() =>
+      setParticles(Array.from({ length: 6 }, randomParticle)),
+    );
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
@@ -62,32 +63,20 @@ export default function FAQsSection({ faqs, title = 'FAQS' }: FAQsSectionProps) 
         transition={{ duration: 1.2, delay: 0.3 }}
       />
 
-      {/* Floating particles – only render client-side */}
-      {mounted &&
-        [...Array(6)].map((_, i) => {
-          const initialX = Math.random() * windowSize.width;
-          const initialY = Math.random() * windowSize.height;
-          const targetX = Math.random() * windowSize.width;
-          const targetY = Math.random() * windowSize.height;
-
-          return (
-            <motion.div
-              key={`${i}`}
-              className="absolute w-2 h-2 bg-white rounded-full opacity-30"
-              initial={{ x: initialX, y: initialY, opacity: 0 }}
-              animate={
-                isInView
-                  ? { x: targetX, y: targetY, opacity: [0, 0.3, 0] }
-                  : { opacity: 0 }
-              }
-              transition={{
-                duration: 8 + Math.random() * 4,
-                repeat: isInView ? Number.POSITIVE_INFINITY : 0,
-                delay: i * 0.5,
-              }}
-            />
-          );
-        })}
+      {/* Floating particles */}
+      {particles.map(({ from, to, duration }, i) => (
+        <motion.div
+          key={i}
+          className="absolute w-2 h-2 bg-white rounded-full opacity-30"
+          initial={{ ...from, opacity: 0 }}
+          animate={isInView ? { ...to, opacity: [0, 0.3, 0] } : { opacity: 0 }}
+          transition={{
+            duration,
+            repeat: isInView ? Number.POSITIVE_INFINITY : 0,
+            delay: i * 0.5,
+          }}
+        />
+      ))}
 
       {/* Header Section */}
       <motion.div
@@ -102,15 +91,15 @@ export default function FAQsSection({ faqs, title = 'FAQS' }: FAQsSectionProps) 
           animate={isInView ? { opacity: 1, rotateX: 0 } : { opacity: 0, rotateX: -15 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          {/* Glowing effect behind text */}
+          {/* Glow behind the text. Drawn with CSS so the heading is in the page only once. */}
           <motion.span
-            className="absolute inset-0 font-display text-transparent bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text blur-sm"
+            aria-hidden="true"
+            data-title={title}
+            className="absolute inset-0 font-display text-transparent bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text blur-sm before:content-[attr(data-title)]"
             initial={false}
             animate={isInView ? { opacity: 0.5 } : { opacity: 0 }}
             transition={{ duration: 1, delay: 0.8 }}
-          >
-            {title}
-          </motion.span>
+          />
           <span className="relative z-10">{title}</span>
         </motion.h2>
       </motion.div>
@@ -123,14 +112,12 @@ export default function FAQsSection({ faqs, title = 'FAQS' }: FAQsSectionProps) 
         transition={{ duration: 0.8, delay: 0.6 }}
       >
         <Accordion type="single" collapsible className="w-full">
-          {faqs?.map((faq, index) => (
+          {faqs.map((faq, index) => (
             <motion.div
-              key={faq.id || index}
+              key={faq.question}
               initial={false}
               animate={
-                isInView
-                  ? { opacity: 1, x: 0, rotateY: 0 }
-                  : { opacity: 0, x: -100, rotateY: -10 }
+                isInView ? { opacity: 1, x: 0, rotateY: 0 } : { opacity: 0, x: -100, rotateY: -10 }
               }
               transition={{
                 duration: 0.6,
@@ -171,7 +158,7 @@ export default function FAQsSection({ faqs, title = 'FAQS' }: FAQsSectionProps) 
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    {faq.answer || faq.Answer}
+                    {faq.answer}
                   </motion.div>
                 </AccordionContent>
               </AccordionItem>
@@ -189,11 +176,7 @@ export default function FAQsSection({ faqs, title = 'FAQS' }: FAQsSectionProps) 
       >
         <motion.div
           className="w-20 h-20 border border-white/20 rounded-full"
-          animate={
-            isInView
-              ? { rotate: 360, scale: [1, 1.1, 1] }
-              : { rotate: 0, scale: 1 }
-          }
+          animate={isInView ? { rotate: 360, scale: [1, 1.1, 1] } : { rotate: 0, scale: 1 }}
           transition={{
             rotate: {
               duration: 20,

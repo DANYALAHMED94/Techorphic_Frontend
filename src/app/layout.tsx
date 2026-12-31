@@ -6,6 +6,7 @@ import FAQsSection from '@/features/landing/FAQsSection/FAQsSection';
 import ClientTestimonials from '@/features/landing/testimonials/ClientTestimonials';
 import Footer from '@/features/landing/footer/footer';
 import ChatWidget from '@/features/chat/ChatWidget';
+import { FAQS } from '@/constants/faqs';
 import { fetchHomepage } from '@/lib/api';
 import MotionProvider from '@/components/custom/MotionProvider';
 import { BASE_URL } from '@/lib/seo';
@@ -47,9 +48,6 @@ export default async function RootLayout({
   const data = await fetchHomepage();
 
   const footerData = data?.Footer?.[0] ?? null;
-  const faqSection = data?.FAQSection?.[0] ?? null;
-  const faqData = faqSection?.faqitem ?? [];
-  const faqTitle = faqSection?.title ?? 'FAQS';
 
   // Pages are built ahead of time, so adding or removing the key takes effect with a new deploy.
   const chatEnabled = Boolean(process.env.ANTHROPIC_API_KEY);
@@ -65,7 +63,7 @@ export default async function RootLayout({
           <main>
             {children}
             <ClientTestimonials />
-            <FAQsSection faqs={faqData} title={faqTitle} />
+            <FAQsSection faqs={FAQS} />
           </main>
           {/* Strapi still holds the old address, phone and email, so only these fields are sent. */}
           <Footer
